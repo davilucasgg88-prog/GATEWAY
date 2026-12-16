@@ -49,3 +49,6 @@ TELA DE CADASTRO DENTRO DO INDEX
 Os botões "Criar conta" e "Entrar" abrem a tela de cadastro/entrar (#criar e #entrar),
 feita só com CSS. O botão final dela leva para {{link_cadastro}} / {{link_entrar}},
 onde o painel faz o cadastro e o login de verdade.
+Atualização: a tela de cadastro tem as 6 etapas com os campos (ticket, faturamento, uso,
+nicho, dados e senha) e a tela Entrar pede e-mail e senha. Os botões só liberam com tudo
+preenchido. No fim, o cliente vai para {{link_cadastro}} / {{link_entrar}} e confirma lá.

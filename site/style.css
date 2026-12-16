@@ -411,3 +411,54 @@ body:has(.cad:target){overflow:hidden}
 .cad .ft{color:#7b8a90;font-size:12.5px;text-align:center}
 @media(max-width:960px){.cad{grid-template-columns:1fr}.cad .cl{min-height:0;padding:24px 20px 26px}.cad .pl{display:none}.cad .cl p,.cad .pv{display:none}.cad h2.ch{font-size:32px;margin-top:14px}.cad .cr{min-height:0;padding:16px 18px 24px}.cad .bx{padding:10px 0 24px}.cad ol li small{display:none}}
 @media(prefers-reduced-motion:reduce){.cad *,.cad{animation:none!important}.cad .tt:first-child{opacity:1}}
+
+.cad{color-scheme:light}
+.cad label{margin-bottom:0;color:inherit;font-size:inherit;font-weight:inherit}
+.cad .fd label{color:#1c2a30}
+.cad .op b{color:#060b0e}
+.cad h3,.cad h4{color:#060b0e}
+.cad .chk input{appearance:auto;-webkit-appearance:auto;background:none;border:0;padding:0;box-shadow:none;width:18px;height:18px}
+/* Etapas do cadastro sem JavaScript: rádios #et1..#et6 controlam qual etapa aparece */
+.cad .et{position:absolute;opacity:0;pointer-events:none}
+.cad .st{display:none}
+.cad #et1:checked~.cr .s1,.cad #et2:checked~.cr .s2,.cad #et3:checked~.cr .s3,.cad #et4:checked~.cr .s4,.cad #et5:checked~.cr .s5,.cad #et6:checked~.cr .s6{display:block;animation:cadIn .3s}
+.cad .bars{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 26px}
+.cad .bars i{height:5px;border-radius:5px;background:#dde6e9}
+.cad #et1:checked~.cr .bars i:nth-child(-n+1),.cad #et2:checked~.cr .bars i:nth-child(-n+2),.cad #et3:checked~.cr .bars i:nth-child(-n+3),.cad #et4:checked~.cr .bars i:nth-child(-n+4),.cad #et5:checked~.cr .bars i:nth-child(-n+5),.cad #et6:checked~.cr .bars i{background:linear-gradient(90deg,#22d3ee,#0e7490)}
+.cad .eb{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0e7490}
+.cad h4{font-size:24px;letter-spacing:-.03em;margin:6px 0 0;line-height:1.15}
+.cad .ops{display:grid;gap:10px;margin-top:20px}
+.cad .ops.g2{grid-template-columns:1fr 1fr}
+.cad .op{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #e3eaed;border-radius:14px;padding:13px 14px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.cad .op:hover{border-color:#b8cdd3}
+.cad .op input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:2px solid #c9d6db;border-radius:50%;margin:0;flex:none;display:grid;place-items:center}
+.cad .op input[type=checkbox]{border-radius:6px}
+.cad .op input:checked{border-color:#22d3ee;background:#22d3ee;box-shadow:inset 0 0 0 3px #fff}
+.cad .op input[type=checkbox]:checked{box-shadow:none;background:#22d3ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' stroke='%23001317' stroke-width='3.4' fill='none'/%3E%3C/svg%3E") center/14px no-repeat}
+.cad .op:has(input:checked){border-color:#22d3ee;box-shadow:0 0 0 4px #22d3ee22}
+.cad .op b{display:block;font-size:15px}
+.cad .op small{display:block;color:#5b6b72;font-size:12.5px}
+.cad .fd{display:grid;gap:6px;margin-top:14px}
+.cad .fd label{font-size:13.5px;font-weight:600}
+.cad .fd input{width:100%;box-sizing:border-box;font:inherit;font-size:15.5px;padding:13px 14px;border-radius:12px;border:1.5px solid #dbe4e8;background:#fff;color:#060b0e;outline:none;transition:border-color .2s,box-shadow .2s}
+.cad .fd input:focus{border-color:#22d3ee;box-shadow:0 0 0 4px #22d3ee22}
+.cad .fd input:user-invalid{border-color:#e11d48}
+.cad .fd small{display:none;color:#e11d48;font-size:12.5px}
+.cad .fd:has(input:user-invalid) small{display:block}
+.cad .g2f{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.cad .outro{display:none}
+.cad .s4:has(.nOutro:checked) .outro{display:grid}
+.cad .chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13.5px;color:#3d4b51;cursor:pointer}
+.cad .chk input{width:18px;height:18px;margin:1px 0 0;accent-color:#0e7490;flex:none}
+.cad .nv2{display:flex;gap:10px;margin-top:22px}
+.cad .nv2 .go{margin-top:0;flex:1}
+.cad .bk{display:flex;align-items:center;justify-content:center;padding:16px 20px;border-radius:14px;border:1.5px solid #dbe4e8;background:#fff;font-weight:700;cursor:pointer;color:#060b0e}
+.cad .bk:hover{border-color:#b8cdd3}
+.cad label.go{cursor:pointer;margin-top:0}
+.cad .s1:not(:has(input:checked)) .next,.cad .s2:not(:has(input:checked)) .next,.cad .s3:not(:has(input:checked)) .next,.cad .s4:not(:has(input:checked)) .next,.cad .s5:has(input:invalid) .next,.cad .s6:has(input:invalid) .fin,.cad .ent:has(input:invalid) .fin{opacity:.4;pointer-events:none;box-shadow:none}
+.cad .dica{font-size:12.5px;color:#5b6b72;margin-top:10px;text-align:center}
+.cad .s1:has(input:checked) .dica,.cad .s2:has(input:checked) .dica,.cad .s3:has(input:checked) .dica,.cad .s4:has(input:checked) .dica,.cad .s5:not(:has(input:invalid)) .dica,.cad .s6:not(:has(input:invalid)) .dica,.cad .ent:not(:has(input:invalid)) .dica{visibility:hidden}
+.cad .lin{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:13.5px}
+.cad .lin .chk{margin:0}
+.cad .lin a{color:#0e7490;font-weight:700;text-decoration:none}
+@media(max-width:560px){.cad .ops.g2,.cad .g2f{grid-template-columns:1fr}}
