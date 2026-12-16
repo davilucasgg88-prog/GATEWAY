@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FluxPay conta</title>
+<meta name="claude:search" content="Página de criar conta e entrar da FluxPay. O cadastro é em etapas (ticket médio, faturamento, uso, nicho, dados e senha) com validação de CPF ou CNPJ, e-mail e senha, e ao lado uma prévia do painel ao vivo com Pix aprovados e taxas reais. Tem também a tela de login e de recuperar senha. Visual preto com ciano à esquerda e branco à direita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="conta.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+    <symbol id="lg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="url(#lgg)"/><path d="M13.5 29 17.6 11h13l-1.1 4.6h-8.2l-.7 3h7.3l-1.1 4.5H19.5L18 29z" fill="#001317"/><path d="M6.5 20.5h7M5 25h6.5" stroke="#001317" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="bk" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="eyex" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 4M6.1 6.1C3.6 7.8 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.9-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <!-- Lado esquerdo: prévia -->
+  <aside class="lp">
+    <a class="logo" href="index.html" aria-label="FluxPay, voltar ao site"><svg><use href="#lg"/></svg><span>FluxPay</span></a>
+
+    <div class="lpc">
+      <span class="pill"><b>Grátis</b>Pix na hora, saque e pagamento numa conta só</span>
+      <h1 id="lpT">Sua conta Pix<br><span class="g">começa aqui.</span></h1>
+      <p class="lead" id="lpL">Responda algumas perguntas, crie sua senha e envie o cadastro. A equipe analisa e libera a sua conta.</p>
+
+      <p class="eb">Prévia do seu painel</p>
+      <div class="bal">
+        <span>Saldo disponível</span>
+        <b id="pSaldo">R$ 0,00</b>
+      </div>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div class="tiles">
+        <div><small>Ticket</small><b id="tTicket">—</b></div>
+        <div><small>Faturamento</small><b id="tFat">—</b></div>
+        <div><small>Nicho</small><b id="tNicho">—</b></div>
+      </div>
+      <div class="est" id="est" hidden><small>Estimativa de taxas por mês</small><b id="estV">—</b><span id="estD"></span></div>
+      <p class="mini">Prévia ilustrativa com as taxas reais da FluxPay.</p>
+    </div>
+  </aside>
+
+  <!-- Lado direito: formulários -->
+  <main class="rp">
+    <div class="top"><a class="back" href="index.html"><svg><use href="#bk"/></svg>Voltar ao site</a></div>
+
+    <!-- CRIAR CONTA -->
+    <section class="view" id="vCriar" aria-labelledby="hCriar">
+      <div class="hd">
+        <h2 id="hCriar">Criar conta</h2>
+        <p>Já tem conta? <a href="#entrar">Entrar</a></p>
+      </div>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <ol class="steps" id="steps"></ol>
+
+      <form id="fCriar" novalidate autocomplete="on">
+        <!-- 1 -->
+        <fieldset class="st" data-s="0">
+          <legend>Qual o seu ticket médio?</legend>
+          <p class="sub">O valor médio de cada venda por Pix. Cada Pix pode ser de R$ 5 a R$ 1.000.</p>
+          <div class="ops" id="opTicket"></div>
+        </fieldset>
+        <!-- 2 -->
+        <fieldset class="st" data-s="1" hidden>
+          <legend>Quanto você fatura por mês?</legend>
+          <p class="sub">Uma estimativa já ajuda a equipe a liberar a conta certa para você.</p>
+          <div class="ops" id="opFat"></div>
+        </fieldset>
+        <!-- 3 -->
+        <fieldset class="st" data-s="2" hidden>
+          <legend>Como você vai usar a FluxPay?</legend>
+          <p class="sub">Marque tudo que fizer sentido.</p>
+          <div class="ops" id="opUso"></div>
+        </fieldset>
+        <!-- 4 -->
+        <fieldset class="st" data-s="3" hidden>
+          <legend>Qual o seu nicho?</legend>
+          <p class="sub">O que você vende.</p>
+          <div class="ops" id="opNicho"></div>
+          <div class="fd" id="outroBox" hidden>
+            <label for="nichoOutro">Conte qual é</label>
+            <input id="nichoOutro" name="nichoOutro" type="text" placeholder="Ex.: artesanato, eventos, consultoria">
+            <small class="er"></small>
+          </div>
+        </fieldset>
+        <!-- 5 -->
+        <fieldset class="st" data-s="4" hidden>
+          <legend>Seus dados</legend>
+          <p class="sub">Usamos para analisar e liberar a sua conta.</p>
+          <div class="fd"><label for="nome">Nome completo</label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome e sobrenome"><small class="er"></small></div>
+          <div class="fd"><label for="doc">CPF ou CNPJ</label><input id="doc" name="doc" type="text" inputmode="numeric" placeholder="000.000.000-00"><small class="er"></small></div>
+          <div class="g2">
+            <div class="fd"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com"><small class="er"></small></div>
+            <div class="fd"><label for="tel">WhatsApp</label><input id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(00) 00000-0000"><small class="er"></small></div>
+          </div>
+        </fieldset>
+        <!-- 6 -->
+        <fieldset class="st" data-s="5" hidden>
+          <legend>Crie sua senha</legend>
+          <p class="sub">Ela protege seu saldo e seus saques.</p>
+          <div class="fd"><label for="senha">Senha</label>
+            <div class="pw"><input id="senha" name="senha" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres"><button type="button" class="eye" aria-label="Mostrar senha"><svg><use href="#eye"/></svg></button></div>
+            <div class="meter" aria-hidden="true"><i id="mt"></i></div>
+            <ul class="rules" id="rules">
+              <li data-r="len">8 caracteres ou mais</li><li data-r="let">Uma letra</li><li data-r="num">Um número</li><li data-r="sym">Um símbolo (opcional, deixa mais forte)</li>
+            </ul>
+            <small class="er"></small>
+          </div>
+          <div class="fd"><label for="senha2">Confirme a senha</label>
+            <div class="pw"><input id="senha2" name="senha2" type="password" autocomplete="new-password" placeholder="Digite de novo"><button type="button" class="eye" aria-label="Mostrar senha"><svg><use href="#eye"/></svg></button></div>
+            <small class="er"></small>
+          </div>
+          <label class="chk"><input type="checkbox" id="termos"><span>Li e aceito os termos de uso e a política de privacidade da FluxPay.</span></label>
+          <small class="er" id="erTermos"></small>
+        </fieldset>
+
+        <p class="alert" id="aCriar" hidden></p>
+        <div class="nav">
+          <button type="button" class="btn gh" id="bVoltar" hidden><svg><use href="#bk"/></svg>Voltar</button>
+          <button type="submit" class="btn p" id="bNext">Continuar<svg><use href="#ar"/></svg></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SUCESSO -->
+    <section class="view" id="vOk" hidden aria-labelledby="hOk">
+      <div class="okic"><svg><use href="#ck"/></svg></div>
+      <h2 id="hOk">Cadastro enviado!</h2>
+      <p class="sub" id="okTxt">A equipe vai analisar e liberar a sua conta. Você recebe o aviso por e-mail e WhatsApp.</p>
+      <div class="sum" id="sum"></div>
+      <div class="nav"><a class="btn gh" href="index.html">Voltar ao site</a><a class="btn p" href="#entrar">Ir para o login<svg><use href="#ar"/></svg></a></div>
+    </section>
+
+    <!-- ENTRAR -->
+    <section class="view" id="vEntrar" hidden aria-labelledby="hEntrar">
+      <div class="hd">
+        <h2 id="hEntrar">Entrar</h2>
+        <p>Novo por aqui? <a href="#criar">Criar conta</a></p>
+      </div>
+      <p class="sub">Acesse seu painel para cobrar, pagar e sacar.</p>
+      <form id="fEntrar" novalidate>
+        <div class="fd"><label for="lEmail">E-mail ou CPF/CNPJ</label><input id="lEmail" name="login" type="text" autocomplete="username" placeholder="voce@email.com"><small class="er"></small></div>
+        <div class="fd"><label for="lSenha">Senha</label>
+          <div class="pw"><input id="lSenha" name="senha" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" class="eye" aria-label="Mostrar senha"><svg><use href="#eye"/></svg></button></div>
+          <small class="er"></small>
+        </div>
+        <div class="row">
+          <label class="chk sm"><input type="checkbox" id="lembrar"><span>Lembrar meu e-mail</span></label>
+          <a href="#recuperar">Esqueci minha senha</a>
+        </div>
+        <p class="alert" id="aEntrar" hidden></p>
+        <button type="submit" class="btn p full" id="bEntrar">Entrar<svg><use href="#ar"/></svg></button>
+      </form>
+    </section>
+
+    <!-- RECUPERAR -->
+    <section class="view" id="vRec" hidden aria-labelledby="hRec">
+      <div class="hd"><h2 id="hRec">Recuperar senha</h2><p><a href="#entrar">Voltar ao login</a></p></div>
+      <p class="sub">Digite o e-mail da sua conta. Vamos enviar um link para você criar uma nova senha.</p>
+      <form id="fRec" novalidate>
+        <div class="fd"><label for="rEmail">E-mail</label><input id="rEmail" type="email" autocomplete="email" placeholder="voce@email.com"><small class="er"></small></div>
+        <p class="alert" id="aRec" hidden></p>
+        <button type="submit" class="btn p full" id="bRec">Enviar link<svg><use href="#ar"/></svg></button>
+      </form>
+    </section>
+
+    <p class="foot">© 2026 FluxPay · Seus dados são usados só para analisar e operar a sua conta.</p>
+  </main>
+</div>
+
+<script src="conta.js"></script>
+</body>
+</html>
