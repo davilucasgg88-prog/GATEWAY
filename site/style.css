@@ -375,9 +375,9 @@ footer p{color:#5b6b72;margin-top:14px;max-width:34ch}
 
 /* ===== Tela de cadastro / entrar (só HTML + CSS; abre com #criar e #entrar) ===== */
 .cad{position:fixed;inset:0;z-index:200;display:none;grid-template-columns:1fr 1fr;background:#eef1f3;color:#0b1014;overflow:auto;color-scheme:light;font-family:Inter,system-ui,sans-serif}
-.cad:target{display:grid;animation:cadIn .35s cubic-bezier(.2,.8,.2,1)}
+.cad:target,.cad:has(:target){display:grid;animation:cadIn .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes cadIn{from{opacity:0}}
-body:has(.cad:target){overflow:hidden}
+body:has(.cad:target),body:has(.cad :target){overflow:hidden}
 .cad label{margin-bottom:0;color:inherit;font-size:inherit;font-weight:inherit;display:block}
 .cad h3,.cad h4{color:#0b1014;margin:0}
 /* lado escuro */
@@ -428,18 +428,18 @@ body:has(.cad:target){overflow:hidden}
 .cad .k-hd a:hover,.cad .k-lk:hover{text-decoration:underline}
 .cad .k-su{color:#55656c;margin:10px 0 0;font-size:15.5px;line-height:1.5}
 /* etapas */
-.cad .k-et{position:absolute;opacity:0;pointer-events:none}
+.cad .k-st{scroll-margin-top:200vh}
 .cad .k-st{display:none}
-.cad #et1:checked~.k-cr .s1,.cad #et2:checked~.k-cr .s2,.cad #et3:checked~.k-cr .s3,.cad #et4:checked~.k-cr .s4,.cad #et5:checked~.k-cr .s5,.cad #et6:checked~.k-cr .s6{display:block;animation:cadIn .3s}
+.cad:not(:has(.k-st:target)) .s1,.cad:has(#criar-2:target) .s2,.cad:has(#criar-3:target) .s3,.cad:has(#criar-4:target) .s4,.cad:has(#criar-5:target) .s5,.cad:has(#criar-6:target) .s6{display:block;animation:cadIn .3s}
 .cad .k-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:24px 0 14px}
 .cad .k-bars i{height:4px;border-radius:4px;background:#d6dfe3}
-.cad #et1:checked~.k-cr .k-bars i:nth-child(-n+1),.cad #et2:checked~.k-cr .k-bars i:nth-child(-n+2),.cad #et3:checked~.k-cr .k-bars i:nth-child(-n+3),.cad #et4:checked~.k-cr .k-bars i:nth-child(-n+4),.cad #et5:checked~.k-cr .k-bars i:nth-child(-n+5),.cad #et6:checked~.k-cr .k-bars i{background:#0891b2}
+.cad:not(:has(.k-st:target)) .k-bars i:nth-child(-n+1),.cad:has(#criar-2:target) .k-bars i:nth-child(-n+2),.cad:has(#criar-3:target) .k-bars i:nth-child(-n+3),.cad:has(#criar-4:target) .k-bars i:nth-child(-n+4),.cad:has(#criar-5:target) .k-bars i:nth-child(-n+5),.cad:has(#criar-6:target) .k-bars i:nth-child(-n+6){background:#0891b2}
 .cad .k-chips{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 30px}
 .cad .k-chips li{display:flex;align-items:center;gap:7px;font-size:13.5px;color:#8a989e;font-weight:500}
 .cad .k-chips li i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;border:1.5px solid transparent}
-.cad #et1:checked~.k-cr .k-chips li:nth-child(1),.cad #et2:checked~.k-cr .k-chips li:nth-child(2),.cad #et3:checked~.k-cr .k-chips li:nth-child(3),.cad #et4:checked~.k-cr .k-chips li:nth-child(4),.cad #et5:checked~.k-cr .k-chips li:nth-child(5),.cad #et6:checked~.k-cr .k-chips li:nth-child(6){color:#0b1014;font-weight:700}
-.cad #et1:checked~.k-cr .k-chips li:nth-child(1) i,.cad #et2:checked~.k-cr .k-chips li:nth-child(2) i,.cad #et3:checked~.k-cr .k-chips li:nth-child(3) i,.cad #et4:checked~.k-cr .k-chips li:nth-child(4) i,.cad #et5:checked~.k-cr .k-chips li:nth-child(5) i,.cad #et6:checked~.k-cr .k-chips li:nth-child(6) i{border-color:#0891b2;color:#0891b2}
-.cad #et2:checked~.k-cr .k-chips li:nth-child(-n+1) i,.cad #et3:checked~.k-cr .k-chips li:nth-child(-n+2) i,.cad #et4:checked~.k-cr .k-chips li:nth-child(-n+3) i,.cad #et5:checked~.k-cr .k-chips li:nth-child(-n+4) i,.cad #et6:checked~.k-cr .k-chips li:nth-child(-n+5) i{background:#0891b2;color:#fff}
+.cad:not(:has(.k-st:target)) .k-chips li:nth-child(1),.cad:has(#criar-2:target) .k-chips li:nth-child(2),.cad:has(#criar-3:target) .k-chips li:nth-child(3),.cad:has(#criar-4:target) .k-chips li:nth-child(4),.cad:has(#criar-5:target) .k-chips li:nth-child(5),.cad:has(#criar-6:target) .k-chips li:nth-child(6){color:#0b1014;font-weight:700}
+.cad:not(:has(.k-st:target)) .k-chips li:nth-child(1) i,.cad:has(#criar-2:target) .k-chips li:nth-child(2) i,.cad:has(#criar-3:target) .k-chips li:nth-child(3) i,.cad:has(#criar-4:target) .k-chips li:nth-child(4) i,.cad:has(#criar-5:target) .k-chips li:nth-child(5) i,.cad:has(#criar-6:target) .k-chips li:nth-child(6) i{border-color:#0891b2;color:#0891b2}
+.cad:has(#criar-2:target) .k-chips li:nth-child(-n+1) i,.cad:has(#criar-3:target) .k-chips li:nth-child(-n+2) i,.cad:has(#criar-4:target) .k-chips li:nth-child(-n+3) i,.cad:has(#criar-5:target) .k-chips li:nth-child(-n+4) i,.cad:has(#criar-6:target) .k-chips li:nth-child(-n+5) i{background:#0891b2;color:#fff}
 .cad h4{font-size:26px;letter-spacing:-.03em;line-height:1.15}
 .cad .k-ops{display:grid;gap:12px;margin-top:22px;grid-template-columns:1fr 1fr}
 .cad .k-op{display:block;text-align:center;background:#f6f8f9;border:1.5px solid #e1e8eb;border-radius:14px;padding:16px 14px;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
@@ -476,9 +476,9 @@ body:has(.cad:target){overflow:hidden}
 .cad .k-bk svg{width:16px;height:16px}
 .cad .k-bk:hover{border-color:#b9cbd1}
 .cad .s1 .k-nv2{justify-content:flex-end}
-.cad .s2:not(:has(input:checked)) .k-next,.cad .s3:not(:has(input:checked)) .k-next,.cad .s4:not(:has(input:checked)) .k-next,.cad .s5:not(:has(input:checked)) .k-next,.cad .s6:has(input:invalid) .k-fin,.cad .k-ent:has(input:invalid) .k-fin{opacity:.45;pointer-events:none;box-shadow:none}
+.cad .s2:has(input):not(:has(input:checked)) .k-next,.cad .s3:has(input):not(:has(input:checked)) .k-next,.cad .s4:has(input):not(:has(input:checked)) .k-next,.cad .s5:has(input):not(:has(input:checked)) .k-next,.cad .s6:has(input:invalid) .k-fin,.cad .k-ent:has(input:invalid) .k-fin{opacity:.45;pointer-events:none;box-shadow:none}
 .cad .k-dica{font-size:13px;color:#6b7a80;margin:10px 0 0;text-align:right}
-.cad .s1 .k-dica,.cad .s2:has(input:checked) .k-dica,.cad .s3:has(input:checked) .k-dica,.cad .s4:has(input:checked) .k-dica,.cad .s5:has(input:checked) .k-dica,.cad .s6:not(:has(input:invalid)) .k-dica,.cad .k-ent:not(:has(input:invalid)) .k-dica{visibility:hidden}
+.cad .s1 .k-dica,.cad .s2:not(:has(input:not(:checked))) .k-dica,.cad .s2:has(input:checked) .k-dica,.cad .s3:has(input:checked) .k-dica,.cad .s4:has(input:checked) .k-dica,.cad .s5:has(input:checked) .k-dica,.cad .s6:not(:has(input:invalid)) .k-dica,.cad .k-ent:not(:has(input:invalid)) .k-dica{visibility:hidden}
 .cad .k-ent .k-dica{text-align:center}
 .cad .k-lin{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:14px}
 .cad .k-seg{display:inline-flex;align-items:center;gap:6px;color:#55656c}
