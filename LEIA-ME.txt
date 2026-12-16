@@ -44,3 +44,8 @@ QUAL ARQUIVO SUBIR NO PAINEL (Página de vendas > Seu próprio template)
 Suba o index.html. NÃO suba o esboco.html: ele é só para editar e tem o painel "Modo esboço".
 No painel o JavaScript não roda, então a página já funciona só com CSS:
 tema claro/escuro, avisos de Pix animados, letreiro, dúvidas e todo o conteúdo.
+
+TELA DE CADASTRO DENTRO DO INDEX
+Os botões "Criar conta" e "Entrar" abrem a tela de cadastro/entrar (#criar e #entrar),
+feita só com CSS. O botão final dela leva para {{link_cadastro}} / {{link_entrar}},
+onde o painel faz o cadastro e o login de verdade.
