@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FluxPay esboço</title>
+<meta name="claude:search" content="Esboço editável da landing page da FluxPay, com um painel para mudar textos e cores direto na tela. Landing page da FluxPay, conta para receber Pix na hora, pagar QR Code com o saldo e sacar para a chave Pix. Tem um simulador onde o cliente digita o valor da venda e vê a taxa e quanto recebe, além da tabela completa de taxas e perguntas frequentes. Visual preto com ciano e branco, com botão para alternar entre tema escuro e claro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:#000;--bg2:#070a0c;--card:#0c1114;--card2:#11181c;--line:#1b252a;--ink:#fff;--mute:#9db0b8;
+--cy:#22d3ee;--cyt:#5fe3f5;--cysoft:#22d3ee1f;--glow:#22d3ee55;--ok:#34d399;--bad:#fb7185}
+:root[data-theme=light]{color-scheme:light;
+--bg:#fff;--bg2:#f2f7f8;--card:#fff;--card2:#f5f9fa;--line:#dfe7ea;--ink:#05090b;--mute:#52636b;
+--cyt:#0e7490;--cysoft:#22d3ee26;--glow:#22d3ee44;--ok:#059669;--bad:#e11d48}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .25s,color .25s}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.06;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(38px,6vw,68px);font-weight:800}
+h2{font-size:clamp(30px,4.2vw,50px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0}a{color:inherit}
+.c{color:var(--cyt)}
+.band{padding-block:clamp(56px,8vw,110px);padding-inline:max(5vw,16px)}
+.in{max-width:1200px;margin-inline:auto}
+.lead{font-size:18px;color:var(--mute);max-width:58ch;margin-top:18px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+.kicker{color:var(--cyt);font-weight:600;font-size:15px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:16px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--cy);border-color:var(--cy);color:#00161a;box-shadow:0 8px 28px var(--glow)}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px 6px 6px;font-size:14px;color:var(--mute)}
+.tag b{background:var(--cysoft);color:var(--cyt);border-radius:99px;padding:3px 10px;font-weight:700}
+.ex{font-size:13px;color:var(--mute)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;padding:12px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:20px;height:60px;padding:0 10px 0 16px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px Sora,sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px;flex:none}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;color:var(--mute);font-weight:500}nav ul a:hover{color:var(--ink)}
+.nr{display:flex;align-items:center;gap:8px}
+.nr .btn{min-height:42px;padding:0 16px;font-size:15px}
+.ghost{border:0}
+#tema{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+#tema svg{width:20px;height:20px}
+.sun{display:none}:root[data-theme=light] .sun{display:block}:root[data-theme=light] .moon{display:none}
+@media(max-width:980px){nav ul{display:none}.nr{margin-left:auto}}
+@media(max-width:520px){.ghost{display:none}.logo span{display:none}}
+
+/* hero */
+.hero{position:relative;padding-top:clamp(40px,6vw,80px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:640px;background:radial-gradient(50% 50% at 50% 40%,var(--glow),transparent 70%);pointer-events:none}
+.hero .in{position:relative;text-align:center}
+.hero .lead{margin-inline:auto;font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px;color:var(--mute);font-size:14px;align-items:center}
+.chips span{border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:var(--card)}
+
+/* dashboard mock */
+.dash{margin:clamp(44px,6vw,72px) auto 0;max-width:1060px;display:grid;grid-template-columns:200px minmax(0,1fr);border:1px solid var(--line);border-radius:22px;background:var(--card);text-align:left;box-shadow:0 40px 120px -40px var(--glow);position:relative}
+.side{border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
+.side .logo{font-size:16px;margin:0 8px 18px}.side .logo svg{width:26px;height:26px}
+.side i{font-style:normal;padding:9px 12px;border-radius:10px}
+.side i.on{background:var(--cysoft);color:var(--cyt);font-weight:600}
+.main{padding:22px;display:grid;gap:14px}
+.kp{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px}
+.k{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card2)}
+.k small{color:var(--mute);font-size:13px}.k b{display:block;font:700 26px Sora,sans-serif;margin-top:4px}
+.k.s{background:var(--cy);color:#00161a;border-color:var(--cy)}.k.s small{color:#00161acc}
+.k em{font-style:normal;font-size:13px;color:var(--mute)}.k.s em{color:#00161acc}
+.chart{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card2)}
+.chart svg{width:100%;height:120px;display:block}
+.mov{border:1px solid var(--line);border-radius:16px;padding:6px 16px;background:var(--card2)}
+.mv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;font-size:14px}
+.mv+.mv{border-top:1px solid var(--line)}
+.mv span{color:var(--mute)}.mv b{color:var(--ok)}.mv b.o{color:var(--ink)}
+.toast{position:absolute;right:24px;top:-28px;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 18px 50px #0006;font-size:14px;animation:tin 4s ease-in-out infinite}
+.toast .ck{width:34px;height:34px;border-radius:50%;background:var(--cy);display:grid;place-items:center;flex:none}
+.toast small{display:block;color:var(--mute)}
+@keyframes tin{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(max-width:820px){.dash{grid-template-columns:minmax(0,1fr)}.side{display:none}.toast{right:10px;top:-26px}.kp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kp .k:last-child{display:none}}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.facts div{padding:28px 16px;text-align:center}
+.facts div+div{border-left:1px solid var(--line)}
+.facts b{display:block;font:800 clamp(26px,3.4vw,40px) Sora,sans-serif;color:var(--cyt)}
+.facts span{color:var(--mute);font-size:14px}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* flow */
+.flow{margin:44px auto 0;max-width:980px;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:clamp(20px,3vw,32px)}
+.fh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.fh small{color:var(--mute);display:block;font-size:14px}.fh b{font:700 30px Sora,sans-serif}
+.fh .r{text-align:right}.fh .r b{color:var(--ok)}
+.trk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:30px;position:relative}
+.trk::before{content:"";position:absolute;left:12.5%;right:12.5%;top:15px;height:2px;background:var(--line)}
+.trk .bar{position:absolute;left:12.5%;top:15px;height:2px;background:var(--cy);width:0;transition:width .6s}
+.sp{text-align:center;position:relative;padding:0 4px}
+.sp i{width:32px;height:32px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--card2);border:2px solid var(--line);transition:.3s}
+.sp.on i{background:var(--cy);border-color:var(--cy)}
+.sp i svg{opacity:0}.sp.on i svg{opacity:1}
+.sp b{display:block;margin-top:10px;font-size:15px}.sp span{font-size:13px;color:var(--cyt)}
+.ff{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.seg{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:28px}
+.seg button{font:inherit;font-weight:600;min-height:40px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--cysoft);color:var(--cyt)}
+
+/* cards */
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:40px}
+.cd{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:10px}
+.cd .vis{border-radius:14px;background:var(--card2);border:1px solid var(--line);padding:16px;min-height:132px;display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:8px}
+.cd small{color:var(--cyt);font-weight:600;font-size:13px}
+.cd p{color:var(--mute);font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.pills span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--mute)}
+.qr{width:84px;height:84px;background:#fff;border-radius:10px;padding:6px;flex:none}
+.code{display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;background:var(--card);font:13px ui-monospace,Menlo,monospace;color:var(--mute)}
+.code span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.mini{font:600 13px Inter;background:var(--cy);color:#00161a;border:0;border-radius:8px;padding:6px 10px;cursor:pointer}
+.ln{width:100%;font-size:14px}.ln div{display:flex;justify-content:space-between;padding:7px 10px;border-radius:8px}
+.ln div+div{margin-top:4px}.ln .t{background:var(--cysoft);font-weight:700}.ln .neg{color:var(--bad)}
+
+/* solutions */
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--card);width:fit-content;margin:36px auto 0;max-width:100%}
+.tabs button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer}
+.pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:44px}
+.pane[hidden]{display:none}
+@media(max-width:860px){.pane{grid-template-columns:minmax(0,1fr)}}
+.pane h3{font-size:clamp(26px,3vw,36px);line-height:1.1}
+.li{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
+.li li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px}
+.li i{width:40px;height:40px;border-radius:12px;background:var(--cysoft);display:grid;place-items:center}
+.li i svg{width:20px;height:20px;stroke:var(--cyt)}
+.li b{display:block}.li span{color:var(--mute);font-size:15px}
+.mock{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:22px}
+.mock .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.mock .hd small{color:var(--mute)}
+.scr{background:#05090b;border-radius:16px;height:190px;display:grid;place-items:center;position:relative;overflow:hidden}
+.scr .qr{width:116px;height:116px}
+.scr::after{content:"";position:absolute;left:30%;right:30%;height:2px;background:var(--cy);box-shadow:0 0 14px var(--cy);animation:scan 2.4s ease-in-out infinite}
+@keyframes scan{0%,100%{top:22%}50%{top:78%}}
+.fld{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:var(--card2);display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.fld span{color:var(--mute)}
+.pbtn{width:100%;margin-top:16px}
+.phone{width:min(260px,100%);margin:0 auto;border:8px solid #11181c;border-radius:36px;background:var(--card);padding:18px 14px;box-shadow:0 30px 80px -30px var(--glow)}
+.nt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--card2);font-size:13px;margin-top:8px}
+.nt .ck{width:28px;height:28px;border-radius:50%;background:var(--cy);display:grid;place-items:center;flex:none}
+.nt small{display:block;color:var(--mute)}
+
+/* simulator */
+.sim{background:var(--bg2);border-block:1px solid var(--line)}
+.sg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,48px);margin-top:44px;align-items:start}
+@media(max-width:900px){.sg{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:clamp(20px,3vw,32px)}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--card2);margin-bottom:24px}
+.modes button{font:inherit;font-weight:600;font-size:15px;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--mute);cursor:pointer;padding:0 6px}
+.modes button[aria-pressed=true]{background:var(--cy);color:#00161a}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding-left:16px;background:var(--card2)}
+.money:focus-within{border-color:var(--cy)}
+.money span{color:var(--mute);font-weight:700;font-size:20px}
+input[type=text]{font:700 28px Sora,sans-serif;border:0;background:transparent;color:var(--ink);padding:14px 12px;width:100%;outline:none}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pre button{font:inherit;font-size:14px;font-weight:600;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.pre button:hover{border-color:var(--cy);color:var(--cyt)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:20px}
+@media(max-width:560px){.row2{grid-template-columns:minmax(0,1fr)}.row2 .hid{display:none}}
+.num{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--card2)}
+.num input{font:600 18px Inter;padding:10px 12px}
+.num:focus-within{border-color:var(--cy)}
+.sw{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:500;font-size:15px;margin:0}
+.sw input{appearance:none;width:46px;height:26px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:.2s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked{background:var(--cy)}.sw input:checked::after{left:23px}
+.warn{margin-top:14px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);font-size:14px;font-weight:500}
+.warn[hidden]{display:none}
+.out .big{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px}
+.out .big span{color:var(--mute);font-weight:500}
+.out .big b{font:800 clamp(36px,5vw,52px) Sora,sans-serif;color:var(--cyt);letter-spacing:-.02em}
+.split{display:flex;height:14px;border-radius:8px;overflow:hidden;background:var(--line);margin:18px 0 6px}
+.split i{background:var(--cy);transition:width .3s}.split u{background:var(--bad);transition:width .3s}
+.lg{display:flex;gap:18px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--cy)}
+.lg span+span::before{background:var(--bad)}
+.lines{margin-top:18px}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.lines span{color:var(--mute)}.lines b{font-variant-numeric:tabular-nums;text-align:right}
+.lines .neg{color:var(--bad)}.lines .tot b{color:var(--cyt);font-size:17px}
+.month{margin-top:18px;border-radius:16px;background:var(--cysoft);padding:16px 18px}
+.month small{color:var(--mute);font-size:14px}.month b{display:block;font:700 24px Sora,sans-serif;margin-top:2px}
+.month[hidden]{display:none}
+
+/* fee table */
+.ft{margin-top:56px}
+.ft h3{font-size:24px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:20px}
+.fc{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:20px}
+.fc h4{margin:0 0 6px;font:700 16px Sora,sans-serif;color:var(--cyt)}
+.fc div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.fc div:first-of-type{border-top:0}
+.fc span{color:var(--mute)}.fc b{text-align:right;white-space:nowrap}
+
+/* control */
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:44px}
+
+/* faq */
+.fq{max-width:820px;margin:40px auto 0}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-weight:600;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:8px;top:14px;font-size:28px;color:var(--cyt);font-weight:400}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);padding-bottom:22px;max-width:64ch}
+
+/* white end */
+.end{background:#fff;color:#05090b}
+.end .lead{color:#52636b}
+.end .btn{color:#05090b;border-color:#d5dee2}.end .btn.p{color:#00161a;border-color:#22d3ee}
+.end .cbox{border-radius:28px;background:#05090b;color:#fff;padding:clamp(32px,5vw,64px);text-align:center;position:relative;overflow:hidden}
+.end .cbox::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:120%;background:radial-gradient(50% 50% at 50% 50%,#22d3ee44,transparent 70%)}
+.end .cbox>*{position:relative}
+.end .cbox .lead{color:#b8c7cd;margin-inline:auto}
+.end .cbox .btn:not(.p){color:#fff;border-color:#ffffff33}
+footer{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;padding-top:40px;border-top:1px solid #e4ebee;font-size:15px}
+footer h5{margin:0 0 12px;font:700 14px Inter;color:#05090b}
+footer a{display:block;text-decoration:none;color:#52636b;padding:4px 0}footer a:hover{color:#0e7490}
+footer p{color:#52636b;margin-top:12px;max-width:36ch}
+.copy{margin-top:40px;padding-top:20px;border-top:1px solid #e4ebee;color:#6b7b82;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer>div:first-child{grid-column:1/-1}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="lg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#22d3ee"/><path d="M12 28.5 16.2 12h13.3l-1.1 4.4h-8.6l-.8 3h7.6l-1 4H18l-1.3 5.1z" fill="#00161a"/><path d="M6.5 21.5h6M5 25.5h6" stroke="#00161a" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#00161a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="in">
+    <a class="logo" href="#topo" aria-label="FluxPay, início"><svg><use href="#lg"/></svg><span>FluxPay</span></a>
+    <ul>
+      <li><a href="#solucoes">Soluções</a></li>
+      <li><a href="#simulador">Taxas</a></li>
+      <li><a href="#controle">Segurança</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+    </ul>
+    <div class="nr">
+      <button id="tema" type="button" aria-label="Alternar tema claro e escuro">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn ghost" data-link="entrar" href="#comecar">Entrar</a>
+      <a class="btn p" data-link="cadastro" href="#comecar">Criar conta grátis</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="topo">
+  <div class="in">
+    <a class="tag" href="#simulador" style="text-decoration:none"><b>R$ 1,85</b>por Pix abaixo de R$ 100 · simule sua taxa</a>
+    <h1 style="margin-top:22px">Receba Pix na hora.<br><span class="c">Saque quando quiser.</span></h1>
+    <p class="lead">Gere cobranças por QR Code, copia e cola ou link, pague QR Codes com o saldo e saque para a sua chave Pix. Tudo pelo painel, no celular ou no computador.</p>
+    <div class="cta">
+      <a class="btn p" data-link="cadastro" href="#comecar">Criar conta grátis</a>
+      <a class="btn" href="#simulador">Simular quanto recebo</a>
+    </div>
+    <div class="chips">Funciona pelo <span>Painel</span><span>App no celular</span><span>Link de cobrança</span><span>API</span></div>
+
+    <div class="dash" aria-label="Exemplo do painel da FluxPay">
+      <div class="side">
+        <span class="logo"><svg><use href="#lg"/></svg>FluxPay</span>
+        <i class="on">Início</i><i>Extrato</i><i>Cobrar</i><i>Pagar</i><i>Sacar</i><i>Taxas</i><i>API</i>
+      </div>
+      <div class="main">
+        <div class="kp">
+          <div class="k s"><small>Saldo disponível</small><b>R$ 4.218,40</b><em>Entradas hoje R$ 1.792,70</em></div>
+          <div class="k"><small>Vendas hoje</small><b>23</b><em>Ticket médio R$ 77,94</em></div>
+          <div class="k"><small>Último saque</small><b>R$ 2.000</b><em>Para a chave Pix</em></div>
+        </div>
+        <div class="chart"><small class="ex">Receita da semana (exemplo)</small><svg id="spark" viewBox="0 0 600 120" preserveAspectRatio="none"></svg></div>
+        <div class="mov" id="mov"></div>
+      </div>
+      <div class="toast"><span class="ck"><svg width="18" height="18"><use href="#ok"/></svg></span><div><b>Pix aprovado</b><small>+ R$ 97,00 · agora</small></div></div>
+    </div>
+    <p class="ex" style="margin-top:14px">Valores ilustrativos.</p>
+  </div>
+</header>
+
+<section style="padding-inline:max(5vw,16px)">
+  <div class="in facts">
+    <div><b>Na hora</b><span>Pix cai no saldo</span></div>
+    <div><b>R$ 1,85</b><span>por Pix de R$ 5 a R$ 99,99</span></div>
+    <div><b>2,49%</b><span>+ R$ 1,85 de R$ 100 a R$ 1.000</span></div>
+    <div><b>R$ 0</b><span>para abrir a conta, usar link e API</span></div>
+  </div>
+</section>
+
+<section class="band center" id="receber">
+  <div class="in">
+    <p class="kicker">Receber</p>
+    <h2>Seu cliente paga uma vez.<br><span class="c">O saldo cai na hora.</span></h2>
+    <div class="seg" id="flowSeg" role="group" aria-label="Forma de pagamento">
+      <button type="button" aria-pressed="true" data-m="QR Code">QR Code</button>
+      <button type="button" aria-pressed="false" data-m="Copia e cola">Copia e cola</button>
+    </div>
+    <div class="flow" style="text-align:left">
+      <div class="fh">
+        <div><small>Cobrança Pix · <span id="flowM">QR Code</span></small><b id="flowV">R$ 149,90</b></div>
+        <div class="r"><small>Você recebe</small><b id="flowN">–</b></div>
+      </div>
+      <div class="trk" id="trk"><span class="bar" id="trkBar"></span></div>
+      <div class="ff"><span id="flowMsg">Aguardando pagamento…</span><span>exemplo</span></div>
+    </div>
+
+    <div class="g4" style="text-align:left">
+      <div class="cd">
+        <div class="vis"><svg class="qr" viewBox="0 0 25 25" id="qr1"></svg><div><small style="color:var(--mute);font-weight:400">Cobrança Pix</small><b style="display:block;font:700 20px Sora">R$ 89,90</b><span style="color:#f59e0b;font-size:13px">● Aguardando</span></div></div>
+        <small>Cobrança</small><h3>QR Code em um toque</h3>
+        <p>Gere pelo painel, pelo app ou pela API. O cliente paga no banco que já usa.</p>
+        <div class="pills"><span>Painel</span><span>App</span><span>API</span></div>
+      </div>
+      <div class="cd">
+        <div class="vis" style="flex-direction:column"><div class="code"><span>00020126580014br.gov.bcb.pix0136…</span><button class="mini" type="button" id="cp1">Copiar</button></div><span id="cpm" style="font-size:13px;color:var(--ok);min-height:20px"></span></div>
+        <small>Copia e cola</small><h3>Para quem compra no celular</h3>
+        <p>Um código pronto para colar no app do banco, sem precisar de outra tela.</p>
+        <div class="pills"><span>Checkout</span><span>WhatsApp</span><span>Link</span></div>
+      </div>
+      <div class="cd">
+        <div class="vis"><div class="ln"><div><span>Venda</span><b>R$ 149,90</b></div><div><span>Taxa</span><b class="neg">− R$ 5,58</b></div><div class="t"><span>Cai no saldo</span><b class="c">R$ 144,32</b></div></div></div>
+        <small>Taxa clara</small><h3>Você vê o líquido antes</h3>
+        <p>R$ 1,85 por Pix até R$ 99,99. De R$ 100 a R$ 1.000, 2,49% + R$ 1,85.</p>
+        <div class="pills"><span>Sem surpresa</span><span>Simulador</span></div>
+      </div>
+      <div class="cd">
+        <div class="vis"><div class="ln"><div><span>Link de cobrança</span><b class="c">R$ 0</b></div><div><span>API</span><b class="c">R$ 0</b></div><div><span>Extrato</span><b>Completo</b></div></div></div>
+        <small>Integração</small><h3>Link e API sem custo extra</h3>
+        <p>Venda pelo seu site, pelo WhatsApp ou pelas redes com um link de pagamento.</p>
+        <div class="pills"><span>Link</span><span>API</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="solucoes" style="padding-top:0">
+  <div class="in">
+    <div class="center"><p class="kicker">Soluções</p><h2>Uma conta para o dinheiro<br><span class="c">entrar, pagar e sair.</span></h2></div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" type="button" aria-selected="true" aria-controls="t1" id="b1">Receber</button>
+      <button role="tab" type="button" aria-selected="false" aria-controls="t2" id="b2">Pagar com saldo</button>
+      <button role="tab" type="button" aria-selected="false" aria-controls="t3" id="b3">Sacar</button>
+      <button role="tab" type="button" aria-selected="false" aria-controls="t4" id="b4">App</button>
+    </div>
+
+    <div class="pane" role="tabpanel" id="t1" aria-labelledby="b1">
+      <div>
+        <h3>Cobre do jeito que o cliente prefere.</h3>
+        <ul class="li">
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2M20 14v6h-6"/></svg></i><div><b>QR Code e copia e cola</b><span>A cobrança fica pronta em segundos.</span></div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></i><div><b>Link de cobrança</b><span>Mande pelo WhatsApp, Instagram ou e-mail.</span></div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></i><div><b>Saldo na hora</b><span>Assim que o Pix é confirmado, o valor já aparece no painel.</span></div></li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="hd"><b>Nova cobrança</b><small>exemplo</small></div>
+        <div class="fld"><span>Valor</span><b>R$ 97,00</b></div>
+        <div class="fld"><span>Descrição</span><b>Pedido #4821</b></div>
+        <div class="fld"><span>Taxa</span><b style="color:var(--bad)">− R$ 1,85</b></div>
+        <div class="fld" style="background:var(--cysoft)"><span>Você recebe</span><b class="c">R$ 95,15</b></div>
+        <span class="btn p pbtn">Gerar QR Code</span>
+      </div>
+    </div>
+
+    <div class="pane" role="tabpanel" id="t2" aria-labelledby="b2" hidden>
+      <div>
+        <h3>Pague QR Code e copia e cola <span class="c">com o que você já recebeu.</span></h3>
+        <ul class="li">
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg></i><div><b>Leia o QR Code</b><span>Aponte a câmera ou envie a imagem.</span></div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></i><div><b>Ou cole o código</b><span>Pix copia e cola de qualquer banco.</span></div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><div><b>Confira antes de pagar</b><span>Quem recebe, o valor e a taxa aparecem antes da confirmação.</span></div></li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="hd"><b>Pagar</b><small>Saldo <b style="color:var(--ink)">R$ 3.380,49</b></small></div>
+        <div class="scr"><svg class="qr" viewBox="0 0 25 25" id="qr2"></svg></div>
+        <div class="fld"><span>Valor</span><b>R$ 250,00</b></div>
+        <div class="fld"><span>Taxa</span><b style="color:var(--bad)">R$ 5,00</b></div>
+        <span class="btn p pbtn">Pagar com saldo</span>
+        <p class="ex center" style="margin-top:10px">exemplo</p>
+      </div>
+    </div>
+
+    <div class="pane" role="tabpanel" id="t3" aria-labelledby="b3" hidden>
+      <div>
+        <h3>Saque para a sua chave Pix <span class="c">a partir de R$ 1.</span></h3>
+        <ul class="li">
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></i><div><b>Qualquer chave Pix</b><span>CPF, CNPJ, e-mail, telefone ou chave aleatória.</span></div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg></i><div><b>Taxa fixa por faixa</b><span>R$ 1,85 até R$ 1.000. Até R$ 5.000 por saque.</span></div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i><div><b>Saque automático</b><span>No início os saques passam pela equipe. Depois de cumprir os requisitos, ficam automáticos.</span></div></li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="hd"><b>Sacar</b><small>Saldo <b style="color:var(--ink)">R$ 4.218,40</b></small></div>
+        <div class="fld"><span>Chave Pix</span><b>CPF ••• 012-34</b></div>
+        <div class="fld"><span>Valor</span><b>R$ 2.000,00</b></div>
+        <div class="fld"><span>Taxa</span><b style="color:var(--bad)">R$ 5,00</b></div>
+        <span class="btn p pbtn">Confirmar saque</span>
+        <p class="ex center" style="margin-top:10px">exemplo</p>
+      </div>
+    </div>
+
+    <div class="pane" role="tabpanel" id="t4" aria-labelledby="b4" hidden>
+      <div>
+        <h3>A FluxPay no seu celular, <span class="c">com aviso de cada Pix.</span></h3>
+        <ul class="li">
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></i><div><b>Instale pelo navegador</b><span>Abra o site no celular e toque em Instalar. Não precisa de loja de apps.</span></div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/></svg></i><div><b>Alerta de Pix na hora</b><span>Saiba que vendeu no mesmo segundo.</span></div></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></i><div><b>Vendas, saldo e saques</b><span>Acompanhe tudo de onde estiver.</span></div></li>
+        </ul>
+      </div>
+      <div class="phone">
+        <span class="logo" style="font-size:15px"><svg style="width:24px;height:24px"><use href="#lg"/></svg>FluxPay</span>
+        <div class="k s" style="margin-top:14px"><small>Saldo</small><b style="font-size:22px">R$ 4.218,40</b></div>
+        <div id="nts"></div>
+        <p class="ex center" style="margin-top:10px">exemplo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sim" id="simulador">
+  <div class="in">
+    <div class="center"><p class="kicker">Simulador de taxas</p><h2>Quanto você recebe e <span class="c">quanto paga de taxa.</span></h2>
+      <p class="lead">Digite o valor e veja na hora o que cai no seu saldo. Sem letra miúda.</p></div>
+
+    <div class="sg">
+      <div class="box">
+        <div class="modes" role="group" aria-label="O que você quer simular" id="modes">
+          <button type="button" data-m="rec" aria-pressed="true">Receber</button>
+          <button type="button" data-m="saq" aria-pressed="false">Sacar</button>
+          <button type="button" data-m="qr" aria-pressed="false">Pagar QR</button>
+        </div>
+        <label for="valor" id="vlab">Valor da venda</label>
+        <div class="money"><span>R$</span><input type="text" id="valor" inputmode="decimal" value="149,90" autocomplete="off"></div>
+        <div class="pre" id="pre"></div>
+        <div class="row2" id="recOpts">
+          <div><label for="qtd">Vendas por mês</label><div class="num"><input type="text" id="qtd" inputmode="numeric" value="30" autocomplete="off"></div></div>
+          <div><label for="sacar" class="hid" style="visibility:hidden">Saque</label><label class="sw"><input type="checkbox" id="sacar">Incluir saque para minha chave Pix</label></div>
+        </div>
+        <p class="warn" id="warn" hidden></p>
+      </div>
+
+      <div class="box out" aria-live="polite">
+        <div class="big"><span id="olab">Cai no seu saldo</span><b id="oval">–</b></div>
+        <div class="split" aria-hidden="true"><i id="sN"></i><u id="sT"></u></div>
+        <div class="lg"><span id="lgA">Você recebe</span><span>Taxa</span></div>
+        <div class="lines" id="lines"></div>
+        <div class="month" id="month"><small id="mlab">Em um mês</small><b id="mval">–</b><small id="mdet"></small></div>
+      </div>
+    </div>
+
+    <div class="ft">
+      <h3>Tabela completa de taxas</h3>
+      <div class="fg" id="fg"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="controle">
+  <div class="in">
+    <div class="center"><p class="kicker">Segurança</p><h2>Menos susto.<br><span class="c">Mais controle.</span></h2>
+      <p class="lead">Você vê cada passo do seu dinheiro, do Pix gerado ao saque concluído.</p></div>
+    <div class="ctl">
+      <div class="cd">
+        <div class="vis" style="display:block" id="ntc"></div>
+        <small>Notificações</small><h3>Tudo que acontece, você vê</h3>
+        <p>Pix gerado, pago, saque concluído e qualquer contestação aparecem no painel e no app.</p>
+      </div>
+      <div class="cd">
+        <div class="vis"><div class="ln"><div><span>Saque solicitado</span><b>R$ 2.000,00</b></div><div><span>Status</span><b style="color:#f59e0b">Em análise</b></div><div class="t"><span>Liberado</span><b class="c">Para sua chave</b></div></div></div>
+        <small>Saques revisados</small><h3>Dinheiro que sai é conferido</h3>
+        <p>Os saques passam pela aprovação da equipe até a conta cumprir os requisitos do saque automático.</p>
+      </div>
+      <div class="cd">
+        <div class="vis"><div class="ln"><div><span>MED aberto</span><b>Pedido #3310</b></div><div><span>Valor</span><b style="color:#f59e0b">Bloqueado</b></div><div class="t"><span>Sua defesa</span><b class="c">Pelo painel</b></div></div></div>
+        <small>Contestações (MED)</small><h3>Defenda sua venda</h3>
+        <p>Se um cliente contestar um Pix, você acompanha e envia sua defesa direto pelo painel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="duvidas" style="padding-top:0">
+  <div class="in">
+    <div class="center"><h2>Perguntas frequentes</h2></div>
+    <div class="fq" id="fq"></div>
+  </div>
+</section>
+
+<section class="band end" id="comecar">
+  <div class="in">
+    <div class="cbox">
+      <h2>Abra sua conta e receba<br>o primeiro Pix hoje.</h2>
+      <p class="lead">Cadastro online, conta grátis e saldo na hora.</p>
+      <div class="cta">
+        <a class="btn p" data-link="cadastro" href="#comecar">Criar conta grátis</a>
+        <a class="btn" data-link="entrar" href="#comecar">Já tenho conta</a>
+      </div>
+    </div>
+    <footer>
+      <div>
+        <span class="logo"><svg><use href="#lg"/></svg>FluxPay</span>
+        <p>Receba por Pix, pague QR Codes com o saldo e saque para a sua chave. Tudo em uma conta.</p>
+      </div>
+      <div><h5>Produto</h5><a href="#receber">Receber</a><a href="#solucoes">Pagar com saldo</a><a href="#solucoes">Sacar</a><a href="#simulador">Taxas</a></div>
+      <div><h5>Conta</h5><a data-link="cadastro" href="#comecar">Criar conta</a><a data-link="entrar" href="#comecar">Entrar</a><a href="#duvidas">Dúvidas</a></div>
+      <div><h5>Site</h5><a href="#topo">usepayflux.com.br</a><a href="#controle">Segurança</a></div>
+    </footer>
+    <div class="copy"><span>© 2026 FluxPay. Todos os direitos reservados.</span><span>Feito para quem vende por Pix.</span></div>
+  </div>
+</section>
+
+<script>
+{
+  // Coloque aqui os endereços reais de cadastro e login
+  const LINKS = { cadastro: '#comecar', entrar: '#comecar' };
+  document.querySelectorAll('[data-link]').forEach(a => a.href = LINKS[a.dataset.link]);
+
+  // Tema
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('fluxpay-tema'); if (t) root.dataset.theme = t; } catch {}
+  document.getElementById('tema').addEventListener('click', () => {
+    const t = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = t;
+    try { localStorage.setItem('fluxpay-tema', t); } catch {}
+  });
+
+  const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const ok = '<svg width="16" height="16"><use href="#ok"/></svg>';
+
+  // Taxas da FluxPay  [mín, máx, percentual, fixo]
+  const REC = [[5, 99.99, 0, 1.85], [100, 1000, 0.0249, 1.85]];
+  const SAQ = [[1, 1000, 0, 1.85], [1000.01, 2000, 0, 5], [2000.01, 3500, 0, 8], [3500.01, 5000, 0, 12]];
+  const QR  = [[1, 1000, 0, 5], [1000.01, 2000, 0, 10], [2000.01, 3500, 0, 13], [3500.01, 5000, 0, 17]];
+  const MED = 5;
+  const faixa = (t, v) => t.find(f => v >= f[0] - 1e-9 && v <= f[1] + 1e-9);
+  const taxa = (t, v) => { const f = faixa(t, v); return f ? Math.round((v * f[2] + f[3]) * 100) / 100 : null; };
+  const desc = f => (f[2] ? (f[2] * 100).toLocaleString('pt-BR') + '% + ' : '') + brl(f[3]);
+
+  // Painel de exemplo
+  const movs = [['Pix recebido · Pedido #4821', '+ R$ 97,00'], ['Pix recebido · Pedido #4820', '+ R$ 149,90'], ['Saque para chave Pix', '− R$ 2.000,00']];
+  document.getElementById('mov').innerHTML = movs.map(m => `<div class="mv"><span>${m[0]}</span><b class="${m[1][0] === '−' ? 'o' : ''}">${m[1]}</b></div>`).join('');
+  {
+    const pts = [30, 42, 38, 55, 50, 68, 62, 80, 74, 92, 88, 104];
+    const xs = i => i * 600 / (pts.length - 1), ys = v => 115 - v;
+    let d = `M0 ${ys(pts[0])}`;
+    for (let i = 1; i < pts.length; i++) { const x0 = xs(i - 1), x1 = xs(i), cx = (x0 + x1) / 2; d += ` C${cx} ${ys(pts[i - 1])} ${cx} ${ys(pts[i])} ${x1} ${ys(pts[i])}`; }
+    document.getElementById('spark').innerHTML = `<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs><path d="${d} L600 120 L0 120Z" fill="url(#sg)"/><path d="${d}" fill="none" stroke="#22d3ee" stroke-width="3" vector-effect="non-scaling-stroke"/>`;
+  }
+
+  // QR decorativo
+  const qr = (id, seed) => {
+    let s = seed; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    const N = 25, f = (y, x) => { const a = y < 7 ? y : y - (N - 7), b = x < 7 ? x : x - (N - 7); return Math.max(Math.abs(a - 3), Math.abs(b - 3)) !== 2; };
+    let o = '';
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const fi = (y < 7 && x < 7) || (y < 7 && x >= N - 7) || (y >= N - 7 && x < 7);
+      if (fi ? f(y, x) : r() > .5) o += `<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`;
+    }
+    document.getElementById(id).innerHTML = `<g fill="#05090b">${o}</g>`;
+  };
+  qr('qr1', 7); qr('qr2', 23);
+
+  // Fluxo da cobrança
+  const passos = [['Gerada', 'QR Code na tela'], ['Paga', 'Confirmada em segundos'], ['No saldo', 'Disponível na conta'], ['Sacada', 'Na sua chave Pix']];
+  const trk = document.getElementById('trk');
+  trk.insertAdjacentHTML('beforeend', passos.map(p => `<div class="sp"><i>${ok}</i><b>${p[0]}</b><span>${p[1]}</span></div>`).join(''));
+  const fv = 149.90;
+  document.getElementById('flowN').textContent = brl(fv - taxa(REC, fv));
+  const msgs = ['Cobrança gerada. Aguardando pagamento…', 'Pix confirmado pelo banco do cliente.', 'Saldo disponível na sua conta.', 'Saque enviado para a sua chave Pix.'];
+  let st = 0;
+  const step = () => {
+    trk.querySelectorAll('.sp').forEach((e, i) => e.classList.toggle('on', i <= st));
+    document.getElementById('trkBar').style.width = (st / 3 * 75) + '%';
+    document.getElementById('flowMsg').textContent = msgs[st];
+    st = (st + 1) % 4;
+  };
+  step();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(step, 1600);
+  else { st = 3; step(); }
+  const fseg = document.getElementById('flowSeg');
+  fseg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    fseg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.getElementById('flowM').textContent = b.dataset.m;
+    msgs[0] = b.dataset.m === 'QR Code' ? 'Cobrança gerada. Aguardando pagamento…' : 'Código copia e cola enviado ao cliente…';
+    passos[0][1] = b.dataset.m === 'QR Code' ? 'QR Code na tela' : 'Código enviado';
+    trk.querySelector('.sp span').textContent = passos[0][1];
+    st = 0; step();
+  });
+  document.getElementById('cp1').addEventListener('click', () => { document.getElementById('cpm').textContent = '✓ Código copiado (exemplo)'; });
+
+  // Abas de soluções
+  const tabs = document.getElementById('tabs');
+  const tbs = [...tabs.querySelectorAll('[role=tab]')];
+  const pick = b => {
+    tbs.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    b.focus({ preventScroll: true });
+  };
+  tabs.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) pick(b); });
+  tabs.addEventListener('keydown', e => {
+    const i = tbs.indexOf(document.activeElement); if (i < 0) return;
+    if (e.key === 'ArrowRight') pick(tbs[(i + 1) % tbs.length]);
+    if (e.key === 'ArrowLeft') pick(tbs[(i - 1 + tbs.length) % tbs.length]);
+  });
+  tbs.forEach((x, i) => x.tabIndex = i ? -1 : 0);
+
+  const notes = [['Pix aprovado', '+ R$ 97,00 · agora'], ['Pix aprovado', '+ R$ 149,90 · 2 min'], ['Saque concluído', 'R$ 2.000,00 · 1 h']];
+  const nhtml = notes.map(n => `<div class="nt"><span class="ck">${ok}</span><div><b>${n[0]}</b><small>${n[1]}</small></div></div>`).join('');
+  document.getElementById('nts').innerHTML = nhtml;
+  document.getElementById('ntc').innerHTML = nhtml;
+
+  // Tabela de taxas
+  const faixaTxt = f => `${brl(f[0])} a ${brl(f[1])}`;
+  const tabela = [
+    ['Receber Pix', REC.map(f => [faixaTxt(f), desc(f)])],
+    ['Saque para chave Pix', SAQ.map(f => [faixaTxt(f), brl(f[3])])],
+    ['Pagar QR Code / copia e cola', QR.map(f => [faixaTxt(f), brl(f[3])])],
+    ['Outras condições', [['Link de cobrança e API', 'Sem custo extra'], ['Contestação (MED) recebida', brl(MED) + ' por MED'], ['Recebimento por Pix', 'Mín. R$ 5 · máx. R$ 1.000'], ['Saque', 'Mín. R$ 1 · máx. R$ 5.000'], ['Pix no saldo', 'Na hora']]]
+  ];
+  document.getElementById('fg').innerHTML = tabela.map(([t, rows]) =>
+    `<div class="fc"><h4>${t}</h4>${rows.map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>`).join('');
+
+  // Simulador
+  const M = {
+    rec: { lab: 'Valor da venda', out: 'Cai no seu saldo', a: 'Você recebe', t: REC, min: 5, max: 1000, pre: [19.9, 49.9, 97, 149.9, 297, 997], erro: 'Cada Pix recebido precisa ser de R$ 5,00 a R$ 1.000,00.' },
+    saq: { lab: 'Valor do saque', out: 'Cai na sua chave Pix', a: 'Valor do saque', t: SAQ, min: 1, max: 5000, pre: [100, 500, 1000, 2000, 3500, 5000], erro: 'Cada saque precisa ser de R$ 1,00 a R$ 5.000,00.' },
+    qr:  { lab: 'Valor do QR Code', out: 'Sai do seu saldo', a: 'Valor pago', t: QR, min: 1, max: 5000, pre: [50, 250, 800, 1500, 3000, 5000], erro: 'Cada pagamento precisa ser de R$ 1,00 a R$ 5.000,00.' }
+  };
+  let modo = 'rec';
+  const $ = id => document.getElementById(id);
+  const inp = $('valor'), qtd = $('qtd'), sac = $('sacar');
+  const num = s => { const v = parseFloat(String(s).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.')); return isFinite(v) ? v : 0; };
+  const line = (a, b, c = '') => `<div class="${c}"><span>${a}</span><b class="${c === 'neg' ? 'neg' : ''}">${b}</b></div>`;
+
+  // Saca um total em parcelas de até R$ 5.000 e soma as taxas
+  const saqueTotal = total => {
+    let resto = Math.round(total * 100) / 100, fee = 0, n = 0;
+    while (resto >= 1) {
+      const p = Math.min(resto, 5000), t = taxa(SAQ, p);
+      if (t === null || p - t <= 0) break;
+      fee += t; resto = Math.round((resto - p) * 100) / 100; n++;
+    }
+    return { fee: Math.round(fee * 100) / 100, n };
+  };
+
+  const calc = () => {
+    const m = M[modo], v = num(inp.value), fora = v < m.min || v > m.max;
+    $('warn').hidden = !(v && fora); $('warn').textContent = m.erro;
+    $('olab').textContent = m.out; $('lgA').textContent = m.a;
+    $('recOpts').hidden = modo !== 'rec';
+    if (!v || fora) {
+      $('oval').textContent = '–'; $('lines').innerHTML = ''; $('month').hidden = true;
+      $('sN').style.width = '0'; $('sT').style.width = '0'; return;
+    }
+    const f = faixa(m.t, v), t = taxa(m.t, v);
+    let L = '', liq, base = v;
+    if (modo === 'rec') {
+      liq = v - t;
+      L = line('Valor da venda', brl(v)) + line('Taxa (' + desc(f) + ')', '− ' + brl(t), 'neg') + line('Cai no saldo', brl(liq), 'tot');
+      const n = Math.max(0, Math.floor(num(qtd.value)));
+      if (n > 0) {
+        const bruto = v * n, taxas = t * n, saldo = liq * n;
+        let det = `${n} vendas de ${brl(v)} · ${brl(bruto)} vendidos · ${brl(taxas)} em taxas`;
+        let fim = saldo;
+        if (sac.checked) { const s = saqueTotal(saldo); fim = saldo - s.fee; det += ` · ${s.n} ${s.n === 1 ? 'saque' : 'saques'} (${brl(s.fee)})`; }
+        $('mlab').textContent = sac.checked ? 'Em um mês, na sua chave Pix' : 'Em um mês, no seu saldo';
+        $('mval').textContent = brl(fim); $('mdet').textContent = det; $('month').hidden = false;
+      } else $('month').hidden = true;
+      if (sac.checked) {
+        const s = saqueTotal(liq);
+        L += line('Taxa do saque', '− ' + brl(s.fee), 'neg') + line('Na sua chave Pix', brl(liq - s.fee), 'tot');
+        liq = liq - s.fee;
+      }
+    } else if (modo === 'saq') {
+      liq = v;
+      L = line('Valor do saque', brl(v)) + line('Taxa do saque', brl(t), 'neg') + line('Sai do seu saldo', brl(v + t)) + line('Cai na sua chave Pix', brl(v), 'tot');
+      base = v + t; $('month').hidden = true;
+    } else {
+      liq = v;
+      L = line('Valor do QR Code', brl(v)) + line('Taxa', brl(t), 'neg') + line('Sai do seu saldo', brl(v + t), 'tot');
+      base = v + t; $('month').hidden = true;
+    }
+    const total = modo === 'rec' ? v : base;
+    $('oval').textContent = brl(modo === 'qr' ? v + t : liq);
+    $('lines').innerHTML = L;
+    $('sN').style.width = (liq / total * 100) + '%';
+    $('sT').style.width = ((total - liq) / total * 100) + '%';
+  };
+
+  const renderPre = () => { $('pre').innerHTML = M[modo].pre.map(p => `<button type="button" data-v="${p}">${brl(p).replace(',00', '')}</button>`).join(''); };
+  $('pre').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; inp.value = (+b.dataset.v).toLocaleString('pt-BR', { minimumFractionDigits: 2 }); calc(); });
+  $('modes').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    modo = b.dataset.m;
+    $('modes').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('vlab').textContent = M[modo].lab;
+    inp.value = M[modo].pre[modo === 'rec' ? 3 : 3].toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+    renderPre(); calc();
+  });
+  inp.addEventListener('input', calc); qtd.addEventListener('input', calc); sac.addEventListener('change', calc);
+  inp.addEventListener('blur', () => { const v = num(inp.value); if (v) inp.value = v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); });
+  renderPre(); calc();
+
+  // Dúvidas
+  const faq = [
+    ['Quanto custa para receber um Pix?', 'De R$ 5,00 a R$ 99,99 a taxa é fixa de R$ 1,85. De R$ 100,00 a R$ 1.000,00 é 2,49% + R$ 1,85. Use o simulador acima para ver o valor exato.'],
+    ['Quando o dinheiro fica disponível?', 'Na hora. Assim que o Pix é confirmado, o valor aparece no seu saldo.'],
+    ['Qual o valor mínimo e máximo por Pix?', 'Cada Pix recebido pode ser de R$ 5,00 a R$ 1.000,00.'],
+    ['Como funciona o saque?', 'Você saca para a sua chave Pix a partir de R$ 1,00, até R$ 5.000,00 por saque. A taxa vai de R$ 1,85 a R$ 12,00 conforme o valor. No início os saques passam pela aprovação da equipe. Quando a conta cumpre os requisitos, eles ficam automáticos.'],
+    ['Posso pagar contas com o saldo?', 'Sim. Você paga QR Codes e Pix copia e cola direto do saldo, com taxa de R$ 5,00 a R$ 17,00 conforme o valor.'],
+    ['O que é MED?', 'É o Mecanismo Especial de Devolução do Pix, usado quando um cliente contesta um pagamento. Quando uma contestação é aberta contra uma venda sua, é cobrada uma taxa de R$ 5,00 e o valor fica bloqueado até a decisão. Você pode enviar sua defesa pelo painel.'],
+    ['Link de cobrança e API têm custo?', 'Não. Você paga só as taxas das transações.'],
+    ['Tem app?', 'Sim. Abra a FluxPay no navegador do celular e toque em Instalar para ter acesso rápido e alertas de Pix.']
+  ];
+  $('fq').innerHTML = faq.map((f, i) => `<details${i ? '' : ' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+}
+</script>
+
+<div id="ed" contenteditable="false">
+  <style>
+  #ed{position:fixed;left:16px;bottom:16px;z-index:99;width:min(300px,calc(100vw - 32px));background:#0c1114;color:#fff;border:1px solid #22d3ee66;border-radius:18px;padding:16px;font:14px/1.4 Inter,sans-serif;box-shadow:0 20px 60px #000a}
+  #ed b{font:700 15px Sora,sans-serif;display:flex;justify-content:space-between;align-items:center}
+  #ed .r{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+  #ed input[type=color]{width:44px;height:32px;border:1px solid #1b252a;border-radius:8px;background:none;padding:2px;cursor:pointer}
+  #ed button{font:600 14px Inter;min-height:40px;border-radius:10px;border:1px solid #1b252a;background:#11181c;color:#fff;cursor:pointer;flex:1}
+  #ed button.on{background:#22d3ee;color:#00161a;border-color:#22d3ee}
+  #ed small{color:#9db0b8;display:block;margin-top:10px;font-size:13px}
+  #ed.min .bd{display:none}
+  </style>
+  <b>Modo esboço <button type="button" id="edMin" style="flex:none;min-height:32px;padding:0 10px">–</button></b>
+  <div class="bd">
+    <div class="r"><button type="button" id="edTxt">Editar textos</button></div>
+    <div class="r"><span>Cor de destaque</span><input type="color" id="edCy" value="#22d3ee"></div>
+    <div class="r"><span>Fundo</span><input type="color" id="edBg" value="#000000"></div>
+    <div class="r"><span>Cartões</span><input type="color" id="edCd" value="#0c1114"></div>
+    <div class="r"><button type="button" id="edCopy">Copiar HTML</button><button type="button" id="edReset">Desfazer tudo</button></div>
+    <small id="edMsg">Ative "Editar textos" e clique em qualquer texto da página para mudar.</small>
+  </div>
+</div>
+<script>
+{
+  const r = document.documentElement, ed = document.getElementById('ed'), msg = document.getElementById('edMsg');
+  const tx = document.getElementById('edTxt');
+  tx.addEventListener('click', () => {
+    const on = document.body.contentEditable !== 'true';
+    document.body.contentEditable = on; ed.contentEditable = false;
+    tx.classList.toggle('on', on); tx.textContent = on ? 'Parar de editar' : 'Editar textos';
+    msg.textContent = on ? 'Clique em um texto e digite. Os botões só funcionam com a edição desligada.' : 'Edição desligada. Teste o simulador e os botões.';
+  });
+  const cor = (id, vars) => document.getElementById(id).addEventListener('input', e => vars.forEach(v => r.style.setProperty(v, e.target.value)));
+  cor('edCy', ['--cy', '--cyt']);
+  cor('edBg', ['--bg']);
+  cor('edCd', ['--card', '--card2']);
+  document.getElementById('edMin').addEventListener('click', e => { ed.classList.toggle('min'); e.target.textContent = ed.classList.contains('min') ? '+' : '–'; });
+  document.getElementById('edReset').addEventListener('click', () => location.reload());
+  document.getElementById('edCopy').addEventListener('click', async () => {
+    const c = r.cloneNode(true);
+    c.querySelector('#ed')?.remove(); c.querySelectorAll('script').forEach(s => { if (s.textContent.includes('edTxt')) s.remove(); });
+    c.querySelector('body').removeAttribute('contenteditable');
+    try { await navigator.clipboard.writeText('<!DOCTYPE html>\n' + c.outerHTML); msg.textContent = 'HTML copiado. Cole em um arquivo .html ou me mande.'; }
+    catch { msg.textContent = 'Não deu para copiar aqui. Abra a página no navegador e tente de novo.'; }
+  });
+}
+</script>
+</body>
+</html>
