@@ -357,108 +357,119 @@ footer p{color:#5b6b72;margin-top:14px;max-width:34ch}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* ===== Tela de cadastro / entrar (só HTML + CSS; abre com #criar e #entrar) ===== */
-.cad{position:fixed;inset:0;z-index:200;display:none;grid-template-columns:1.05fr 1fr;background:#f7fafb;color:#060b0e;overflow:auto}
+.cad{position:fixed;inset:0;z-index:200;display:none;grid-template-columns:1fr 1fr;background:#eef1f3;color:#0b1014;overflow:auto;color-scheme:light;font-family:Inter,system-ui,sans-serif}
 .cad:target{display:grid;animation:cadIn .35s cubic-bezier(.2,.8,.2,1)}
-@keyframes cadIn{from{opacity:0;transform:scale(.985)}}
+@keyframes cadIn{from{opacity:0}}
 body:has(.cad:target){overflow:hidden}
-.cad .cl{position:relative;background:#000;color:#fff;padding:40px clamp(24px,4.5vw,64px);overflow:hidden;display:flex;flex-direction:column;min-height:100vh}
-.cad .cl::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 80% 60% at 30% 20%,#000,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 30% 20%,#000,transparent 75%)}
-.cad .cl::after{content:"";position:absolute;width:520px;height:520px;left:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,#22d3ee38,transparent 65%);filter:blur(10px)}
-.cad .cl>*{position:relative;z-index:1}
-.cad .lg{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
-.cad .lg svg{width:34px;height:34px}
-.cad .pl{display:inline-flex;align-items:center;gap:10px;margin-top:54px;padding:6px 14px 6px 6px;border-radius:999px;background:#0c1114;border:1px solid #1b252a;font-size:13px;color:#b9c7cd;width:max-content;max-width:100%}
-.cad .pl b{background:#22d3ee;color:#001317;border-radius:999px;padding:4px 12px;font-weight:800}
-.cad h2.ch{font-size:clamp(38px,4.4vw,60px);line-height:1.02;letter-spacing:-.04em;margin:24px 0 0;font-weight:800}
-.cad h2.ch span{background:linear-gradient(90deg,#22d3ee,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.cad .cl p{color:#9db0b8;max-width:44ch;margin:16px 0 0}
-.cad .pv{margin-top:auto;padding-top:40px;display:grid;gap:12px;max-width:440px}
-.cad .pv small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#22d3ee}
-.cad .sd{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(140deg,#0e2a31,#0c1114 70%);border:1px solid #1b3a42;border-radius:18px;padding:18px 20px}
-.cad .sd span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9db0b8}
-.cad .sd b{font-size:28px;letter-spacing:-.03em}
-.cad .tw{position:relative;height:62px}
-.cad .tt{position:absolute;inset:0;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#0c1114;border:1px solid #1b252a;font-size:13.5px;opacity:0;animation:cadT 12s infinite both}
-.cad .tt:nth-child(2){animation-delay:4s}.cad .tt:nth-child(3){animation-delay:8s}
-.cad .tt i{width:34px;height:34px;border-radius:50%;background:#34d3991a;color:#34d399;display:grid;place-items:center;font-style:normal;font-weight:800;flex:none}
-.cad .tt small{display:block;color:#9db0b8;font-size:12px;letter-spacing:0;text-transform:none;font-weight:400}
-.cad .tt em{margin-left:auto;color:#34d399;font-style:normal;font-weight:700;white-space:nowrap}
-@keyframes cadT{0%{opacity:0;transform:translateY(-14px)}5%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateY(10px)}}
-.cad .cr{display:flex;flex-direction:column;padding:32px clamp(20px,5vw,88px) 28px;min-height:100vh}
-.cad .x{align-self:flex-end;display:inline-flex;align-items:center;gap:6px;color:#5b6b72;font-weight:600;font-size:14px;text-decoration:none;padding:8px 12px;border-radius:10px}
-.cad .x:hover{background:#eaf1f3;color:#060b0e}
-.cad .bx{margin:auto 0;width:100%;max-width:520px;align-self:center;padding:30px 0}
-.cad .tb{display:grid;grid-template-columns:1fr 1fr;background:#e8eef0;border-radius:14px;padding:4px;margin-bottom:34px}
-.cad .tb a{text-align:center;padding:10px;border-radius:11px;font-weight:700;font-size:14px;color:#5b6b72;text-decoration:none}
-.cad .tb a.on{background:#fff;color:#060b0e;box-shadow:0 2px 10px #0a1a2014}
-.cad h3{font-size:34px;letter-spacing:-.035em;margin:0;line-height:1.1}
-.cad .su{color:#5b6b72;margin:10px 0 0}
-.cad ol{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;counter-reset:e}
-.cad ol li{counter-increment:e;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e3eaed;border-radius:14px;padding:13px 16px;font-weight:600;font-size:15px}
-.cad ol li::before{content:counter(e);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid #d5e0e4;color:#5b6b72;font-size:13px;font-weight:800;flex:none;animation:cadS 9s infinite}
-.cad ol li small{margin-left:auto;color:#5b6b72;font-weight:500;font-size:13px;text-align:right}
-.cad ol li:nth-child(2)::before{animation-delay:1.5s}.cad ol li:nth-child(3)::before{animation-delay:3s}.cad ol li:nth-child(4)::before{animation-delay:4.5s}.cad ol li:nth-child(5)::before{animation-delay:6s}.cad ol li:nth-child(6)::before{animation-delay:7.5s}
-@keyframes cadS{0%,14%{background:#22d3ee;border-color:#22d3ee;color:#001317;box-shadow:0 0 0 5px #22d3ee2a}20%,100%{background:none;border-color:#d5e0e4;color:#5b6b72;box-shadow:none}}
-.cad .go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:26px;padding:16px;border-radius:14px;background:#060b0e;color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 14px 34px -14px #060b0e;transition:transform .2s}
-.cad .go:hover{transform:translateY(-2px)}
-.cad .go svg{width:18px;height:18px}
-.cad .go.cy{background:#22d3ee;color:#001317;box-shadow:0 14px 34px -14px #22d3ee}
-.cad .ok{display:grid;gap:10px;margin-top:26px}
-.cad .ok div{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e3eaed;border-radius:14px;padding:14px 16px;font-size:14.5px}
-.cad .ok i{width:30px;height:30px;border-radius:10px;background:#22d3ee1f;color:#0e7490;display:grid;place-items:center;font-style:normal;font-weight:800;flex:none}
-.cad .rw{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:#5b6b72}
-.cad .rw a{color:#0e7490;font-weight:700;text-decoration:none}
-.cad .ft{color:#7b8a90;font-size:12.5px;text-align:center}
-@media(max-width:960px){.cad{grid-template-columns:1fr}.cad .cl{min-height:0;padding:24px 20px 26px}.cad .pl{display:none}.cad .cl p,.cad .pv{display:none}.cad h2.ch{font-size:32px;margin-top:14px}.cad .cr{min-height:0;padding:16px 18px 24px}.cad .bx{padding:10px 0 24px}.cad ol li small{display:none}}
-@media(prefers-reduced-motion:reduce){.cad *,.cad{animation:none!important}.cad .tt:first-child{opacity:1}}
-
-.cad{color-scheme:light}
-.cad label{margin-bottom:0;color:inherit;font-size:inherit;font-weight:inherit}
-.cad .fd label{color:#1c2a30}
-.cad .op b{color:#060b0e}
-.cad h3,.cad h4{color:#060b0e}
-.cad .chk input{appearance:auto;-webkit-appearance:auto;background:none;border:0;padding:0;box-shadow:none;width:18px;height:18px}
-/* Etapas do cadastro sem JavaScript: rádios #et1..#et6 controlam qual etapa aparece */
-.cad .et{position:absolute;opacity:0;pointer-events:none}
-.cad .st{display:none}
-.cad #et1:checked~.cr .s1,.cad #et2:checked~.cr .s2,.cad #et3:checked~.cr .s3,.cad #et4:checked~.cr .s4,.cad #et5:checked~.cr .s5,.cad #et6:checked~.cr .s6{display:block;animation:cadIn .3s}
-.cad .bars{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 0 26px}
-.cad .bars i{height:5px;border-radius:5px;background:#dde6e9}
-.cad #et1:checked~.cr .bars i:nth-child(-n+1),.cad #et2:checked~.cr .bars i:nth-child(-n+2),.cad #et3:checked~.cr .bars i:nth-child(-n+3),.cad #et4:checked~.cr .bars i:nth-child(-n+4),.cad #et5:checked~.cr .bars i:nth-child(-n+5),.cad #et6:checked~.cr .bars i{background:linear-gradient(90deg,#22d3ee,#0e7490)}
-.cad .eb{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0e7490}
-.cad h4{font-size:24px;letter-spacing:-.03em;margin:6px 0 0;line-height:1.15}
-.cad .ops{display:grid;gap:10px;margin-top:20px}
-.cad .ops.g2{grid-template-columns:1fr 1fr}
-.cad .op{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #e3eaed;border-radius:14px;padding:13px 14px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
-.cad .op:hover{border-color:#b8cdd3}
-.cad .op input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:2px solid #c9d6db;border-radius:50%;margin:0;flex:none;display:grid;place-items:center}
-.cad .op input[type=checkbox]{border-radius:6px}
-.cad .op input:checked{border-color:#22d3ee;background:#22d3ee;box-shadow:inset 0 0 0 3px #fff}
-.cad .op input[type=checkbox]:checked{box-shadow:none;background:#22d3ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' stroke='%23001317' stroke-width='3.4' fill='none'/%3E%3C/svg%3E") center/14px no-repeat}
-.cad .op:has(input:checked){border-color:#22d3ee;box-shadow:0 0 0 4px #22d3ee22}
-.cad .op b{display:block;font-size:15px}
-.cad .op small{display:block;color:#5b6b72;font-size:12.5px}
-.cad .fd{display:grid;gap:6px;margin-top:14px}
-.cad .fd label{font-size:13.5px;font-weight:600}
-.cad .fd input{width:100%;box-sizing:border-box;font:inherit;font-size:15.5px;padding:13px 14px;border-radius:12px;border:1.5px solid #dbe4e8;background:#fff;color:#060b0e;outline:none;transition:border-color .2s,box-shadow .2s}
-.cad .fd input:focus{border-color:#22d3ee;box-shadow:0 0 0 4px #22d3ee22}
-.cad .fd input:user-invalid{border-color:#e11d48}
-.cad .fd small{display:none;color:#e11d48;font-size:12.5px}
-.cad .fd:has(input:user-invalid) small{display:block}
-.cad .g2f{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.cad .outro{display:none}
-.cad .s4:has(.nOutro:checked) .outro{display:grid}
-.cad .chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:13.5px;color:#3d4b51;cursor:pointer}
-.cad .chk input{width:18px;height:18px;margin:1px 0 0;accent-color:#0e7490;flex:none}
-.cad .nv2{display:flex;gap:10px;margin-top:22px}
-.cad .nv2 .go{margin-top:0;flex:1}
-.cad .bk{display:flex;align-items:center;justify-content:center;padding:16px 20px;border-radius:14px;border:1.5px solid #dbe4e8;background:#fff;font-weight:700;cursor:pointer;color:#060b0e}
-.cad .bk:hover{border-color:#b8cdd3}
-.cad label.go{cursor:pointer;margin-top:0}
-.cad .s1:not(:has(input:checked)) .next,.cad .s2:not(:has(input:checked)) .next,.cad .s3:not(:has(input:checked)) .next,.cad .s4:not(:has(input:checked)) .next,.cad .s5:has(input:invalid) .next,.cad .s6:has(input:invalid) .fin,.cad .ent:has(input:invalid) .fin{opacity:.4;pointer-events:none;box-shadow:none}
-.cad .dica{font-size:12.5px;color:#5b6b72;margin-top:10px;text-align:center}
-.cad .s1:has(input:checked) .dica,.cad .s2:has(input:checked) .dica,.cad .s3:has(input:checked) .dica,.cad .s4:has(input:checked) .dica,.cad .s5:not(:has(input:invalid)) .dica,.cad .s6:not(:has(input:invalid)) .dica,.cad .ent:not(:has(input:invalid)) .dica{visibility:hidden}
-.cad .lin{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:13.5px}
-.cad .lin .chk{margin:0}
-.cad .lin a{color:#0e7490;font-weight:700;text-decoration:none}
-@media(max-width:560px){.cad .ops.g2,.cad .g2f{grid-template-columns:1fr}}
+.cad label{margin-bottom:0;color:inherit;font-size:inherit;font-weight:inherit;display:block}
+.cad h3,.cad h4{color:#0b1014;margin:0}
+/* lado escuro */
+.cad .k-cl{position:relative;background:#05080a;color:#fff;padding:44px clamp(24px,5vw,72px) 36px;overflow:hidden;display:flex;flex-direction:column;min-height:100vh}
+.cad .k-cl::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 10% 0%,#22d3ee26,transparent 70%),radial-gradient(ellipse 60% 40% at 90% 100%,#0e749026,transparent 70%)}
+.cad .k-cl>*{position:relative;z-index:1}
+.cad .k-lg{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.cad .k-lg svg{width:36px;height:36px}
+.cad .k-pl{display:inline-flex;align-items:center;gap:10px;margin-top:64px;padding:5px 14px 5px 5px;border-radius:999px;background:#0d1417;border:1px solid #1a272c;font-size:14px;font-weight:600;color:#e6f2f5;width:max-content;max-width:100%}
+.cad .k-pl b{background:#22d3ee;color:#001317;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px}
+.cad h2.k-ch{font-size:clamp(40px,4.4vw,64px);line-height:1.02;letter-spacing:-.045em;margin:26px 0 0;font-weight:800;color:#fff}
+.cad h2.k-ch span{color:#22d3ee}
+.cad .k-cl p{color:#a7b6bc;max-width:46ch;margin:18px 0 0;font-size:17px}
+.cad .k-pv{margin-top:auto;padding-top:44px;max-width:470px;width:100%}
+.cad .k-pv>small{display:block;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#22d3ee;margin-bottom:14px}
+.cad .k-sd{display:flex;justify-content:space-between;align-items:center;background:#0b1316;border:1px solid #17262b;border-radius:16px;padding:18px 22px}
+.cad .k-sd span{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#d5e3e7}
+.cad .k-sd .k-rl{height:1.2em;overflow:hidden;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.cad .k-sd .k-rl i{display:block;font-style:normal;animation:cadSaldo 12s infinite cubic-bezier(.6,0,.3,1)}
+.cad .k-sd .k-rl i b{display:block;height:1.2em}
+@keyframes cadSaldo{0%,22%{transform:translateY(0)}25%,47%{transform:translateY(-1.2em)}50%,72%{transform:translateY(-2.4em)}75%,97%{transform:translateY(-3.6em)}100%{transform:translateY(-3.6em)}}
+.cad .k-lst{position:relative;height:198px;overflow:hidden;margin-top:12px;mask-image:linear-gradient(#000 45%,transparent);-webkit-mask-image:linear-gradient(#000 45%,transparent)}
+.cad .k-lst>div{animation:cadLst 12s infinite cubic-bezier(.6,0,.3,1);transform:translateY(-198px)}
+@keyframes cadLst{0%,22%{transform:translateY(-198px)}25%,47%{transform:translateY(-132px)}50%,72%{transform:translateY(-66px)}75%,100%{transform:translateY(0)}}
+.cad .k-it{height:58px;margin-bottom:8px;display:flex;align-items:center;gap:14px;padding:0 18px;border-radius:14px;background:#0b1316;border:1px solid #17262b;position:relative}
+.cad .k-it i{width:30px;height:30px;border-radius:50%;background:#34d3991a;color:#34d399;display:grid;place-items:center;font-style:normal;font-weight:800;flex:none;font-size:14px}
+.cad .k-it b{font-size:15px;display:block;color:#fff}
+.cad .k-it small{display:block;color:#7f9198;font-size:12.5px}
+.cad .k-it em{margin-left:auto;text-align:right;font-style:normal;color:#34d399;font-weight:800;font-size:17px;white-space:nowrap}
+.cad .k-it em small{color:#34d399;font-weight:700;font-size:12px}
+.cad .k-it .k-ag{position:absolute;right:14px;top:-9px;background:#1b2a30;color:#e6f2f5;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
+.cad .k-tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.cad .k-tl div{background:#0b1316;border:1px solid #17262b;border-radius:14px;padding:12px 14px;min-width:0}
+.cad .k-tl small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7f9198}
+.cad .k-tl b{display:block;font-size:14px;margin-top:4px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cad .k-tl b span{display:none}
+.cad .k-pv p.k-demo{font-size:12px;color:#5f7279;margin-top:12px}
+/* lado claro */
+.cad .k-cr{display:flex;flex-direction:column;padding:34px clamp(20px,5vw,90px) 30px;min-height:100vh}
+.cad .k-x{align-self:flex-end;display:inline-flex;align-items:center;gap:6px;color:#55656c;font-weight:600;font-size:15px;text-decoration:none;padding:8px 10px;border-radius:10px}
+.cad .k-x svg{width:16px;height:16px}
+.cad .k-x:hover{color:#0b1014;background:#e2e8eb}
+.cad .k-bx{margin:auto 0;width:100%;max-width:600px;align-self:center;padding:34px 0}
+.cad .k-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.cad h3{font-size:clamp(34px,3.4vw,44px);letter-spacing:-.04em;line-height:1}
+.cad .k-hd p{color:#55656c;font-size:15px;margin:0}
+.cad .k-hd a,.cad .k-lk{color:#0e7490;font-weight:700;text-decoration:none}
+.cad .k-hd a:hover,.cad .k-lk:hover{text-decoration:underline}
+.cad .k-su{color:#55656c;margin:10px 0 0;font-size:15.5px;line-height:1.5}
+/* etapas */
+.cad .k-et{position:absolute;opacity:0;pointer-events:none}
+.cad .k-st{display:none}
+.cad #et1:checked~.k-cr .s1,.cad #et2:checked~.k-cr .s2,.cad #et3:checked~.k-cr .s3,.cad #et4:checked~.k-cr .s4,.cad #et5:checked~.k-cr .s5,.cad #et6:checked~.k-cr .s6{display:block;animation:cadIn .3s}
+.cad .k-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:24px 0 14px}
+.cad .k-bars i{height:4px;border-radius:4px;background:#d6dfe3}
+.cad #et1:checked~.k-cr .k-bars i:nth-child(-n+1),.cad #et2:checked~.k-cr .k-bars i:nth-child(-n+2),.cad #et3:checked~.k-cr .k-bars i:nth-child(-n+3),.cad #et4:checked~.k-cr .k-bars i:nth-child(-n+4),.cad #et5:checked~.k-cr .k-bars i:nth-child(-n+5),.cad #et6:checked~.k-cr .k-bars i{background:#0891b2}
+.cad .k-chips{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 30px}
+.cad .k-chips li{display:flex;align-items:center;gap:7px;font-size:13.5px;color:#8a989e;font-weight:500}
+.cad .k-chips li i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;border:1.5px solid transparent}
+.cad #et1:checked~.k-cr .k-chips li:nth-child(1),.cad #et2:checked~.k-cr .k-chips li:nth-child(2),.cad #et3:checked~.k-cr .k-chips li:nth-child(3),.cad #et4:checked~.k-cr .k-chips li:nth-child(4),.cad #et5:checked~.k-cr .k-chips li:nth-child(5),.cad #et6:checked~.k-cr .k-chips li:nth-child(6){color:#0b1014;font-weight:700}
+.cad #et1:checked~.k-cr .k-chips li:nth-child(1) i,.cad #et2:checked~.k-cr .k-chips li:nth-child(2) i,.cad #et3:checked~.k-cr .k-chips li:nth-child(3) i,.cad #et4:checked~.k-cr .k-chips li:nth-child(4) i,.cad #et5:checked~.k-cr .k-chips li:nth-child(5) i,.cad #et6:checked~.k-cr .k-chips li:nth-child(6) i{border-color:#0891b2;color:#0891b2}
+.cad #et2:checked~.k-cr .k-chips li:nth-child(-n+1) i,.cad #et3:checked~.k-cr .k-chips li:nth-child(-n+2) i,.cad #et4:checked~.k-cr .k-chips li:nth-child(-n+3) i,.cad #et5:checked~.k-cr .k-chips li:nth-child(-n+4) i,.cad #et6:checked~.k-cr .k-chips li:nth-child(-n+5) i{background:#0891b2;color:#fff}
+.cad h4{font-size:26px;letter-spacing:-.03em;line-height:1.15}
+.cad .k-ops{display:grid;gap:12px;margin-top:22px;grid-template-columns:1fr 1fr}
+.cad .k-op{display:block;text-align:center;background:#f6f8f9;border:1.5px solid #e1e8eb;border-radius:14px;padding:16px 14px;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
+.cad .k-op:hover{border-color:#b9cbd1;background:#fff}
+.cad .k-op input{position:absolute;opacity:0;pointer-events:none}
+.cad .k-op:has(input:checked){border-color:#22d3ee;background:#fff;box-shadow:0 0 0 4px #22d3ee26}
+.cad .k-op b{display:block;font-size:16px;color:#1b262b;font-weight:600}
+.cad .k-op small{display:block;color:#6b7a80;font-size:13px;margin-top:3px}
+.cad .k-op:has(input:focus-visible){outline:2px solid #0891b2;outline-offset:2px}
+/* planos: a lista vem do painel em {{taxas}} */
+.cad .k-planos ul{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cad .k-planos li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;background:#f6f8f9;border:1.5px solid #e1e8eb;border-radius:14px;padding:16px 14px}
+.cad .k-planos li span{font-size:16px;font-weight:600;color:#1b262b}
+.cad .k-planos li b{font-size:13px;font-weight:500;color:#6b7a80}
+.cad .k-fd{display:grid;gap:7px;margin-top:16px}
+.cad .k-fd label{font-size:14px;font-weight:700;color:#1b262b}
+.cad .k-fd input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:15px 16px;border-radius:12px;border:1.5px solid #dde5e9;background:#fff;color:#0b1014;outline:none;transition:border-color .2s,box-shadow .2s}
+.cad .k-fd input::placeholder{color:#97a5ab}
+.cad .k-fd input:focus{border-color:#22d3ee;box-shadow:0 0 0 4px #22d3ee26}
+.cad .k-fd input:user-invalid{border-color:#e11d48}
+.cad .k-fd small{display:none;color:#e11d48;font-size:12.5px}
+.cad .k-fd:has(input:user-invalid) small{display:block}
+.cad .k-g2f{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.cad .k-outro{display:none}
+.cad .s5:has(.nOutro:checked) .k-outro{display:grid}
+.cad .k-chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:#3d4b51;cursor:pointer}
+.cad .k-chk input{appearance:auto;-webkit-appearance:auto;width:18px;height:18px;margin:1px 0 0;accent-color:#0891b2;flex:none}
+.cad .k-nv2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:30px}
+.cad .k-go{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:12px;background:#0891b2;color:#fff;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;box-shadow:0 14px 30px -14px #0891b2;transition:transform .2s,opacity .2s}
+.cad .k-go:hover{transform:translateY(-2px)}
+.cad .k-go svg{width:18px;height:18px}
+.cad .k-go.k-w{width:100%;box-sizing:border-box;margin-top:30px;padding:18px}
+.cad .k-bk{display:inline-flex;align-items:center;gap:6px;padding:14px 18px;border-radius:12px;border:1.5px solid #dde5e9;background:#fff;font-weight:700;cursor:pointer;color:#0b1014}
+.cad .k-bk svg{width:16px;height:16px}
+.cad .k-bk:hover{border-color:#b9cbd1}
+.cad .s1 .k-nv2{justify-content:flex-end}
+.cad .s2:not(:has(input:checked)) .k-next,.cad .s3:not(:has(input:checked)) .k-next,.cad .s4:not(:has(input:checked)) .k-next,.cad .s5:not(:has(input:checked)) .k-next,.cad .s6:has(input:invalid) .k-fin,.cad .k-ent:has(input:invalid) .k-fin{opacity:.45;pointer-events:none;box-shadow:none}
+.cad .k-dica{font-size:13px;color:#6b7a80;margin:10px 0 0;text-align:right}
+.cad .s1 .k-dica,.cad .s2:has(input:checked) .k-dica,.cad .s3:has(input:checked) .k-dica,.cad .s4:has(input:checked) .k-dica,.cad .s5:has(input:checked) .k-dica,.cad .s6:not(:has(input:invalid)) .k-dica,.cad .k-ent:not(:has(input:invalid)) .k-dica{visibility:hidden}
+.cad .k-ent .k-dica{text-align:center}
+.cad .k-lin{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:14px}
+.cad .k-seg{display:inline-flex;align-items:center;gap:6px;color:#55656c}
+.cad .k-seg svg{width:15px;height:15px}
+.cad .k-ft{color:#7b8a90;font-size:12.5px;text-align:center;margin:0}
+@media(max-width:960px){.cad{grid-template-columns:1fr}.cad .k-cl{min-height:0;padding:22px 20px 26px}.cad .k-pl,.cad .k-cl p,.cad .k-pv{display:none}.cad h2.k-ch{font-size:32px;margin-top:16px}.cad .k-cr{min-height:0;padding:14px 18px 24px}.cad .k-bx{padding:10px 0 24px}.cad .k-chips li span{display:none}}
+@media(max-width:560px){.cad .k-ops,.cad .k-planos ul,.cad .k-g2f{grid-template-columns:1fr}.cad h3{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.cad,.cad *{animation:none!important}}
+.cad:not(:has([name=cTicket]:checked)) .k-tl .tk0,.cad:has(#tk1:checked) .k-tl .tk1,.cad:has(#tk2:checked) .k-tl .tk2,.cad:has(#tk3:checked) .k-tl .tk3,.cad:has(#tk4:checked) .k-tl .tk4,.cad:has(#tk5:checked) .k-tl .tk5{display:inline}
+.cad:not(:has([name=cFat]:checked)) .k-tl .ft0,.cad:has(#ft1:checked) .k-tl .ft1,.cad:has(#ft2:checked) .k-tl .ft2,.cad:has(#ft3:checked) .k-tl .ft3,.cad:has(#ft4:checked) .k-tl .ft4,.cad:has(#ft5:checked) .k-tl .ft5,.cad:has(#ft6:checked) .k-tl .ft6{display:inline}
+.cad:not(:has([name=cNicho]:checked)) .k-tl .ni0,.cad:has(#ni1:checked) .k-tl .ni1,.cad:has(#ni2:checked) .k-tl .ni2,.cad:has(#ni3:checked) .k-tl .ni3,.cad:has(#ni4:checked) .k-tl .ni4,.cad:has(#ni5:checked) .k-tl .ni5,.cad:has(#ni6:checked) .k-tl .ni6{display:inline}

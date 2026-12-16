@@ -52,3 +52,6 @@ onde o painel faz o cadastro e o login de verdade.
 Atualização: a tela de cadastro tem as 6 etapas com os campos (ticket, faturamento, uso,
 nicho, dados e senha) e a tela Entrar pede e-mail e senha. Os botões só liberam com tudo
 preenchido. No fim, o cliente vai para {{link_cadastro}} / {{link_entrar}} e confirma lá.
+Atualização: telas de Criar conta e Entrar no estilo da referência. Etapa 1 "Escolha o plano"
+mostra {{taxas}} (os planos do painel). Os quadros Ticket/Faturamento/Nicho do lado escuro
+mostram o que o cliente marcou.

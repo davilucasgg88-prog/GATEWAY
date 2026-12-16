@@ -5,6 +5,12 @@
   // No painel, {{link_cadastro}} e {{link_entrar}} viram os links reais. Só fora do painel (prévia) usa os endereços acima.
   document.querySelectorAll('[data-link]').forEach(a => { if (a.getAttribute('href').includes('{{')) a.href = LINKS[a.dataset.link]; });
 
+  document.querySelectorAll('[data-taxas]').forEach(el => {
+    if (!el.innerHTML.includes('{' + '{')) return;
+    const p = [['Vendedor', 'até R$ 100,00: 4% + R$ 3,35 · acima: 6,49% + R$ 3,35'], ['Ghost V1', '12% + R$ 4,50 · até R$ 5000,00 por Pix'], ['Ghost V2', '23% + R$ 3,50']];
+    el.innerHTML = '<ul class="taxas">' + p.map(x => '<li><span>' + x[0] + '</span> <b>' + x[1] + '</b></li>').join('') + '</ul>';
+  });
+
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
