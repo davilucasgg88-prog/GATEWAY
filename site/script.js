@@ -2,7 +2,8 @@
 {
   // Endereços reais de cadastro e login
   const LINKS = { cadastro: 'https://usepayflux.com.br/', entrar: 'https://usepayflux.com.br/' };
-  document.querySelectorAll('[data-link]').forEach(a => a.href = LINKS[a.dataset.link]);
+  // No painel, {{link_cadastro}} e {{link_entrar}} viram os links reais. Só fora do painel (prévia) usa os endereços acima.
+  document.querySelectorAll('[data-link]').forEach(a => { if (a.getAttribute('href').includes('{{')) a.href = LINKS[a.dataset.link]; });
 
   const $ = id => document.getElementById(id);
   const root = document.documentElement;

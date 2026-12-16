@@ -34,3 +34,8 @@ ESBOÇOS (para mexer e ver como fica)
 - esboco.html: landing com o painel "Modo esboço" (editar textos e cores).
 - conta-esboco.html: página de criar conta/entrar com o mesmo painel.
 Abra no navegador, edite e use "Copiar HTML" para guardar.
+- painel-esboco.html: painel do cliente (dashboard) com Cobrar, Extrato, Sacar, Pagar, Taxas e MED.
+
+BOTÕES CRIAR CONTA / ENTRAR NO PAINEL
+Os botões usam {{link_cadastro}} e {{link_entrar}}, iguais ao modelo base.
+O painel troca esses campos pelos links reais ao publicar. Não apague esses campos.

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esboço · Painel FluxPay</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cy:#22d3ee;--cyt:#67e8f9;--bg:#000;--side:#05090b;--card:#0c1114;--card2:#11181c;--line:#1b252a;--txt:#f2f7f8;--mute:#8a9ba3;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185}
+:root[data-theme=light]{--bg:#f4f7f8;--side:#fff;--card:#fff;--card2:#f0f5f6;--line:#e2eaed;--txt:#0a1215;--mute:#5d6e75;--cyt:#0e7490}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+/* lateral */
+.side{background:var(--side);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;margin:0 8px 22px}
+.logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--cy),#0891b2);display:grid;place-items:center;color:#00161a;font-style:normal;font-weight:900}
+.side small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:14px 12px 6px}
+.nv{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--mute);font-weight:500;text-align:left;width:100%;transition:.2s}
+.nv:hover{background:var(--card2);color:var(--txt)}
+.nv.on{background:var(--card2);color:var(--txt);font-weight:600}
+.nv.on svg{color:var(--cy)}
+.nv svg{width:18px;height:18px;flex:none}
+.side .plano{margin-top:auto;background:var(--card2);border-radius:14px;padding:14px;font-size:13px;color:var(--mute)}
+.side .plano b{display:block;color:var(--txt);font-size:14px}
+/* topo */
+main{padding:22px 30px 60px;min-width:0}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.top h1{font-size:24px;letter-spacing:-.03em;margin-right:auto}
+.top .tag{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px;background:var(--card);padding:7px 12px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pu 1.8s infinite}
+@keyframes pu{70%{box-shadow:0 0 0 8px transparent}}
+.ib{width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center;position:relative}
+.ib svg{width:18px;height:18px}
+.ib em{position:absolute;top:6px;right:7px;min-width:16px;height:16px;border-radius:9px;background:var(--cy);color:#00161a;font:700 10px/16px Inter;font-style:normal;padding:0 4px;display:none}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--cy),#0e7490);display:grid;place-items:center;color:#00161a;font-weight:800}
+.mn{display:none}
+/* cartões */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.c{background:var(--card);border-radius:20px;padding:20px;min-width:0}
+.c h3{font-size:13px;font-weight:600;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.big{font-size:34px;font-weight:800;letter-spacing:-.035em;margin:8px 0 4px}
+.mid{font-size:24px;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px}
+.up{color:var(--ok);font-size:13px;font-weight:600}
+.sub{color:var(--mute);font-size:13px}
+.saldo{grid-column:span 5;background:linear-gradient(140deg,color-mix(in srgb,var(--cy) 24%,var(--card)),var(--card) 65%)}
+.k{grid-column:span 7/span 7}
+.ks{grid-column:span 7;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ks .c{padding:18px}
+.acts{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;background:var(--card2);transition:.2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--cy);color:#00161a;box-shadow:0 10px 30px -12px var(--cy)}
+.btn svg{width:16px;height:16px}
+.chart{grid-column:span 8}
+.chart svg{width:100%;height:210px;margin-top:10px;display:block}
+.per{display:flex;gap:4px;background:var(--card2);border-radius:10px;padding:3px}
+.per button{padding:5px 10px;border-radius:8px;font-size:12px;color:var(--mute)}
+.per button.on{background:var(--card);color:var(--txt);font-weight:600}
+.meta{grid-column:span 4}
+.bar{height:10px;border-radius:9px;background:var(--card2);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),#0891b2);border-radius:9px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.donut{display:flex;gap:18px;align-items:center;margin-top:18px}
+.donut svg{width:92px;height:92px;transform:rotate(-90deg)}
+.donut ul{list-style:none;padding:0;display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.donut li b{color:var(--txt)}
+.donut li i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.movs{grid-column:span 12}
+.tb{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.tb th{text-align:left;font-size:12px;color:var(--mute);font-weight:500;padding:8px 10px}
+.tb td{padding:12px 10px;border-top:1px solid var(--line);white-space:nowrap}
+.tb td:last-child,.tb th:last-child{text-align:right}
+.tb tr.new td{animation:nw 2.4s}
+@keyframes nw{0%{background:color-mix(in srgb,var(--cy) 20%,transparent)}}
+.st{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.st.w{background:color-mix(in srgb,var(--warn) 15%,transparent);color:var(--warn)}
+.st.b{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.pos{color:var(--ok);font-weight:700}.neg{color:var(--mute);font-weight:700}
+.wrap-tb{overflow-x:auto}
+/* telas */
+.vw{display:none}.vw.on{display:block;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.two{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
+.fl{display:grid;gap:6px;margin-top:16px}
+.fl label{font-size:13px;color:var(--mute);font-weight:500}
+.in{display:flex;align-items:center;gap:8px;background:var(--card2);border-radius:12px;padding:0 14px;border:1px solid transparent}
+.in:focus-within{border-color:var(--cy)}
+.in span{color:var(--mute);font-weight:600}
+.in input,.in select{flex:1;min-width:0;background:none;border:0;outline:0;padding:13px 0;font-size:16px;font-weight:600}
+.in select option{background:var(--card)}
+.res{background:var(--card2);border-radius:16px;padding:16px;margin-top:16px;display:grid;gap:8px;font-size:14px}
+.res div{display:flex;justify-content:space-between}
+.res .t{border-top:1px solid var(--line);padding-top:10px;font-weight:800;font-size:16px}
+.res .t b{color:var(--cyt)}
+.err{color:var(--bad);font-size:13px;margin-top:8px;min-height:18px}
+.qrw{display:grid;place-items:center;gap:14px;text-align:center;padding:10px 0}
+.qr{width:190px;height:190px;background:#fff;border-radius:18px;padding:12px}
+.code{display:flex;gap:8px;align-items:center;background:var(--card2);border-radius:12px;padding:8px 8px 8px 14px;font-size:12.5px;width:100%;max-width:360px}
+.code span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute);text-align:left}
+.empty{color:var(--mute);text-align:center;padding:40px 10px;font-size:14px}
+.fx{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{padding:7px 13px;border-radius:999px;background:var(--card2);font-size:13px;color:var(--mute)}
+.chip.on{background:var(--cy);color:#00161a;font-weight:700}
+.taxas{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.taxas .c div{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.taxas .c div:first-of-type{border:0;margin-top:6px}
+.taxas b{color:var(--cyt)}
+/* avisos */
+.toasts{position:fixed;top:18px;right:18px;z-index:60;display:grid;gap:10px;width:300px}
+.toast{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:13px 14px;box-shadow:0 20px 50px -14px #000c,0 0 0 1px var(--line);font-size:13.5px;animation:ti .45s cubic-bezier(.2,.8,.2,1)}
+.toast i{width:36px;height:36px;border-radius:11px;background:var(--cy);color:#00161a;display:grid;place-items:center;font-style:normal;font-weight:800;flex:none}
+.toast small{display:block;color:var(--mute);font-size:12px}
+.toast b.v{margin-left:auto;color:var(--ok);white-space:nowrap}
+.toast.out{opacity:0;transform:translateX(20px);transition:.4s}
+@keyframes ti{from{opacity:0;transform:translateY(-12px) scale(.96)}}
+.demo{font-size:12px;color:var(--mute);text-align:center;margin-top:26px}
+@media(max-width:1100px){.saldo,.ks,.chart,.meta{grid-column:span 12}.two,.taxas{grid-template-columns:1fr}}
+@media(max-width:800px){
+ .app{grid-template-columns:1fr}
+ .side{position:fixed;inset:0 auto 0 0;width:250px;z-index:70;transform:translateX(-100%);transition:.3s;box-shadow:20px 0 60px #000a}
+ .side.open{transform:none}
+ .mn{display:grid}
+ main{padding:16px 14px 50px}
+ .ks{grid-template-columns:1fr 1fr}.ks .c:last-child{grid-column:span 2}
+ .big{font-size:30px}
+ .top .tag{display:none}
+ .toasts{left:14px;right:14px;width:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+ <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+ <symbol id="i-pct" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+ <symbol id="i-sh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+</svg>
+
+<div class="toasts" id="toasts"></div>
+<div class="app">
+ <aside class="side" id="side">
+  <div class="logo"><i>F</i>FluxPay</div>
+  <small>Menu</small>
+  <button class="nv on" data-v="inicio"><svg><use href="#i-home"/></svg>Início</button>
+  <button class="nv" data-v="cobrar"><svg><use href="#i-qr"/></svg>Cobrar</button>
+  <button class="nv" data-v="extrato"><svg><use href="#i-list"/></svg>Extrato</button>
+  <button class="nv" data-v="sacar"><svg><use href="#i-up"/></svg>Sacar</button>
+  <button class="nv" data-v="pagar"><svg><use href="#i-scan"/></svg>Pagar QR Code</button>
+  <small>Conta</small>
+  <button class="nv" data-v="taxas"><svg><use href="#i-pct"/></svg>Taxas</button>
+  <button class="nv" data-v="med"><svg><use href="#i-sh"/></svg>Infrações (MED)</button>
+  <div class="plano"><b>Plano Vendedor</b>Pix de entrada, Pix de saída e QR Code</div>
+ </aside>
+
+ <main>
+  <div class="top">
+   <button class="ib mn" id="menu" aria-label="Abrir menu"><svg><use href="#i-menu"/></svg></button>
+   <h1 id="ttl">Início</h1>
+   <span class="tag"><i class="dot"></i>Demonstração ao vivo</span>
+   <button class="ib" id="tema" aria-label="Mudar tema"><svg><use href="#i-moon"/></svg></button>
+   <button class="ib" id="sino" aria-label="Notificações"><svg><use href="#i-bell"/></svg><em id="nc">0</em></button>
+   <div class="av">A</div>
+  </div>
+
+  <!-- INÍCIO -->
+  <section class="vw on" id="v-inicio">
+   <div class="grid">
+    <div class="c saldo">
+     <h3>Saldo disponível <span class="up" id="sDelta"></span></h3>
+     <div class="big" id="saldo">R$ 0,00</div>
+     <div class="sub">Bloqueado em MED: <b id="bloq">R$ 0,00</b></div>
+     <div class="acts">
+      <button class="btn p" data-go="cobrar"><svg><use href="#i-qr"/></svg>Cobrar</button>
+      <button class="btn" data-go="sacar"><svg><use href="#i-up"/></svg>Sacar</button>
+      <button class="btn" data-go="pagar"><svg><use href="#i-scan"/></svg>Pagar</button>
+     </div>
+    </div>
+    <div class="ks">
+     <div class="c"><h3>Entradas hoje</h3><div class="mid" id="ent">R$ 0,00</div><span class="up">▲ ao vivo</span></div>
+     <div class="c"><h3>Vendas hoje</h3><div class="mid" id="vend">0</div><span class="sub">Ticket médio <b id="tick">–</b></span></div>
+     <div class="c"><h3>Taxas hoje</h3><div class="mid" id="tx">R$ 0,00</div><span class="sub">Detalhe no extrato</span></div>
+    </div>
+    <div class="c chart">
+     <h3>Recebimentos <div class="per" id="per"><button class="on" data-p="h">Hoje</button><button data-p="7">7 dias</button><button data-p="30">30 dias</button></div></h3>
+     <svg id="spark" viewBox="0 0 600 210" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="c meta">
+     <h3>Meta do dia <span id="mPct">0%</span></h3>
+     <div class="mid" id="mVal">R$ 0 <small class="sub">de R$ 3.000</small></div>
+     <div class="bar"><i id="mBar"></i></div>
+     <div class="donut">
+      <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--card2)" stroke-width="4"/><circle id="dq" cx="18" cy="18" r="15.9" fill="none" stroke="var(--cy)" stroke-width="4" stroke-dasharray="70 100" stroke-linecap="round"/></svg>
+      <ul><li><i style="background:var(--cy)"></i>QR Code <b id="pq">70%</b></li><li><i style="background:var(--card2)"></i>Copia e cola <b id="pc">30%</b></li></ul>
+     </div>
+    </div>
+    <div class="c movs">
+     <h3>Últimas movimentações <button class="btn" data-go="extrato" style="padding:7px 12px;font-size:12.5px">Ver extrato</button></h3>
+     <div class="wrap-tb"><table class="tb"><thead><tr><th>Tipo</th><th>Descrição</th><th>Hora</th><th>Status</th><th>Valor</th></tr></thead><tbody id="ult"></tbody></table></div>
+    </div>
+   </div>
+  </section>
+
+  <!-- COBRAR -->
+  <section class="vw" id="v-cobrar">
+   <div class="two">
+    <div class="c">
+     <h3>Nova cobrança Pix</h3>
+     <div class="fl"><label for="cVal">Valor da cobrança</label><div class="in"><span>R$</span><input id="cVal" inputmode="decimal" value="149,90"></div></div>
+     <div class="fl"><label for="cDesc">Descrição (opcional)</label><div class="in"><input id="cDesc" placeholder="Ex.: Curso online" maxlength="40"></div></div>
+     <div class="fl"><label>Forma</label><div class="fx" id="cTipo"><button class="chip on" data-t="QR Code">QR Code</button><button class="chip" data-t="Copia e cola">Copia e cola</button><button class="chip" data-t="Link">Link de cobrança</button></div></div>
+     <div class="res"><div><span>Cliente paga</span><b id="cP">–</b></div><div><span>Taxa FluxPay</span><b id="cT">–</b></div><div class="t"><span>Cai no seu saldo</span><b id="cL">–</b></div></div>
+     <div class="err" id="cErr"></div>
+     <button class="btn p" id="cGo" style="width:100%">Gerar cobrança</button>
+    </div>
+    <div class="c">
+     <h3>Cobrança <span id="cSt"></span></h3>
+     <div id="cBox" class="empty">Gere uma cobrança para ver o QR Code aqui.</div>
+    </div>
+   </div>
+  </section>
+
+  <!-- EXTRATO -->
+  <section class="vw" id="v-extrato">
+   <div class="c">
+    <h3>Extrato <div class="per" id="fil"><button class="on" data-f="tudo">Tudo</button><button data-f="in">Entradas</button><button data-f="out">Saídas</button></div></h3>
+    <div class="wrap-tb"><table class="tb"><thead><tr><th>Tipo</th><th>Descrição</th><th>Hora</th><th>Taxa</th><th>Status</th><th>Valor</th></tr></thead><tbody id="ext"></tbody></table></div>
+   </div>
+  </section>
+
+  <!-- SACAR -->
+  <section class="vw" id="v-sacar">
+   <div class="two">
+    <div class="c">
+     <h3>Saque por Pix</h3>
+     <div class="fl"><label for="sVal">Valor do saque</label><div class="in"><span>R$</span><input id="sVal" inputmode="decimal" value="500,00"></div></div>
+     <div class="fl"><label for="sCh">Chave Pix</label><div class="in"><input id="sCh" placeholder="CPF, e-mail, celular ou chave aleatória" value="ana@email.com"></div></div>
+     <div class="res"><div><span>Você recebe</span><b id="sR">–</b></div><div><span>Taxa de saque</span><b id="sT">–</b></div><div class="t"><span>Sai do saldo</span><b id="sS">–</b></div></div>
+     <div class="err" id="sErr"></div>
+     <button class="btn p" id="sGo" style="width:100%">Pedir saque</button>
+     <p class="sub" style="margin-top:12px">Saques passam pela aprovação da equipe até a conta cumprir os requisitos de saque automático. Mín. R$ 1,00 · máx. R$ 5.000,00 por saque.</p>
+    </div>
+    <div class="c"><h3>Seus saques</h3><div class="wrap-tb"><table class="tb"><thead><tr><th>Chave</th><th>Hora</th><th>Status</th><th>Valor</th></tr></thead><tbody id="sq"></tbody></table></div></div>
+   </div>
+  </section>
+
+  <!-- PAGAR -->
+  <section class="vw" id="v-pagar">
+   <div class="two">
+    <div class="c">
+     <h3>Pagar QR Code ou copia e cola</h3>
+     <div class="fl"><label for="pCod">Código Pix copia e cola</label><div class="in"><input id="pCod" placeholder="Cole o código aqui" value="00020126580014br.gov.bcb.pix0136a1f3-loja-exemplo"></div></div>
+     <div class="fl"><label for="pVal">Valor</label><div class="in"><span>R$</span><input id="pVal" inputmode="decimal" value="250,00"></div></div>
+     <div class="res"><div><span>Valor do pagamento</span><b id="pV">–</b></div><div><span>Taxa</span><b id="pT">–</b></div><div class="t"><span>Sai do saldo</span><b id="pS">–</b></div></div>
+     <div class="err" id="pErr"></div>
+     <button class="btn p" id="pGo" style="width:100%">Pagar com saldo</button>
+    </div>
+    <div class="c"><h3>Como funciona</h3><p class="sub" style="margin-top:12px">Cole o código Pix (ou leia o QR Code pelo app), confira o valor e a taxa e confirme. O pagamento sai do seu saldo na hora.</p></div>
+   </div>
+  </section>
+
+  <!-- TAXAS -->
+  <section class="vw" id="v-taxas">
+   <div class="taxas">
+    <div class="c"><h3>Pix recebido</h3><div><span>R$ 5,00 a R$ 99,99</span><b>R$ 1,85</b></div><div><span>R$ 100,00 a R$ 1.000,00</span><b>2,49% + R$ 1,85</b></div><div><span>Recebimento</span><b>Na hora</b></div></div>
+    <div class="c"><h3>Saque Pix</h3><div><span>R$ 1,00 a R$ 1.000,00</span><b>R$ 1,85</b></div><div><span>até R$ 2.000,00</span><b>R$ 5,00</b></div><div><span>até R$ 3.500,00</span><b>R$ 8,00</b></div><div><span>até R$ 5.000,00</span><b>R$ 12,00</b></div></div>
+    <div class="c"><h3>Pagar QR Code / copia e cola</h3><div><span>R$ 1,00 a R$ 1.000,00</span><b>R$ 5,00</b></div><div><span>até R$ 2.000,00</span><b>R$ 10,00</b></div><div><span>até R$ 3.500,00</span><b>R$ 13,00</b></div><div><span>até R$ 5.000,00</span><b>R$ 17,00</b></div></div>
+    <div class="c"><h3>Outros</h3><div><span>MED (por pedido)</span><b>R$ 5,00</b></div><div><span>Link de cobrança e API</span><b>Sem custo extra</b></div><div><span>Abrir a conta</span><b>Grátis</b></div></div>
+   </div>
+  </section>
+
+  <!-- MED -->
+  <section class="vw" id="v-med">
+   <div class="c">
+    <h3>Infrações (MED)</h3>
+    <p class="sub" style="margin-top:8px">Quando um cliente pede devolução pelo banco, o valor fica bloqueado até a defesa ser decidida. Taxa de R$ 5,00 por MED.</p>
+    <div class="wrap-tb"><table class="tb"><thead><tr><th>Pedido</th><th>Motivo</th><th>Status</th><th></th><th>Valor</th></tr></thead><tbody id="medT"></tbody></table></div>
+   </div>
+  </section>
+
+  <p class="demo">Esboço com dados de exemplo e as taxas reais da FluxPay. Nenhum valor é real.</p>
+ </main>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const num = s => { const v = parseFloat(String(s).replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.')); return isNaN(v) ? 0 : v; };
+const r2 = v => Math.round(v * 100) / 100;
+const hora = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Taxas reais: [mín, máx, %, fixo]
+const REC = [[5, 99.99, 0, 1.85], [100, 1000, .0249, 1.85]];
+const SAQ = [[1, 1000, 0, 1.85], [1000.01, 2000, 0, 5], [2000.01, 3500, 0, 8], [3500.01, 5000, 0, 12]];
+const QR = [[1, 1000, 0, 5], [1000.01, 2000, 0, 10], [2000.01, 3500, 0, 13], [3500.01, 5000, 0, 17]];
+const fee = (T, v) => { const f = T.find(f => v >= f[0] && v <= f[1] + 1e-9); return f ? r2(v * f[2] + f[3]) : null; };
+
+const S = { saldo: 4218.40, bloq: 97, ent: 0, vend: 0, tx: 0, qr: 0, cc: 0, notif: 0, mov: [], saq: [] }; S.qr = 7; S.cc = 3;
+const add = m => { m.h = hora(); S.mov.unshift(m); S.mov = S.mov.slice(0, 40); };
+// histórico inicial
+[['in', 'Pix recebido', 'Curso online', 97, 'ok'], ['out', 'Saque Pix', 'ana@email.com', 800, 'ok'], ['in', 'Pix recebido', 'Assinatura', 49.9, 'ok'], ['in', 'Pix recebido', 'Mentoria', 297, 'ok']].forEach(([d, t, ds, v, st]) => {
+  const tx = d === 'in' ? fee(REC, v) : fee(SAQ, v); add({ d, t, ds, v, tx, st });
+});
+S.mov.reverse();
+
+// contador animado
+const anim = (el, to, fmt) => {
+  const from = el._v ?? to; el._v = to;
+  if (calm || from === to) { el.textContent = fmt(to); return; }
+  const t0 = performance.now();
+  const f = t => { const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+};
+
+// gráfico
+const SER = { h: [8, 14, 11, 20, 18, 26, 24, 33, 30, 41, 38, 46], 7: [30, 42, 38, 55, 50, 64, 72], 30: Array.from({ length: 30 }, (_, i) => 20 + i * 1.6 + Math.sin(i) * 8) };
+let per = 'h';
+const draw = () => {
+  const d = SER[per], mx = Math.max(...d) * 1.15, W = 600, H = 200;
+  const pts = d.map((v, i) => [i * W / (d.length - 1), H - v / mx * H + 5]);
+  const p = pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+  const last = pts[pts.length - 1];
+  $('spark').innerHTML = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cy)" stop-opacity=".35"/><stop offset="1" stop-color="var(--cy)" stop-opacity="0"/></linearGradient></defs>
+  <path d="${p} L${W} 210 L0 210Z" fill="url(#g)"/><path d="${p}" fill="none" stroke="var(--cy)" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <circle cx="${last[0]}" cy="${last[1]}" r="5" fill="var(--cy)"/>`;
+};
+$('per').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; per = b.dataset.p; [...$('per').children].forEach(x => x.classList.toggle('on', x === b)); draw(); });
+
+const stTag = s => s === 'ok' ? '<span class="st">Concluído</span>' : s === 'w' ? '<span class="st w">Em análise</span>' : '<span class="st b">Bloqueado</span>';
+const row = (m, full) => `<tr class="${m.nw ? 'new' : ''}"><td>${m.t}</td><td>${esc(m.ds || '–')}</td><td>${m.h}</td>${full ? `<td>${m.tx != null ? brl(m.tx) : '–'}</td>` : ''}<td>${stTag(m.st)}</td><td class="${m.d === 'in' ? 'pos' : 'neg'}">${m.d === 'in' ? '+' : '−'} ${brl(m.v)}</td></tr>`;
+let fil = 'tudo';
+const render = () => {
+  anim($('saldo'), S.saldo, brl); anim($('ent'), S.ent, brl); anim($('tx'), S.tx, brl);
+  $('vend').textContent = S.vend; $('tick').textContent = S.vend ? brl(S.ent / S.vend) : '–';
+  $('bloq').textContent = brl(S.bloq);
+  const pct = Math.min(100, Math.round(S.ent / 3000 * 100));
+  $('mPct').textContent = pct + '%'; $('mBar').style.width = pct + '%';
+  $('mVal').innerHTML = `${brl(S.ent).replace(',00', '')} <small class="sub">de R$ 3.000</small>`;
+  const tot = S.qr + S.cc, q = tot ? Math.round(S.qr / tot * 100) : 70;
+  $('pq').textContent = q + '%'; $('pc').textContent = (100 - q) + '%'; $('dq').setAttribute('stroke-dasharray', q + ' 100');
+  $('ult').innerHTML = S.mov.slice(0, 5).map(m => row(m)).join('');
+  const L = S.mov.filter(m => fil === 'tudo' || m.d === fil);
+  $('ext').innerHTML = L.length ? L.map(m => row(m, true)).join('') : '<tr><td colspan="6" class="empty">Nada por aqui.</td></tr>';
+  $('sq').innerHTML = S.saq.length ? S.saq.map(s => `<tr><td>${esc(s.ch)}</td><td>${s.h}</td><td>${stTag(s.st)}</td><td>${brl(s.v)}</td></tr>`).join('') : '<tr><td colspan="4" class="empty">Nenhum saque ainda.</td></tr>';
+  S.mov.forEach(m => m.nw = false);
+};
+$('fil').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fil = b.dataset.f; [...$('fil').children].forEach(x => x.classList.toggle('on', x === b)); render(); });
+
+// avisos
+const toast = (t, s, v) => {
+  const el = document.createElement('div'); el.className = 'toast';
+  el.innerHTML = `<i>✓</i><div><b>${t}</b><small>${esc(s)}</small></div>${v ? `<b class="v">${v}</b>` : ''}`;
+  $('toasts').prepend(el); S.notif++; $('nc').textContent = S.notif; $('nc').style.display = 'block';
+  [...$('toasts').children].slice(3).forEach(x => x.remove());
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, 4200);
+};
+$('sino').addEventListener('click', () => { S.notif = 0; $('nc').style.display = 'none'; });
+
+// vendas ao vivo
+const VENDAS = [[97, 'Curso online'], [49.9, 'Assinatura'], [19.9, 'E-book'], [149.9, 'Kit'], [297, 'Mentoria'], [35, 'Pedido #1182'], [67, 'Combo'], [12.9, 'Taxa de envio']];
+const receber = (v, ds, tipo) => {
+  const tx = fee(REC, v), liq = r2(v - tx);
+  S.saldo = r2(S.saldo + liq); S.ent = r2(S.ent + v); S.vend++; S.tx = r2(S.tx + tx);
+  tipo === 'Copia e cola' ? S.cc++ : S.qr++;
+  add({ d: 'in', t: 'Pix recebido', ds, v, tx, st: 'ok', nw: true });
+  SER.h[SER.h.length - 1] += v / 12; draw();
+  toast('Pix recebido', `${ds} · taxa ${brl(tx)}`, '+ ' + brl(v)); render();
+};
+if (!calm) setInterval(() => { const [v, ds] = VENDAS[Math.floor(Math.random() * VENDAS.length)]; receber(v, ds, Math.random() < .7 ? 'QR Code' : 'Copia e cola'); }, 5200);
+
+// navegação
+const NOMES = { inicio: 'Início', cobrar: 'Cobrar', extrato: 'Extrato', sacar: 'Sacar', pagar: 'Pagar QR Code', taxas: 'Taxas', med: 'Infrações (MED)' };
+const go = v => {
+  document.querySelectorAll('.vw').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
+  document.querySelectorAll('.nv').forEach(x => x.classList.toggle('on', x.dataset.v === v));
+  $('ttl').textContent = NOMES[v]; $('side').classList.remove('open'); scrollTo({ top: 0 });
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-v],[data-go]'); if (b) go(b.dataset.v || b.dataset.go); });
+$('menu').addEventListener('click', e => { e.stopPropagation(); $('side').classList.toggle('open'); });
+$('tema').addEventListener('click', () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'light' ? 'dark' : 'light'; try { localStorage.setItem('fluxpay-painel-tema', r.dataset.theme); } catch {} });
+try { const t = localStorage.getItem('fluxpay-painel-tema'); if (t) document.documentElement.dataset.theme = t; } catch {}
+
+// cobrar
+let cTipo = 'QR Code';
+$('cTipo').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cTipo = b.dataset.t; [...$('cTipo').children].forEach(x => x.classList.toggle('on', x === b)); });
+const cCalc = () => {
+  const v = num($('cVal').value), tx = fee(REC, v);
+  if (tx == null) { $('cP').textContent = $('cT').textContent = $('cL').textContent = '–'; $('cErr').textContent = v ? 'Cada Pix precisa ser de R$ 5,00 a R$ 1.000,00.' : ''; return null; }
+  $('cErr').textContent = ''; $('cP').textContent = brl(v); $('cT').textContent = '− ' + brl(tx); $('cL').textContent = brl(r2(v - tx)); return v;
+};
+$('cVal').addEventListener('input', cCalc);
+const qrSvg = seed => { let s = seed, o = ''; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280; const N = 25;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const fy = y < 7 ? y : y - (N - 7), fx = x < 7 ? x : x - (N - 7); const fin = (y < 7 && x < 7) || (y < 7 && x >= N - 7) || (y >= N - 7 && x < 7);
+    if (fin ? Math.max(Math.abs(fy - 3), Math.abs(fx - 3)) !== 2 : rnd() > .52) o += `<rect x="${x}" y="${y}" width="1.03" height="1.03"/>`; }
+  return `<svg class="qr" viewBox="0 0 25 25"><g fill="#05090b">${o}</g></svg>`; };
+let cTimer;
+$('cGo').addEventListener('click', () => {
+  const v = cCalc(); if (v == null) { $('cErr').textContent = 'Digite um valor de R$ 5,00 a R$ 1.000,00.'; return; }
+  const ds = $('cDesc').value.trim() || 'Cobrança Pix', id = Math.floor(1000 + Math.random() * 9000);
+  const cod = '00020126580014br.gov.bcb.pix0136fluxpay-' + id + '5204000053039865406' + v.toFixed(2);
+  $('cBox').className = 'qrw';
+  $('cBox').innerHTML = `${cTipo !== 'Copia e cola' ? qrSvg(id) : ''}<div><b style="font-size:22px">${brl(v)}</b><div class="sub">${esc(ds)} · #${id} · ${cTipo}</div></div>
+   <div class="code"><span>${cTipo === 'Link' ? 'https://usepayflux.com.br/pagar/' + id : cod}</span><button class="btn" id="cCp"><svg><use href="#i-copy"/></svg>Copiar</button></div>
+   <button class="btn" id="cSim">Simular pagamento do cliente</button>`;
+  $('cSt').innerHTML = '<span class="st w">Aguardando</span>';
+  $('cCp').onclick = async () => { try { await navigator.clipboard.writeText($('cBox').querySelector('.code span').textContent); $('cCp').lastChild.textContent = 'Copiado'; } catch { $('cCp').lastChild.textContent = 'Copie manualmente'; } };
+  const pagar = () => { clearTimeout(cTimer); if ($('cSt').dataset.id !== String(id)) return; $('cSt').innerHTML = '<span class="st">Pago</span>'; $('cSt').dataset.id = ''; $('cSim')?.remove(); receber(v, ds, cTipo); };
+  $('cSt').dataset.id = id; $('cSim').onclick = pagar; clearTimeout(cTimer); cTimer = setTimeout(pagar, 9000);
+});
+
+// sacar
+const sCalc = () => {
+  const v = num($('sVal').value), tx = fee(SAQ, v);
+  if (tx == null) { $('sR').textContent = $('sT').textContent = $('sS').textContent = '–'; $('sErr').textContent = v ? 'O saque precisa ser de R$ 1,00 a R$ 5.000,00.' : ''; return null; }
+  $('sErr').textContent = ''; $('sR').textContent = brl(v); $('sT').textContent = '+ ' + brl(tx); $('sS').textContent = brl(r2(v + tx)); return [v, tx];
+};
+$('sVal').addEventListener('input', sCalc);
+$('sGo').addEventListener('click', () => {
+  const c = sCalc(); if (!c) { $('sErr').textContent = 'Digite um valor de R$ 1,00 a R$ 5.000,00.'; return; }
+  const [v, tx] = c, ch = $('sCh').value.trim();
+  if (ch.length < 5) { $('sErr').textContent = 'Digite a sua chave Pix.'; return; }
+  if (v + tx > S.saldo) { $('sErr').textContent = 'Saldo insuficiente para este saque com a taxa.'; return; }
+  S.saldo = r2(S.saldo - v - tx);
+  const sq = { ch, v, h: hora(), st: 'w' }; S.saq.unshift(sq);
+  const m = { d: 'out', t: 'Saque Pix', ds: ch, v: r2(v + tx), tx, st: 'w', nw: true }; add(m);
+  toast('Saque pedido', 'Em análise pela equipe', '− ' + brl(v)); render();
+  setTimeout(() => { sq.st = 'ok'; m.st = 'ok'; toast('Saque aprovado', 'Enviado para ' + ch, brl(v)); render(); }, 6000);
+});
+
+// pagar
+const pCalc = () => {
+  const v = num($('pVal').value), tx = fee(QR, v);
+  if (tx == null) { $('pV').textContent = $('pT').textContent = $('pS').textContent = '–'; $('pErr').textContent = v ? 'O pagamento precisa ser de R$ 1,00 a R$ 5.000,00.' : ''; return null; }
+  $('pErr').textContent = ''; $('pV').textContent = brl(v); $('pT').textContent = '+ ' + brl(tx); $('pS').textContent = brl(r2(v + tx)); return [v, tx];
+};
+$('pVal').addEventListener('input', pCalc);
+$('pGo').addEventListener('click', () => {
+  const c = pCalc(); if (!c) { $('pErr').textContent = 'Digite um valor de R$ 1,00 a R$ 5.000,00.'; return; }
+  if ($('pCod').value.trim().length < 20) { $('pErr').textContent = 'Cole um código Pix válido.'; return; }
+  const [v, tx] = c; if (v + tx > S.saldo) { $('pErr').textContent = 'Saldo insuficiente para este pagamento com a taxa.'; return; }
+  S.saldo = r2(S.saldo - v - tx); add({ d: 'out', t: 'Pagamento Pix', ds: 'QR Code / copia e cola', v: r2(v + tx), tx, st: 'ok', nw: true });
+  toast('Pagamento feito', 'Saiu do seu saldo', '− ' + brl(r2(v + tx))); render();
+});
+
+// MED
+const MED = [{ id: '#3310', mot: 'Cliente não reconheceu', v: 97, st: 'b' }, { id: '#3274', mot: 'Produto não entregue', v: 49.9, st: 'ok', fim: 'Defesa aceita' }];
+const medR = () => { $('medT').innerHTML = MED.map((m, i) => `<tr><td>${m.id}</td><td>${m.mot}</td><td>${m.st === 'b' ? stTag('b') : m.st === 'w' ? stTag('w') : '<span class="st">' + m.fim + '</span>'}</td><td>${m.st === 'b' ? `<button class="btn p" data-med="${i}" style="padding:6px 12px;font-size:12.5px">Enviar defesa</button>` : ''}</td><td>${brl(m.v)}</td></tr>`).join(''); };
+$('medT').addEventListener('click', e => { const b = e.target.closest('[data-med]'); if (!b) return; const m = MED[b.dataset.med]; m.st = 'w'; medR(); toast('Defesa enviada', 'MED ' + m.id + ' em análise', '');
+  setTimeout(() => { m.st = 'ok'; m.fim = 'Defesa aceita'; S.bloq = r2(Math.max(0, S.bloq - m.v)); S.saldo = r2(S.saldo + m.v); toast('MED ' + m.id + ' resolvido', 'Valor liberado no saldo', '+ ' + brl(m.v)); medR(); render(); }, 5000); });
+
+draw(); render(); cCalc(); sCalc(); pCalc(); medR();
+}
+</script>
+<div id="ed" contenteditable="false">
+  <style>
+  #ed{position:fixed;left:16px;bottom:16px;z-index:99;width:min(300px,calc(100vw - 32px));background:#0c1114;color:#fff;border:1px solid #22d3ee66;border-radius:18px;padding:16px;font:14px/1.4 Inter,sans-serif;box-shadow:0 20px 60px #000a}
+  #ed b{font:700 15px Sora,sans-serif;display:flex;justify-content:space-between;align-items:center}
+  #ed .r{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+  #ed input[type=color]{width:44px;height:32px;border:1px solid #1b252a;border-radius:8px;background:none;padding:2px;cursor:pointer}
+  #ed button{font:600 14px Inter;min-height:40px;border-radius:10px;border:1px solid #1b252a;background:#11181c;color:#fff;cursor:pointer;flex:1}
+  #ed button.on{background:#22d3ee;color:#00161a;border-color:#22d3ee}
+  #ed small{color:#9db0b8;display:block;margin-top:10px;font-size:13px}
+  #ed.min .bd{display:none}
+  </style>
+  <b>Modo esboço <button type="button" id="edMin" style="flex:none;min-height:32px;padding:0 10px">–</button></b>
+  <div class="bd">
+    <div class="r"><button type="button" id="edTxt">Editar textos</button></div>
+    <div class="r"><span>Cor de destaque</span><input type="color" id="edCy" value="#22d3ee"></div>
+    <div class="r"><span>Fundo</span><input type="color" id="edBg" value="#000000"></div>
+    <div class="r"><span>Cartões</span><input type="color" id="edCd" value="#0c1114"></div>
+    <div class="r"><button type="button" id="edCopy">Copiar HTML</button><button type="button" id="edReset">Desfazer tudo</button></div>
+    <small id="edMsg">Ative "Editar textos" e clique em qualquer texto da página para mudar.</small>
+  </div>
+</div>
+<script>
+{
+  const r = document.documentElement, ed = document.getElementById('ed'), msg = document.getElementById('edMsg');
+  const tx = document.getElementById('edTxt');
+  tx.addEventListener('click', () => {
+    const on = document.body.contentEditable !== 'true';
+    document.body.contentEditable = on; ed.contentEditable = false;
+    tx.classList.toggle('on', on); tx.textContent = on ? 'Parar de editar' : 'Editar textos';
+    msg.textContent = on ? 'Clique em um texto e digite. Os botões só funcionam com a edição desligada.' : 'Edição desligada. Teste o painel e os botões.';
+  });
+  const cor = (id, vars) => document.getElementById(id).addEventListener('input', e => vars.forEach(v => r.style.setProperty(v, e.target.value)));
+  cor('edCy', ['--cy', '--cyt']);
+  cor('edBg', ['--bg']);
+  cor('edCd', ['--card', '--card2', '--side']);
+  document.getElementById('edMin').addEventListener('click', e => { ed.classList.toggle('min'); e.target.textContent = ed.classList.contains('min') ? '+' : '–'; });
+  document.getElementById('edReset').addEventListener('click', () => location.reload());
+  document.getElementById('edCopy').addEventListener('click', async () => {
+    const c = r.cloneNode(true);
+    c.querySelector('#ed')?.remove(); c.querySelectorAll('script').forEach(s => { if (s.textContent.includes('edTxt')) s.remove(); });
+    c.querySelector('body').removeAttribute('contenteditable');
+    try { await navigator.clipboard.writeText('<!DOCTYPE html>\n' + c.outerHTML); msg.textContent = 'HTML copiado. Cole em um arquivo .html ou me mande.'; }
+    catch { msg.textContent = 'Não deu para copiar aqui. Abra a página no navegador e tente de novo.'; }
+  });
+}
+</script>
+</body>
+</html>
