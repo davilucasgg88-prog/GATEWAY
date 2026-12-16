@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FluxPay</title>
+<meta name="claude:search" content="Landing page da FluxPay, conta para receber Pix na hora, pagar QR Code com o saldo e sacar para a chave Pix. Tem painel de demonstração ao vivo onde notificações de Pix chegam e o saldo sobe, linha do tempo da cobrança, simulador de taxas e tabela completa de taxas. Visual preto com ciano, moedas 3D e botão para tema claro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+    <symbol id="lg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="url(#lgg)"/><path d="M13.5 29 17.6 11h13l-1.1 4.6h-8.2l-.7 3h7.3l-1.1 4.5H19.5L18 29z" fill="#001317"/><path d="M6.5 20.5h7M5 25h6.5" stroke="#001317" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="lgc" viewBox="0 0 40 40"><path d="M13.5 29 17.6 11h13l-1.1 4.6h-8.2l-.7 3h7.3l-1.1 4.5H19.5L18 29z" fill="#06566a" opacity=".55" transform="translate(.6 .8)"/><path d="M13.5 29 17.6 11h13l-1.1 4.6h-8.2l-.7 3h7.3l-1.1 4.5H19.5L18 29z" fill="#a5f3fc" opacity=".6"/><path d="M6.5 20.5h7M5 25h6.5" stroke="#a5f3fc" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/></symbol>
+    <symbol id="dn" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v7h-7"/></symbol>
+    <symbol id="i-cp" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/></symbol>
+    <symbol id="i-ln" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3A4.5 4.5 0 0 0 13 4.6l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3A4.5 4.5 0 0 0 11 19.4l1-1"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 0 0-12 0v5l-2 2h16zM10 21h4"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></symbol>
+    <symbol id="i-api" viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-ph" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></symbol>
+    <symbol id="i-sh" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.2-8 9-4.5-.8-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-tr" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
+    <symbol id="i-clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="#topo" aria-label="FluxPay, início"><svg><use href="#lg"/></svg><span>FluxPay</span></a>
+    <ul class="links" id="links">
+      <li><a href="#receber">Receber</a></li>
+      <li><a href="#solucoes">Soluções</a></li>
+      <li><a href="#taxas">Taxas</a></li>
+      <li><a href="#seguranca">Segurança</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+    </ul>
+    <div class="nr">
+      <button id="tema" type="button" aria-label="Alternar tema claro e escuro">
+        <svg class="i moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+        <svg class="i sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="ent" data-link="entrar" href="#comecar">Entrar</a>
+      <a class="btn p" data-link="cadastro" href="#comecar">Criar conta grátis <svg class="i"><use href="#ar"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="topo">
+  <div class="coins" aria-hidden="true">
+    <span class="coin" style="--s:280px;left:-90px;top:400px;--rx:38deg;--ry:-14deg;--rz:-20deg;--d:9s"><i><svg><use href="#lgc"/></svg></i></span>
+    <span class="coin hm" style="--s:92px;left:6%;top:120px;--rx:30deg;--ry:22deg;--rz:15deg;--d:7s;--dl:-2s"><i><svg><use href="#lgc"/></svg></i></span>
+    <span class="coin" style="--s:240px;right:-80px;top:320px;--rx:34deg;--ry:-8deg;--rz:28deg;--d:10s;--dl:-4s"><i><svg><use href="#lgc"/></svg></i></span>
+    <span class="coin hm" style="--s:110px;right:8%;top:80px;--rx:20deg;--ry:-30deg;--rz:-12deg;--d:8s;--dl:-1s"><i><svg><use href="#lgc"/></svg></i></span>
+  </div>
+  <div class="in">
+    <a class="fee" href="#taxas"><b>R$ 1,85</b>por Pix abaixo de R$ 100 · conta grátis <svg class="i" style="width:16px;height:16px"><use href="#ar"/></svg></a>
+    <h1>Receba Pix na hora.<br><span class="g">Pague e saque com o saldo.</span></h1>
+    <p class="lead">Gere cobrança em QR Code, copia e cola ou link, pague QR Codes direto do saldo e saque para a sua chave Pix. Pelo painel, pelo app ou pela API. <strong>Tudo numa conta só.</strong></p>
+    <div class="cta">
+      <a class="btn p" data-link="cadastro" href="#comecar">Criar conta grátis <svg class="i"><use href="#ar"/></svg></a>
+      <a class="btn" href="#taxas"><svg class="i"><use href="#i-chart"/></svg>Simular minhas taxas</a>
+    </div>
+    <div class="via">Funciona pelo
+      <span class="chip"><svg class="i"><use href="#i-home"/></svg>Painel</span>
+      <span class="chip"><svg class="i"><use href="#i-ph"/></svg>App</span>
+      <span class="chip"><svg class="i"><use href="#i-ln"/></svg>Link</span>
+      <span class="chip"><svg class="i"><use href="#i-api"/></svg>API</span>
+    </div>
+  </div>
+
+  <div class="dwrap">
+    <div class="ctr"><span class="live">Demonstração ao vivo</span></div>
+    <div class="toasts" id="toasts" aria-hidden="true"></div>
+    <div class="dash" aria-label="Demonstração do painel da FluxPay">
+      <aside class="side">
+        <span class="logo"><svg><use href="#lg"/></svg>FluxPay</span>
+        <h6>MENU</h6>
+        <a class="on"><svg class="i"><use href="#i-home"/></svg>Início</a>
+        <a><svg class="i"><use href="#i-doc"/></svg>Extrato</a>
+        <a><svg class="i"><use href="#i-qr"/></svg>Cobrar</a>
+        <a><svg class="i"><use href="#i-scan"/></svg>Pagar</a>
+        <a><svg class="i"><use href="#i-out"/></svg>Sacar</a>
+        <a><svg class="i"><use href="#i-api"/></svg>API</a>
+        <h6>CONTA</h6>
+        <a><svg class="i"><use href="#i-chart"/></svg>Taxas</a>
+        <a><svg class="i"><use href="#i-sh"/></svg>Infrações</a>
+      </aside>
+      <div class="main">
+        <div class="ban"><svg class="i" style="color:var(--cyt)"><use href="#i-ph"/></svg><b>Instale o app FluxPay</b><span>Acesso rápido e alerta de Pix na hora.</span><button type="button" class="btn p" id="dInst">Instalar</button></div>
+        <div class="dh"><h4>Início</h4><div class="per" id="per" role="group" aria-label="Período"><button type="button" class="on" aria-pressed="true" data-l="Receita de hoje">Hoje</button><button type="button" aria-pressed="false" data-l="Receita dos últimos 7 dias">7 dias</button><button type="button" aria-pressed="false" data-l="Receita dos últimos 30 dias">30 dias</button></div></div>
+        <div class="kp">
+          <div class="k s" id="kS"><small>Saldo disponível</small><b><span id="dSaldo">R$ 4.218,40</span></b><em>↓ Entradas hoje <span id="dEnt">R$ 1.792,70</span><span class="up" id="dUp"></span></em></div>
+          <div class="k v" id="kV"><small>Vendas hoje</small><b id="dVend">23</b><em>Ticket médio <span id="dTick">R$ 77,94</span></em></div>
+          <div class="k"><small>Meta do dia</small><b id="dMeta">60%</b><div class="prog"><i id="dProg"></i></div><em>de R$ 3.000,00</em></div>
+        </div>
+        <div class="row2">
+          <div class="chart"><small class="ex" id="chLab">Receita de hoje</small><svg id="spark" viewBox="0 0 600 150" preserveAspectRatio="none"></svg></div>
+          <div class="chart"><small class="ex">Como seus clientes pagam</small>
+            <div class="dn">
+              <div><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="16" fill="none" stroke="var(--line2)" stroke-width="5"/><circle class="a" id="d1" cx="21" cy="21" r="16" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round" stroke-dasharray="70 100" pathLength="100" transform="rotate(-90 21 21)"/><text x="21" y="24.5" text-anchor="middle" id="d1t">70%</text></svg>QR Code</div>
+              <div><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="16" fill="none" stroke="var(--line2)" stroke-width="5"/><circle class="a" id="d2" cx="21" cy="21" r="16" fill="none" stroke="#67e8f9" stroke-width="5" stroke-linecap="round" stroke-dasharray="30 100" pathLength="100" transform="rotate(-90 21 21)"/><text x="21" y="24.5" text-anchor="middle" id="d2t">30%</text></svg>Copia e cola</div>
+            </div>
+          </div>
+        </div>
+        <div class="mov"><small class="ex" style="display:block;padding-top:10px">Últimas movimentações</small><div id="mov"></div></div>
+      </div>
+    </div>
+    <p class="ex ctr" style="margin-top:16px">Demonstração com vendas simuladas e taxas reais da FluxPay.</p>
+  </div>
+
+  <div class="in" style="padding-inline:max(5vw,16px)">
+    <div class="stats">
+      <div><b class="g">Na hora</b><span>o Pix cai no saldo</span></div>
+      <div><b>R$ 1,85</b><span>por Pix de R$ 5 a R$ 99,99</span></div>
+      <div><b>2,49%</b><span>+ R$ 1,85 de R$ 100 a R$ 1.000</span></div>
+      <div><b>R$ 0</b><span>para abrir a conta, link e API</span></div>
+    </div>
+  </div>
+  <div class="mq" aria-hidden="true"><div id="mq"></div></div>
+</section>
+
+<section class="band ctr" id="receber">
+  <div class="in">
+    <p class="eb">Receber</p>
+    <h2>Seu cliente paga uma vez.<br><span class="g">O saldo cai na hora.</span></h2>
+    <div class="seg" id="flowSeg" role="group" aria-label="Forma de pagamento">
+      <button type="button" aria-pressed="true" data-m="qr"><svg class="i"><use href="#i-qr"/></svg>QR Code</button>
+      <button type="button" aria-pressed="false" data-m="cc"><svg class="i"><use href="#i-cp"/></svg>Copia e cola</button>
+    </div>
+    <div class="tl">
+      <div class="tlh">
+        <div><small>Cobrança Pix · #F7K2</small><b>R$ 149,90</b></div>
+        <div class="r"><small>Você recebe</small><b id="flowN">–</b></div>
+      </div>
+      <div class="trk" id="trk"><span class="bar" id="trkBar"></span></div>
+      <div class="tlf"><span id="flowMsg">–</span><span>exemplo</span></div>
+    </div>
+    <div class="f3">
+      <div><svg class="i"><use href="#i-zap"/></svg><p><b>Sem espera.</b> O saldo é liberado assim que o Pix confirma.</p></div>
+      <div><svg class="i"><use href="#i-bell"/></svg><p><b>Aviso em tudo.</b> Alerta de Pix pago e saque concluído no painel e no app.</p></div>
+      <div><svg class="i"><use href="#i-doc"/></svg><p><b>Um extrato só.</b> Vendas, taxas e saques no mesmo lugar.</p></div>
+    </div>
+
+    <div class="g4">
+      <div class="cd">
+        <div class="vis"><svg class="qr" viewBox="0 0 25 25" id="qr1"></svg><div style="text-align:left"><small style="color:var(--mute)">Cobrança Pix</small><b style="display:block;font-size:22px;letter-spacing:-.03em">R$ 89,90</b><span id="qrSt" style="color:var(--warn);font-size:13px;font-weight:600">● Aguardando</span></div></div>
+        <div class="k2"><small>Cobrança</small><h3>QR Code em um toque.</h3><p>Pelo painel, pelo app ou pela API. O cliente paga no banco que já usa.</p></div>
+        <div class="pl"><span>Painel</span><span>App</span><span>API</span></div>
+      </div>
+      <div class="cd">
+        <div class="vis" style="flex-direction:column"><div class="code"><span>00020126580014br.gov.bcb.pix0136a1f3…</span><button class="mini" type="button" id="cp1"><svg class="i" style="width:14px;height:14px"><use href="#i-cp"/></svg>Copiar</button></div><span class="okm" id="okm"><svg class="i" style="width:14px;height:14px"><use href="#ck"/></svg>Código copiado</span></div>
+        <div class="k2"><small>Copia e cola</small><h3>Para quem compra no celular.</h3><p>Um código pronto para colar no app do banco, sem precisar de outra tela.</p></div>
+        <div class="pl"><span>Checkout</span><span>WhatsApp</span><span>Direct</span></div>
+      </div>
+      <div class="cd">
+        <div class="vis"><div class="ln"><div><span>Venda</span><b>R$ 149,90</b></div><div><span>Taxa</span><b class="neg">− R$ 5,58</b></div><div class="t"><span>Cai no saldo</span><b>R$ 144,32</b></div></div></div>
+        <div class="k2"><small>Taxa clara</small><h3>Você vê o líquido antes.</h3><p>Pix até R$ 99,99 paga só R$ 1,85. De R$ 100 a R$ 1.000, 2,49% + R$ 1,85.</p></div>
+        <div class="pl"><span>Conta grátis</span><span>Simulador</span></div>
+      </div>
+      <div class="cd">
+        <div class="vis"><div class="ln wh"><div>POST /cobrancas<em>200</em></div><div>pix.pago<em>enviado</em></div><div>link/F7K2<em>ativo</em></div></div></div>
+        <div class="k2"><small>Link e API</small><h3>Integre sem custo extra.</h3><p>Crie cobranças pelo seu sistema ou mande um link de pagamento pronto.</p></div>
+        <div class="pl"><span>Link</span><span>API</span><span>Sem custo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="solucoes" style="padding-top:0">
+  <div class="in">
+    <div class="ctr" style="margin-bottom:48px"><p class="eb">Soluções</p><h2>Uma conta para o dinheiro<br><span class="g">entrar, pagar e sair.</span></h2></div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" type="button" aria-selected="true" aria-controls="t1" id="b1"><svg class="i"><use href="#i-scan"/></svg>Pagar com saldo</button>
+      <button role="tab" type="button" aria-selected="false" aria-controls="t2" id="b2"><svg class="i"><use href="#i-qr"/></svg>Receber</button>
+      <button role="tab" type="button" aria-selected="false" aria-controls="t3" id="b3"><svg class="i"><use href="#i-tr"/></svg>Sacar</button>
+      <button role="tab" type="button" aria-selected="false" aria-controls="t4" id="b4"><svg class="i"><use href="#i-ph"/></svg>App</button>
+    </div>
+
+    <div class="pane" role="tabpanel" id="t1" aria-labelledby="b1">
+      <div>
+        <p class="eb">Pagar com o saldo</p>
+        <h2>QR Code ou copia e cola.<br><span class="g">Pago com o que você já recebeu.</span></h2>
+        <p class="lead">Leia o QR Code com a câmera ou cole o código. A FluxPay mostra quem vai receber, o valor e a taxa antes de você confirmar.</p>
+        <ul class="li">
+          <li><i><svg class="i"><use href="#i-scan"/></svg></i><div><b>Leia pela câmera</b><span>Aponte para o QR Code da fatura, da loja ou do fornecedor.</span></div></li>
+          <li><i><svg class="i"><use href="#i-cp"/></svg></i><div><b>Ou cole o código</b><span>Pix copia e cola de qualquer banco.</span></div></li>
+          <li><i><svg class="i"><use href="#i-sh"/></svg></i><div><b>Confira antes de pagar</b><span>Recebedor, valor e taxa aparecem antes da confirmação.</span></div></li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mh"><b>Pagar</b><small>Saldo <b>R$ 3.380,49</b></small></div>
+        <div class="opts" id="opts" role="group" aria-label="Como pagar"><button type="button" class="on" aria-pressed="true" data-o="qr"><svg class="i"><use href="#i-qr"/></svg>QR Code</button><button type="button" aria-pressed="false" data-o="cc"><svg class="i"><use href="#i-cp"/></svg>Copia e cola</button><button type="button" aria-pressed="false" data-o="cam"><svg class="i"><use href="#i-scan"/></svg>Câmera</button></div>
+        <div class="scr" id="scr"><svg class="qr" viewBox="0 0 25 25" id="qr2"></svg></div><div class="code" id="ccBox" hidden style="margin-top:0;height:210px;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px;white-space:normal;text-align:center"><span style="white-space:normal;word-break:break-all;font-size:14px">00020126580014br.gov.bcb.pix0136f2b8c9d4…5204000053039865406250.00</span><span style="font:600 13px Inter;color:var(--ok)">Código colado</span></div>
+        <div class="fld"><span>Valor</span><b>R$ 250,00</b></div>
+        <div class="fld"><span>Taxa</span><b class="neg">R$ 5,00</b></div>
+        <button type="button" class="btn p pbtn" data-demo="pagar">Pagar com saldo</button><p class="okm dm" data-ok="pagar"></p>
+        <p class="ex ctr" style="margin-top:12px">exemplo</p>
+      </div>
+    </div>
+
+    <div class="pane" role="tabpanel" id="t2" aria-labelledby="b2" hidden>
+      <div>
+        <p class="eb">Receber</p>
+        <h2>Cobre do jeito que <span class="g">o cliente prefere.</span></h2>
+        <p class="lead">QR Code na tela, código copia e cola ou link de pagamento. O valor cai no saldo assim que o Pix é confirmado.</p>
+        <ul class="li">
+          <li><i><svg class="i"><use href="#i-qr"/></svg></i><div><b>QR Code e copia e cola</b><span>A cobrança fica pronta em segundos.</span></div></li>
+          <li><i><svg class="i"><use href="#i-ln"/></svg></i><div><b>Link de cobrança</b><span>Mande pelo WhatsApp, Instagram ou e-mail.</span></div></li>
+          <li><i><svg class="i"><use href="#i-zap"/></svg></i><div><b>Saldo na hora</b><span>Confirmou, está no saldo.</span></div></li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mh"><b>Nova cobrança</b><small>exemplo</small></div>
+        <div class="fld"><span>Valor</span><b>R$ 97,00</b></div>
+        <div class="fld"><span>Descrição</span><b>Pedido #4821</b></div>
+        <div class="fld"><span>Taxa</span><b class="neg">− R$ 1,85</b></div>
+        <div class="fld hl"><span>Você recebe</span><b>R$ 95,15</b></div>
+        <button type="button" class="btn p pbtn" data-demo="gerar">Gerar QR Code</button><p class="okm dm" data-ok="gerar"></p>
+      </div>
+    </div>
+
+    <div class="pane" role="tabpanel" id="t3" aria-labelledby="b3" hidden>
+      <div>
+        <p class="eb">Sacar</p>
+        <h2>Saque para a sua chave Pix <span class="g">a partir de R$ 1.</span></h2>
+        <p class="lead">Mande o saldo para qualquer chave Pix, com taxa fixa por faixa de valor e até R$ 5.000 por saque.</p>
+        <ul class="li">
+          <li><i><svg class="i"><use href="#i-key"/></svg></i><div><b>Qualquer chave</b><span>CPF, CNPJ, e-mail, telefone ou chave aleatória.</span></div></li>
+          <li><i><svg class="i"><use href="#i-doc"/></svg></i><div><b>Taxa fixa por faixa</b><span>R$ 1,85 até R$ 1.000. De R$ 5 a R$ 12 nas faixas maiores.</span></div></li>
+          <li><i><svg class="i"><use href="#i-clk"/></svg></i><div><b>Saque automático</b><span>No início a equipe aprova cada saque. Cumprindo os requisitos, ele fica automático.</span></div></li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mh"><b>Sacar</b><small>Saldo <b>R$ 4.218,40</b></small></div>
+        <div class="fld"><span>Chave Pix</span><b>CPF ••• 012-34</b></div>
+        <div class="fld"><span>Valor</span><b>R$ 2.000,00</b></div>
+        <div class="fld"><span>Taxa</span><b class="neg">R$ 5,00</b></div>
+        <div class="fld hl"><span>Cai na chave</span><b>R$ 2.000,00</b></div>
+        <button type="button" class="btn p pbtn" data-demo="sacar">Confirmar saque</button><p class="okm dm" data-ok="sacar"></p>
+        <p class="ex ctr" style="margin-top:12px">exemplo</p>
+      </div>
+    </div>
+
+    <div class="pane" role="tabpanel" id="t4" aria-labelledby="b4" hidden>
+      <div>
+        <p class="eb">App</p>
+        <h2>A FluxPay no bolso, <span class="g">com aviso de cada Pix.</span></h2>
+        <p class="lead">Abra o site no celular e toque em Instalar. Sem loja de apps, sem download pesado.</p>
+        <ul class="li">
+          <li><i><svg class="i"><use href="#i-ph"/></svg></i><div><b>Instale pelo navegador</b><span>Fica na tela inicial como um app.</span></div></li>
+          <li><i><svg class="i"><use href="#i-bell"/></svg></i><div><b>Alerta de Pix na hora</b><span>Saiba que vendeu no mesmo segundo.</span></div></li>
+          <li><i><svg class="i"><use href="#i-chart"/></svg></i><div><b>Vendas, saldo e saques</b><span>Acompanhe tudo de onde estiver.</span></div></li>
+        </ul>
+      </div>
+      <div class="phone">
+        <span class="logo" style="font-size:16px"><svg style="width:26px;height:26px"><use href="#lg"/></svg>FluxPay</span>
+        <div class="k s" style="margin-top:14px"><small>Saldo disponível</small><b style="font-size:26px">R$ 4.218,40</b></div>
+        <div id="nts"></div>
+        <p class="ex ctr" style="margin-top:12px">exemplo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sim" id="taxas">
+  <div class="in">
+    <div class="ctr"><p class="eb">Simulador</p><h2>Quanto você recebe.<br><span class="g">Quanto paga de taxa.</span></h2>
+      <p class="lead">Digite o valor e veja na hora o que cai no seu saldo. Sem letra miúda.</p></div>
+
+    <div class="sg">
+      <div class="box">
+        <div class="modes" role="group" aria-label="O que você quer simular" id="modes">
+          <button type="button" data-m="rec" aria-pressed="true">Receber</button>
+          <button type="button" data-m="saq" aria-pressed="false">Sacar</button>
+          <button type="button" data-m="qr" aria-pressed="false">Pagar QR</button>
+        </div>
+        <label for="valor" id="vlab">Valor da venda</label>
+        <div class="money"><span>R$</span><input type="text" id="valor" inputmode="decimal" value="149,90" autocomplete="off"></div>
+        <div class="pre" id="pre"></div>
+        <div class="opt2" id="recOpts">
+          <div><label for="qtd">Vendas por mês</label><div class="num"><input type="text" id="qtd" inputmode="numeric" value="30" autocomplete="off"></div></div>
+          <label class="sw" for="sacar"><input type="checkbox" id="sacar">Incluir saque para a chave Pix</label>
+        </div>
+        <p class="warn" id="warn" hidden></p>
+      </div>
+
+      <div class="box out" aria-live="polite">
+        <span class="ol" id="olab">Cai no seu saldo</span>
+        <b class="ov g" id="oval">–</b>
+        <div class="split" aria-hidden="true"><i id="sN"></i><u id="sT"></u></div>
+        <div class="lg"><span id="lgA">Você recebe</span><span>Taxa</span></div>
+        <div class="wrapm">
+          <div class="lines" id="lines"></div>
+          <div class="month" id="month"><small id="mlab">Em um mês</small><b id="mval">–</b><small id="mdet"></small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft">
+      <div class="fth"><h3>Tabela completa de taxas</h3><span class="ex">Valores por transação. Link de cobrança e API sem custo extra.</span></div>
+      <div class="fg" id="fg"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="seguranca">
+  <div class="in">
+    <div class="ctr"><p class="eb">Segurança</p><h2>Menos susto.<br><span class="g">Mais controle.</span></h2>
+      <p class="lead">A FluxPay avisa, confere e registra cada passo do seu dinheiro.</p></div>
+    <div class="sec2">
+      <div class="cd">
+        <div class="vis"><div id="ntc" style="width:100%"></div></div>
+        <div class="k2"><small>Central de notificações</small><h3>Tudo que acontece, você vê.</h3><p>Pix gerado, pago, saque concluído e qualquer contestação aparecem no painel e no app.</p></div>
+      </div>
+      <div class="cd">
+        <div class="vis"><div class="stp" id="stp" style="width:100%"></div></div>
+        <div class="k2"><small>Saques revisados</small><h3>Dinheiro que sai é conferido.</h3><p>Cada saque passa pela aprovação da equipe até a conta cumprir os requisitos do saque automático.</p></div>
+      </div>
+      <div class="cd">
+        <div class="vis"><div class="ln" style="width:100%"><div><span>MED aberto</span><b>Pedido #3310</b></div><div><span>Valor</span><b style="color:var(--warn)">Bloqueado</b></div><div><span>Taxa por MED</span><b>R$ 5,00</b></div><div class="t"><span>Sua defesa</span><b>Enviada</b></div></div></div>
+        <div class="k2"><small>Infrações (MED)</small><h3>Defenda sua venda.</h3><p>Se um cliente contestar um Pix, você acompanha e envia sua defesa direto pelo painel.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="duvidas" style="padding-top:0">
+  <div class="in fqg">
+    <div><p class="eb">Dúvidas</p><h2>Perguntas<br><span class="g">frequentes.</span></h2><p class="lead">Não achou o que procurava? Fale com o suporte pelo painel.</p></div>
+    <div id="fq"></div>
+  </div>
+</section>
+</main>
+
+<section class="band end" id="comecar">
+  <div class="in">
+    <div class="cbox">
+      <span class="coin" aria-hidden="true" style="--s:180px;left:-50px;bottom:-40px;--rx:55deg;--ry:-10deg;--rz:-20deg;--d:9s"><i><svg><use href="#lgc"/></svg></i></span>
+      <span class="coin hm" aria-hidden="true" style="--s:120px;right:4%;top:24px;--rx:35deg;--ry:25deg;--rz:20deg;--d:8s;--dl:-3s"><i><svg><use href="#lgc"/></svg></i></span>
+      <h2>Abra sua conta e receba<br><span class="g">o primeiro Pix hoje.</span></h2>
+      <p class="lead">Cadastro online, conta grátis e saldo na hora.</p>
+      <div class="cta">
+        <a class="btn p" data-link="cadastro" href="#comecar">Criar conta grátis <svg class="i"><use href="#ar"/></svg></a>
+        <a class="btn" data-link="entrar" href="#comecar">Já tenho conta</a>
+      </div>
+    </div>
+    <footer>
+      <div>
+        <span class="logo"><svg><use href="#lg"/></svg>FluxPay</span>
+        <p>Receba por Pix, pague QR Codes com o saldo e saque para a sua chave. Tudo numa conta só.</p>
+      </div>
+      <div><h5>Produto</h5><a href="#receber">Receber</a><a href="#solucoes" data-tab="b1">Pagar com saldo</a><a href="#solucoes" data-tab="b3">Sacar</a><a href="#taxas">Taxas</a></div>
+      <div><h5>Conta</h5><a data-link="cadastro" href="#comecar">Criar conta</a><a data-link="entrar" href="#comecar">Entrar</a><a href="#seguranca">Segurança</a></div>
+      <div><h5>Ajuda</h5><a href="#duvidas">Perguntas frequentes</a><a href="#taxas">Simulador</a></div>
+    </footer>
+    <div class="copy"><span>© 2026 FluxPay. Todos os direitos reservados.</span><span>usepayflux.com.br</span></div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
