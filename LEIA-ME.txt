@@ -1,0 +1,19 @@
+FluxPay - landing page
+======================
+
+Arquivos
+- index.html  -> a página oficial. É só subir no seu servidor/hospedagem.
+- esboco.html -> a mesma página com o painel "Modo esboço" para testar textos e cores.
+
+Abrir no computador
+- Dê dois cliques em index.html. Abre no navegador, não precisa instalar nada.
+
+Botões de Entrar e Criar conta
+- Hoje levam para https://usepayflux.com.br/
+- Para trocar pelos endereços certos (ex.: página de login e de cadastro),
+  abra index.html em um editor de texto, procure por "const LINKS" e troque:
+    const LINKS = { cadastro: 'https://usepayflux.com.br/', entrar: 'https://usepayflux.com.br/' };
+
+Taxas
+- Ficam no mesmo script, nas linhas "const REC", "const SAQ" e "const QR".
+  O simulador e a tabela usam esses valores automaticamente.
