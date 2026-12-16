@@ -1,8 +1,8 @@
 {
   "name": "FLUXPAY",
-  "color": "#01b8fc",
+  "color": "#0891b2",
   "theme": {
-    "mode": "escuro",
+    "mode": "claro",
     "font": "inter",
     "radius": "suave",
     "menu": "padrao",
@@ -13,10 +13,10 @@
     "loginForm": "cartao",
     "loginLayout": "centro",
     "loginBg": "suave",
-    "background": "#05080a",
-    "card": "#0a0f12",
+    "background": "#eef1f3",
+    "card": "#ffffff",
     "loginImageId": null,
-    "loginTitle": "Bem-vindo de volta.",
+    "loginTitle": "Entrar",
     "loginText": "Entre para acompanhar seus Pix, cobranças e saques."
   }
 }
