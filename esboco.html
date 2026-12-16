@@ -84,7 +84,24 @@ background:radial-gradient(circle at 32% 28%,#d9fbff 0,#7eeaf8 14%,#22d3ee 38%,#
 box-shadow:inset 0 0 0 calc(var(--s)*.055) #0b8fa8,inset 0 0 0 calc(var(--s)*.07) #9ff1fb,inset 0 calc(var(--s)*-.04) calc(var(--s)*.08) #04495766,
 0 calc(var(--s)*.025) 0 #0a86a0,0 calc(var(--s)*.05) 0 #07728a,0 calc(var(--s)*.075) 0 #065d71,0 calc(var(--s)*.1) 0 #054b5b,0 40px 70px -20px #22d3ee66}
 .coin i::before{content:"";position:absolute;inset:16%;border-radius:50%;border:calc(var(--s)*.012) solid #ffffff55}
-.coin svg{position:absolute;inset:27%;width:46%;height:46%}
+/* Notificações de venda flutuando no topo (só CSS) */
+.fnts{position:absolute;inset:0;z-index:2;pointer-events:none}
+.fnt{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:16px;background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 24px 50px -20px #000c,0 0 0 1px #22d3ee14;font-size:13px;line-height:1.3;white-space:nowrap;opacity:0;animation:fntA 16s infinite both}
+.fnt>i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#34d3991a;color:#34d399;font-style:normal;font-weight:800;flex:none}
+.fnt.cy>i{background:#22d3ee1f;color:var(--cy)}
+.fnt b{display:block;color:var(--ink);font-size:13.5px}
+.fnt small{display:block;color:var(--mute);font-size:12px}
+.fnt em{font-style:normal;font-weight:800;color:#34d399;margin-left:6px;font-size:14px}
+.fnt.cy em{color:var(--cy)}
+.fnt:nth-child(1){left:5%;top:128px;animation-delay:0s}
+.fnt:nth-child(2){right:6%;top:104px;animation-delay:4s}
+.fnt:nth-child(3){left:3%;top:700px;animation-delay:8s}
+.fnt:nth-child(4){right:3%;top:610px;animation-delay:12s}
+@keyframes fntA{0%{opacity:0;transform:translateY(16px) scale(.92)}4%{opacity:1;transform:none}14%{transform:translateY(-8px)}24%{opacity:1;transform:translateY(0)}29%,100%{opacity:0;transform:translateY(-14px) scale(.96)}}
+@media(max-width:1100px){.fnt:nth-child(3),.fnt:nth-child(4){display:none}.fnt:nth-child(1){top:120px;left:2%}.fnt:nth-child(2){top:96px;right:2%}}
+@media(max-width:820px){.fnts{display:none}}
+@media(prefers-reduced-motion:reduce){.fnt{animation:none;opacity:1}}
+.coin svg{position:absolute;inset:20%;width:60%;height:60%;filter:drop-shadow(0 1px 0 #b9f6ff88)}
 @keyframes fl{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-22px,0) rotate(6deg)}}
 @media(max-width:820px){.coin.hm{display:none}}
 
@@ -491,7 +508,7 @@ body:has(.cad:target){overflow:hidden}
   <defs>
     <linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
     <symbol id="lg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="url(#lgg)"/><path d="M13.5 29 17.6 11h13l-1.1 4.6h-8.2l-.7 3h7.3l-1.1 4.5H19.5L18 29z" fill="#001317"/><path d="M6.5 20.5h7M5 25h6.5" stroke="#001317" stroke-width="2.4" stroke-linecap="round"/></symbol>
-    <symbol id="lgc" viewBox="0 0 40 40"><path d="M13.5 29 17.6 11h13l-1.1 4.6h-8.2l-.7 3h7.3l-1.1 4.5H19.5L18 29z" fill="#06566a" opacity=".55" transform="translate(.6 .8)"/><path d="M13.5 29 17.6 11h13l-1.1 4.6h-8.2l-.7 3h7.3l-1.1 4.5H19.5L18 29z" fill="#a5f3fc" opacity=".6"/><path d="M6.5 20.5h7M5 25h6.5" stroke="#a5f3fc" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="lgc" viewBox="0 0 40 40"><path d="M13.5 29 17.6 11h13l-1.1 4.6h-8.2l-.7 3h7.3l-1.1 4.5H19.5L18 29z" fill="#03404d" opacity=".55" transform="translate(1.1 1.4)"/><path d="M13.5 29 17.6 11h13l-1.1 4.6h-8.2l-.7 3h7.3l-1.1 4.5H19.5L18 29z" fill="#055a6b"/><path d="M13.5 29 17.6 11h13l-1.1 4.6h-8.2l-.7 3h7.3l-1.1 4.5H19.5L18 29z" fill="none" stroke="#dffbff" stroke-opacity=".85" stroke-width=".9" stroke-linejoin="round"/><path d="M6.5 20.5h7M5 25h6.5" stroke="#055a6b" stroke-width="2.6" stroke-linecap="round"/></symbol>
     <symbol id="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
     <symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/></symbol>
     <symbol id="dn" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
@@ -543,6 +560,12 @@ body:has(.cad:target){overflow:hidden}
     <span class="coin hm" style="--s:92px;left:6%;top:120px;--rx:30deg;--ry:22deg;--rz:15deg;--d:7s;--dl:-2s"><i><svg><use href="#lgc"/></svg></i></span>
     <span class="coin" style="--s:240px;right:-80px;top:320px;--rx:34deg;--ry:-8deg;--rz:28deg;--d:10s;--dl:-4s"><i><svg><use href="#lgc"/></svg></i></span>
     <span class="coin hm" style="--s:110px;right:8%;top:80px;--rx:20deg;--ry:-30deg;--rz:-12deg;--d:8s;--dl:-1s"><i><svg><use href="#lgc"/></svg></i></span>
+  </div>
+  <div class="fnts" aria-hidden="true">
+    <div class="fnt"><i>✓</i><div><b>Pix recebido <em>+ R$ 97,00</em></b><small>Curso online · agora</small></div></div>
+    <div class="fnt cy"><i>✓</i><div><b>Venda pelo link <em>+ R$ 149,90</em></b><small>Kit presente · agora</small></div></div>
+    <div class="fnt"><i>✓</i><div><b>Pix recebido <em>+ R$ 297,00</em></b><small>Mentoria · agora</small></div></div>
+    <div class="fnt cy"><i>✓</i><div><b>Saque enviado <em>R$ 800,00</em></b><small>Para a sua chave Pix</small></div></div>
   </div>
   <div class="in">
     <a class="fee" href="#taxas"><b>R$ 1,85</b>por Pix abaixo de R$ 100 · conta grátis <svg class="i" style="width:16px;height:16px"><use href="#ar"/></svg></a>
