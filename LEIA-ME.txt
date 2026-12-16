@@ -39,3 +39,8 @@ Abra no navegador, edite e use "Copiar HTML" para guardar.
 BOTÕES CRIAR CONTA / ENTRAR NO PAINEL
 Os botões usam {{link_cadastro}} e {{link_entrar}}, iguais ao modelo base.
 O painel troca esses campos pelos links reais ao publicar. Não apague esses campos.
+
+QUAL ARQUIVO SUBIR NO PAINEL (Página de vendas > Seu próprio template)
+Suba o index.html. NÃO suba o esboco.html: ele é só para editar e tem o painel "Modo esboço".
+No painel o JavaScript não roda, então a página já funciona só com CSS:
+tema claro/escuro, avisos de Pix animados, letreiro, dúvidas e todo o conteúdo.

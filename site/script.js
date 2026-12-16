@@ -8,12 +8,15 @@
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  try { const t = localStorage.getItem('fluxpay-tema'); if (t) root.dataset.theme = t; } catch {}
-  $('tema').addEventListener('click', () => {
-    const t = root.dataset.theme === 'light' ? 'dark' : 'light';
+  // Tema: funciona sem JavaScript (caixinha #temaCk + CSS); o script só lembra a escolha.
+  const ck = $('temaCk');
+  try { const t = localStorage.getItem('fluxpay-tema'); if (t) { root.dataset.theme = t; ck.checked = t === 'light'; } } catch {}
+  ck.addEventListener('change', () => {
+    const t = ck.checked ? 'light' : 'dark';
     root.dataset.theme = t;
     try { localStorage.setItem('fluxpay-tema', t); } catch {}
   });
+  $('tema').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ck.click(); } });
 
   const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const ic = (id, s = 16) => `<svg class="i" style="width:${s}px;height:${s}px"><use href="#${id}"/></svg>`;
@@ -59,7 +62,7 @@
   movs.push({ txt: 'Pix recebido · Pedido #4821', val: 97, t: Date.now() - 4 * 60e3 }, { txt: 'Pix recebido · Pedido #4820', val: 149.9, t: Date.now() - 11 * 60e3 }, { txt: 'Saque para chave Pix', val: 2000, out: 1, t: Date.now() - 52 * 60e3 });
   const prods = ['Curso completo', 'Kit presente', 'Mentoria', 'E-book', 'Assinatura', 'Consultoria', 'Pack de templates'];
   const vals = [47, 97, 101, 147, 179.1, 197, 297, 49.9, 67, 127];
-  const tw = $('toasts'); const live = [];
+  const tw = $('toasts'); tw.innerHTML = ''; const live = [];
   const lay = () => live.forEach((el, i) => { el.style.opacity = i > 2 ? 0 : [1, .75, .45][i]; el.style.transform = `translateY(${i * 14}px) scale(${1 - i * .06})`; el.style.zIndex = 9 - i; });
   const toast = (title, sub, val) => {
     const el = document.createElement('div');
