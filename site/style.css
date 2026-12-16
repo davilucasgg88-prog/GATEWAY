@@ -449,6 +449,16 @@ body:has(.cad:target),body:has(.cad :target){overflow:hidden}
 .cad .k-op b{display:block;font-size:16px;color:#1b262b;font-weight:600}
 .cad .k-op small{display:block;color:#6b7a80;font-size:13px;margin-top:3px}
 .cad .k-op:has(input:focus-visible){outline:2px solid #0891b2;outline-offset:2px}
+.cad .k-op{position:relative;text-decoration:none;color:inherit}
+.cad .k-op .k-opx{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#0891b2;opacity:0;transition:opacity .2s}
+.cad .k-op .k-opx svg{width:16px;height:16px}
+.cad .k-op:hover,.cad .k-op:focus-visible{border-color:#22d3ee;background:#fff;box-shadow:0 0 0 4px #22d3ee26}
+.cad .k-op:hover .k-opx{opacity:1}
+.cad a.k-planos{display:block;text-decoration:none;color:inherit}
+.cad .k-planos li{cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
+.cad .k-planos li:hover{border-color:#22d3ee;background:#fff;box-shadow:0 0 0 4px #22d3ee26}
+.cad .k-planos:not(:has(li))::before{content:"Os planos aparecem aqui quando a página é publicada. Toque para continuar.";display:block;margin-top:22px;padding:18px;border:1.5px dashed #cdd8dd;border-radius:14px;color:#6b7a80;font-size:14px;text-align:center}
+.cad .s1 .k-nv2{margin-top:30px}
 /* planos: a lista vem do painel em {{taxas}} */
 .cad .k-planos ul{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cad .k-planos li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;background:#f6f8f9;border:1.5px solid #e1e8eb;border-radius:14px;padding:16px 14px}
@@ -456,10 +466,14 @@ body:has(.cad:target),body:has(.cad :target){overflow:hidden}
 .cad .k-planos li b{font-size:13px;font-weight:500;color:#6b7a80}
 .cad .k-fd{display:grid;gap:7px;margin-top:16px}
 .cad .k-fd label{font-size:14px;font-weight:700;color:#1b262b}
-.cad .k-fd input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:15px 16px;border-radius:12px;border:1.5px solid #dde5e9;background:#fff;color:#0b1014;outline:none;transition:border-color .2s,box-shadow .2s}
+.cad .k-fd .k-lb{font-size:14px;font-weight:700;color:#1b262b}
+.cad .k-fd .k-in{position:relative;display:block;min-height:54px;box-sizing:border-box;border-radius:12px;border:1.5px solid #dde5e9;background:#fff;transition:border-color .2s,box-shadow .2s}
+.cad .k-fd .k-ph{display:block;padding:15px 16px;font-size:16px;color:#97a5ab;line-height:1.4}
+.cad .k-fd .k-in:has(input) .k-ph{display:none}
+.cad .k-fd input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:15px 16px;border-radius:11px;border:0;background:transparent;color:#0b1014;outline:none}
+.cad .k-fd .k-in:has(input:focus){border-color:#22d3ee;box-shadow:0 0 0 4px #22d3ee26}
+.cad .k-fd .k-in:has(input:user-invalid){border-color:#e11d48}
 .cad .k-fd input::placeholder{color:#97a5ab}
-.cad .k-fd input:focus{border-color:#22d3ee;box-shadow:0 0 0 4px #22d3ee26}
-.cad .k-fd input:user-invalid{border-color:#e11d48}
 .cad .k-fd small{display:none;color:#e11d48;font-size:12.5px}
 .cad .k-fd:has(input:user-invalid) small{display:block}
 .cad .k-g2f{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
@@ -467,6 +481,8 @@ body:has(.cad:target),body:has(.cad :target){overflow:hidden}
 .cad .s5:has(.nOutro:checked) .k-outro{display:grid}
 .cad .k-chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:#3d4b51;cursor:pointer}
 .cad .k-chk input{appearance:auto;-webkit-appearance:auto;width:18px;height:18px;margin:1px 0 0;accent-color:#0891b2;flex:none}
+.cad .k-chk .k-cbx{display:none;width:16px;height:16px;border:1.5px solid #9fb0b6;border-radius:4px;flex:none;margin-top:2px}
+.cad .k-chk:not(:has(input)) .k-cbx{display:block}
 .cad .k-nv2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:30px}
 .cad .k-go{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:12px;background:#0891b2;color:#fff;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;box-shadow:0 14px 30px -14px #0891b2;transition:transform .2s,opacity .2s}
 .cad .k-go:hover{transform:translateY(-2px)}
@@ -476,9 +492,9 @@ body:has(.cad:target),body:has(.cad :target){overflow:hidden}
 .cad .k-bk svg{width:16px;height:16px}
 .cad .k-bk:hover{border-color:#b9cbd1}
 .cad .s1 .k-nv2{justify-content:flex-end}
-.cad .s2:has(input):not(:has(input:checked)) .k-next,.cad .s3:has(input):not(:has(input:checked)) .k-next,.cad .s4:has(input):not(:has(input:checked)) .k-next,.cad .s5:has(input):not(:has(input:checked)) .k-next,.cad .s6:has(input:invalid) .k-fin,.cad .k-ent:has(input:invalid) .k-fin{opacity:.45;pointer-events:none;box-shadow:none}
+.cad .s6:has(input:invalid) .k-fin,.cad .k-ent:has(input:invalid) .k-fin{opacity:.45;pointer-events:none;box-shadow:none}
 .cad .k-dica{font-size:13px;color:#6b7a80;margin:10px 0 0;text-align:right}
-.cad .s1 .k-dica,.cad .s2:not(:has(input:not(:checked))) .k-dica,.cad .s2:has(input:checked) .k-dica,.cad .s3:has(input:checked) .k-dica,.cad .s4:has(input:checked) .k-dica,.cad .s5:has(input:checked) .k-dica,.cad .s6:not(:has(input:invalid)) .k-dica,.cad .k-ent:not(:has(input:invalid)) .k-dica{visibility:hidden}
+.cad .s1 .k-dica,.cad .s6:not(:has(input:invalid)) .k-dica,.cad .k-ent:not(:has(input:invalid)) .k-dica{visibility:hidden}
 .cad .k-ent .k-dica{text-align:center}
 .cad .k-lin{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:14px}
 .cad .k-seg{display:inline-flex;align-items:center;gap:6px;color:#55656c}
@@ -487,10 +503,10 @@ body:has(.cad:target),body:has(.cad :target){overflow:hidden}
 @media(max-width:960px){.cad{grid-template-columns:1fr}.cad .k-cl{min-height:0;padding:22px 20px 26px}.cad .k-pl,.cad .k-cl p,.cad .k-pv{display:none}.cad h2.k-ch{font-size:32px;margin-top:16px}.cad .k-cr{min-height:0;padding:14px 18px 24px}.cad .k-bx{padding:10px 0 24px}.cad .k-chips li span{display:none}}
 @media(max-width:560px){.cad .k-ops,.cad .k-planos ul,.cad .k-g2f{grid-template-columns:1fr}.cad h3{font-size:32px}}
 @media(prefers-reduced-motion:reduce){.cad,.cad *{animation:none!important}}
+
+/* logo FluxPay (desenho vetorial no HTML; se o SVG for removido, aparece o nome em texto) */
+.fx-wm{display:inline-flex;align-items:center;height:26px;flex:none;vertical-align:middle;line-height:1}.fx-wm>svg.fx-svg{display:block!important;height:100%!important;width:auto!important;max-width:none!important;margin:0!important;stroke:none!important;aspect-ratio:2072/412;fill:#01B8FC}.fx-wm .fx-tx{display:none;font-family:Inter,system-ui,sans-serif;font-style:italic;font-weight:900;font-size:26px;letter-spacing:-.04em;color:#01B8FC}.fx-wm:not(:has(svg)) .fx-tx{display:inline}
+.nav .fx-wm{height:32px}.cad .k-lg .fx-wm{height:38px}footer .fx-wm{height:30px}@media(max-width:560px){.nav .fx-wm{height:24px}}
 .cad:not(:has([name=cTicket]:checked)) .k-tl .tk0,.cad:has(#tk1:checked) .k-tl .tk1,.cad:has(#tk2:checked) .k-tl .tk2,.cad:has(#tk3:checked) .k-tl .tk3,.cad:has(#tk4:checked) .k-tl .tk4,.cad:has(#tk5:checked) .k-tl .tk5{display:inline}
 .cad:not(:has([name=cFat]:checked)) .k-tl .ft0,.cad:has(#ft1:checked) .k-tl .ft1,.cad:has(#ft2:checked) .k-tl .ft2,.cad:has(#ft3:checked) .k-tl .ft3,.cad:has(#ft4:checked) .k-tl .ft4,.cad:has(#ft5:checked) .k-tl .ft5,.cad:has(#ft6:checked) .k-tl .ft6{display:inline}
 .cad:not(:has([name=cNicho]:checked)) .k-tl .ni0,.cad:has(#ni1:checked) .k-tl .ni1,.cad:has(#ni2:checked) .k-tl .ni2,.cad:has(#ni3:checked) .k-tl .ni3,.cad:has(#ni4:checked) .k-tl .ni4,.cad:has(#ni5:checked) .k-tl .ni5,.cad:has(#ni6:checked) .k-tl .ni6{display:inline}
-
-.fx-wm{display:inline-block;height:30px;aspect-ratio:3.254;width:auto;object-fit:contain;flex:none;vertical-align:middle}
-.nav .fx-wm{height:38px}.cad .k-lg .fx-wm{height:44px}footer .fx-wm{height:36px}@media(max-width:560px){.nav .fx-wm{height:30px}}
-

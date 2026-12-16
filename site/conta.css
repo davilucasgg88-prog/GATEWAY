@@ -163,6 +163,6 @@ legend{font-size:clamp(26px,3vw,32px);font-weight:800;letter-spacing:-.035em;pad
 .semjs .aviso-semjs p { color: #56636d; margin-bottom: 22px; }
 .semjs #fCriar, .semjs #bars, .semjs #steps { display: none; }
 
-.fx-wm{display:inline-block;height:30px;aspect-ratio:3.254;width:auto;object-fit:contain;flex:none;vertical-align:middle}
-.logo .fx-wm{height:42px}
+.fx-wm{display:inline-flex;align-items:center;height:26px;flex:none;vertical-align:middle;line-height:1}.fx-wm>svg.fx-svg{display:block!important;height:100%!important;width:auto!important;max-width:none!important;margin:0!important;stroke:none!important;aspect-ratio:2072/412;fill:#01B8FC}.fx-wm .fx-tx{display:none;font-family:Inter,system-ui,sans-serif;font-style:italic;font-weight:900;font-size:26px;letter-spacing:-.04em;color:#01B8FC}.fx-wm:not(:has(svg)) .fx-tx{display:inline}
+.logo .fx-wm{height:36px}
 

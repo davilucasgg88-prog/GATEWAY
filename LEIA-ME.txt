@@ -55,3 +55,8 @@ preenchido. No fim, o cliente vai para {{link_cadastro}} / {{link_entrar}} e con
 Atualização: telas de Criar conta e Entrar no estilo da referência. Etapa 1 "Escolha o plano"
 mostra {{taxas}} (os planos do painel). Os quadros Ticket/Faturamento/Nicho do lado escuro
 mostram o que o cliente marcou.
+
+--- Atualização: cadastro e logo à prova do painel ---
+- As opções do cadastro (plano, ticket, faturamento, uso, nicho) agora são LINKS: tocar numa opção já leva à próxima etapa. Não dependem de campos de formulário, que o painel pode remover.
+- Os campos de "Seus dados" e de "Entrar" aparecem mesmo se o painel remover os <input>. O botão final leva ao cadastro/entrada real do painel ({{link_cadastro}} / {{link_entrar}}).
+- A logo é um desenho vetorial (SVG) dentro do HTML. Se o painel remover o SVG, aparece o nome "FluxPay" em texto azul no lugar.
