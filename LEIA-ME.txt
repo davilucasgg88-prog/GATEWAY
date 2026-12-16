@@ -60,3 +60,4 @@ mostram o que o cliente marcou.
 - As opções do cadastro (plano, ticket, faturamento, uso, nicho) agora são LINKS: tocar numa opção já leva à próxima etapa. Não dependem de campos de formulário, que o painel pode remover.
 - Os campos de "Seus dados" e de "Entrar" aparecem mesmo se o painel remover os <input>. O botão final leva ao cadastro/entrada real do painel ({{link_cadastro}} / {{link_entrar}}).
 - A logo é um desenho vetorial (SVG) dentro do HTML. Se o painel remover o SVG, aparece o nome "FluxPay" em texto azul no lugar.
+- Os campos de "Seus dados" e "Entrar" são caixas editáveis (contenteditable), não <input>: dá para digitar mesmo com o painel removendo formulários. O que se digita ali não é enviado; o botão final leva ao cadastro/entrada real do painel.
