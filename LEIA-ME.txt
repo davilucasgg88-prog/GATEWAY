@@ -29,3 +29,8 @@ publicada. Por isso todas as páginas já trazem o conteúdo escrito no próprio
 - conta.html, sem o script, mostra os botões para o site oficial.
 O que só funciona COM JavaScript: simulador ao digitar, saldo subindo e avisos
 do painel ao vivo, troca de tema, troca de abas e o cadastro em etapas.
+
+ESBOÇOS (para mexer e ver como fica)
+- esboco.html: landing com o painel "Modo esboço" (editar textos e cores).
+- conta-esboco.html: página de criar conta/entrar com o mesmo painel.
+Abra no navegador, edite e use "Copiar HTML" para guardar.

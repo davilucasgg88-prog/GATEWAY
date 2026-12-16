@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="semjs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esboço · FluxPay conta</title>
+<meta name="claude:search" content="Página de criar conta e entrar da FluxPay. O cadastro é em etapas (ticket médio, faturamento, uso, nicho, dados e senha) com validação de CPF ou CNPJ, e-mail e senha, e ao lado uma prévia do painel ao vivo com Pix aprovados e taxas reais. Tem também a tela de login e de recuperar senha. Visual preto com ciano à esquerda e branco à direita.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* FluxPay - criar conta e entrar */
+:root{--cy:#22d3ee;--cy2:#67e8f9;--cyd:#0e7490;--ink:#060b0e;--mute:#5b6b72;--line:#e3eaed;--soft:#f4f8f9;--ok:#059669;--bad:#e11d48;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2{margin:0;font-weight:800;letter-spacing:-.045em;line-height:1.02}
+p{margin:0}
+svg{width:18px;height:18px;flex:none}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:8px}
+.g{background:linear-gradient(90deg,var(--cy),var(--cy2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-height:100%}
+
+/* lado escuro */
+.lp{position:relative;background:var(--lpbg,#000);color:#fff;padding:40px clamp(24px,4.5vw,64px);overflow:hidden;display:flex;flex-direction:column}
+.lp::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 30% 20%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 30% 20%,#000 20%,transparent 75%);pointer-events:none}
+.lp::after{content:"";position:absolute;left:-200px;top:-200px;width:700px;height:600px;background:radial-gradient(closest-side,#22d3ee30,transparent);pointer-events:none}
+.lp>*{position:relative;z-index:1}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.04em;text-decoration:none}
+.logo svg{width:36px;height:36px}
+.lpc{margin:auto 0;padding-top:48px;max-width:540px}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid #22d3ee44;background:#22d3ee0f;border-radius:999px;padding:5px 16px 5px 5px;font-size:14px;font-weight:600;color:#d6f7fc}
+.pill b{background:var(--cy);color:#001317;border-radius:999px;padding:4px 12px;font-weight:800}
+.lp h1{font-size:clamp(40px,4.6vw,62px);margin-top:26px}
+.lead{color:#9fb0b7;font-size:17px;margin-top:18px;max-width:46ch}
+.eb{margin-top:40px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--cy);text-transform:uppercase}
+.bal{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:18px 22px;border-radius:20px;background:linear-gradient(135deg,#0b2a31,#06171b);border:1px solid #22d3ee33;box-shadow:0 20px 60px -30px #22d3ee88}
+.bal span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bdeef6}
+.bal b{font-size:clamp(26px,2.6vw,32px);font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.bal.bump{animation:bp .7s}
+@keyframes bp{40%{box-shadow:0 0 0 4px #22d3ee55,0 20px 60px -20px #22d3eecc}}
+.stack{position:relative;height:150px;margin-top:12px}
+.tst{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:#0b1114;border:1px solid #ffffff14;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.tst:first-child{border-color:#34d39955;background:#0a1714}
+.tst .ic{width:38px;height:38px;border-radius:12px;background:#34d3991f;color:#34d399;display:grid;place-items:center}
+.tst b{display:block;font-size:15px}.tst small{color:#9fb0b7;font-size:13px}
+.tst .v{margin-left:auto;text-align:right}
+.tst .v b{color:#34d399;font-size:18px;font-weight:800}
+.tst .v small{color:#34d399aa;font-size:12px}
+.tst .ag{position:absolute;right:16px;top:-11px;font-size:12px;background:#1b252a;color:#cbd5da;border-radius:999px;padding:1px 10px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiles div{border-radius:16px;background:#0b1114;border:1px solid #ffffff12;padding:12px 14px;transition:border-color .3s}
+.tiles div.on{border-color:#22d3ee55}
+.tiles small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7d8f96}
+.tiles b{display:block;font-size:15px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.est{margin-top:10px;border-radius:16px;background:linear-gradient(135deg,#22d3ee,#0ea5c4);color:#001317;padding:14px 16px}
+.est[hidden]{display:none}
+.est small{display:block;font-size:12px;font-weight:700;opacity:.75}
+.est b{display:block;font-size:22px;font-weight:900;letter-spacing:-.03em}
+.est span{font-size:13px;opacity:.8}
+.mini{color:#6b7c83;font-size:13px;margin-top:14px}
+
+/* lado claro */
+.rp{background:var(--rpbg,#f7fafb);padding:32px clamp(20px,5vw,88px) 28px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:flex-end}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;color:#334148;min-height:44px}
+.back:hover{color:var(--cyd)}
+.view{width:100%;max-width:640px;margin:auto;padding-block:28px}
+.view[hidden]{display:none}
+.hd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px}
+.hd h2{font-size:clamp(34px,4vw,46px)}
+.hd p{color:var(--mute)}
+.hd a,.row a{color:var(--cyd);font-weight:700;text-decoration:none}
+.hd a:hover,.row a:hover{text-decoration:underline}
+.bars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:28px}
+.bars i{height:4px;border-radius:4px;background:var(--line);overflow:hidden;position:relative}
+.bars i::after{content:"";position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--cy),var(--cyd));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bars i.on::after{width:45%}.bars i.done::after{width:100%}
+.steps{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:14px 0 0}
+.steps button{display:inline-flex;align-items:center;gap:7px;border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:#8a989e;padding:4px 0;cursor:default}
+.steps button i{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.steps .on button{color:var(--ink);font-weight:700}
+.steps .on button i{border-color:var(--cy);color:var(--cyd);box-shadow:0 0 0 3px #22d3ee22}
+.steps .done button{color:#334148;cursor:pointer}
+.steps .done button i{background:var(--cy);border-color:var(--cy);color:#001317}
+.steps .done button:hover{color:var(--cyd)}
+
+form{margin-top:30px}
+fieldset{border:0;margin:0;padding:0}
+fieldset[hidden]{display:none}
+legend{font-size:clamp(26px,3vw,32px);font-weight:800;letter-spacing:-.035em;padding:0}
+.sub{color:var(--mute);margin-top:8px}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(max-width:560px){.ops{grid-template-columns:minmax(0,1fr)}}
+.op{position:relative;display:block;cursor:pointer;border-radius:18px;background:#fff;border:1.5px solid var(--line);padding:16px 18px 16px 50px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.op:hover{border-color:#a7e9f3;transform:translateY(-1px)}
+.op input{position:absolute;opacity:0;pointer-events:none}
+.op::before{content:"";position:absolute;left:18px;top:18px;width:20px;height:20px;border-radius:50%;border:2px solid #c4d0d5;transition:.2s;background:#fff center/12px no-repeat}
+.op.cb::before{border-radius:6px}
+.op:has(input:checked){border-color:var(--cy);box-shadow:0 0 0 4px #22d3ee22,0 12px 30px -18px #22d3ee}
+.op:has(input:checked)::before{border-color:var(--cy);background-color:var(--cy);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23001317' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.op:has(input:focus-visible){outline:2px solid var(--cy);outline-offset:3px}
+.op b{display:block;font-size:16px}
+.op small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.op em{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;font-weight:700;color:var(--cyd);background:#22d3ee1a;border-radius:999px;padding:2px 10px}
+
+.fd{margin-top:18px}
+.fd label{display:block;font-size:14px;font-weight:600;margin-bottom:8px;color:#334148}
+.fd input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;min-height:52px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fd input:focus{border-color:var(--cy);box-shadow:0 0 0 4px #22d3ee22}
+.fd.bad input{border-color:var(--bad);box-shadow:0 0 0 4px #e11d4814}
+.fd.good input{border-color:#34d399}
+.er{display:block;color:var(--bad);font-size:13px;font-weight:600;min-height:0;margin-top:6px}
+.er:empty{display:none}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+@media(max-width:560px){.g2{grid-template-columns:minmax(0,1fr)}}
+.pw{position:relative}
+.pw input{padding-right:54px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:#6b7b82;border-radius:10px;cursor:pointer;display:grid;place-items:center}
+.eye:hover{color:var(--cyd)}
+.meter{height:6px;border-radius:6px;background:var(--line);margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:6px;transition:width .3s,background .3s}
+.rules{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.rules li{font-size:13px;color:var(--mute);background:var(--soft);border-radius:999px;padding:3px 12px;transition:.2s}
+.rules li.ok{color:#065f46;background:#34d39922}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:22px;cursor:pointer;font-size:15px;color:#334148}
+.chk input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:7px;border:2px solid #c4d0d5;background:#fff;flex:none;margin:1px 0 0;cursor:pointer;transition:.2s}
+.chk input:checked{background:var(--cy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23001317' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat;border-color:var(--cy)}
+.chk.sm{margin:0;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px;font-size:14px;min-height:44px}
+
+.alert{margin-top:20px;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:500;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
+.alert.ok{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.alert.err{background:#fff1f2;color:#9f1239;border-color:#fecdd3}
+.alert[hidden]{display:none}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;flex-wrap:wrap}
+.nav .p{margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:16px;font:inherit;font-weight:700;font-size:17px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,opacity .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.p{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 12px 30px -12px #060b0e88}
+.btn.p svg{color:var(--cy)}
+.btn.p:hover{box-shadow:0 0 0 4px #22d3ee33,0 14px 34px -12px #060b0e}
+.btn.gh{background:transparent}
+.btn.full{width:100%;margin-top:22px}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid #ffffff44;border-top-color:var(--cy);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.okic{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,var(--cy),#0ea5c4);display:grid;place-items:center;color:#001317;box-shadow:0 18px 40px -14px #22d3ee}
+.okic svg{width:34px;height:34px}
+#vOk h2{font-size:clamp(34px,4vw,46px);margin-top:22px}
+.sum{margin-top:24px;border-radius:18px;background:#fff;border:1.5px solid var(--line);padding:6px 18px}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;font-size:15px}
+.sum div+div{border-top:1px solid var(--line)}
+.sum span{color:var(--mute)}.sum b{text-align:right}
+.foot{margin-top:auto;padding-top:24px;text-align:center;font-size:13px;color:#7a8a91}
+
+@media(max-width:960px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .lp{padding:24px 20px 28px}
+  .lpc{padding-top:24px}
+  .lp h1{font-size:34px;margin-top:18px}
+  .lead,.stack,.tiles,.mini,.eb,.est{display:none}
+  .bal{margin-top:18px}
+  .rp{padding:8px 20px 24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Sem JavaScript (ex.: painel que remove scripts): mostra só o aviso com os links */
+.aviso-semjs { display: none; }
+.semjs .aviso-semjs { display: block; margin-top: 28px; }
+.semjs .aviso-semjs p { color: #56636d; margin-bottom: 22px; }
+.semjs #fCriar, .semjs #bars, .semjs #steps { display: none; }
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+    <symbol id="lg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="url(#lgg)"/><path d="M13.5 29 17.6 11h13l-1.1 4.6h-8.2l-.7 3h7.3l-1.1 4.5H19.5L18 29z" fill="#001317"/><path d="M6.5 20.5h7M5 25h6.5" stroke="#001317" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ar" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="bk" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="eyex" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.1 4M6.1 6.1C3.6 7.8 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.9-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <!-- Lado esquerdo: prévia -->
+  <aside class="lp">
+    <a class="logo" href="index.html" aria-label="FluxPay, voltar ao site"><svg><use href="#lg"/></svg><span>FluxPay</span></a>
+
+    <div class="lpc">
+      <span class="pill"><b>Grátis</b>Pix na hora, saque e pagamento numa conta só</span>
+      <h1 id="lpT">Sua conta Pix<br><span class="g">começa aqui.</span></h1>
+      <p class="lead" id="lpL">Responda algumas perguntas, crie sua senha e envie o cadastro. A equipe analisa e libera a sua conta.</p>
+
+      <p class="eb">Prévia do seu painel</p>
+      <div class="bal">
+        <span>Saldo disponível</span>
+        <b id="pSaldo">R$ 0,00</b>
+      </div>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div class="tiles">
+        <div><small>Ticket</small><b id="tTicket">—</b></div>
+        <div><small>Faturamento</small><b id="tFat">—</b></div>
+        <div><small>Nicho</small><b id="tNicho">—</b></div>
+      </div>
+      <div class="est" id="est" hidden><small>Estimativa de taxas por mês</small><b id="estV">—</b><span id="estD"></span></div>
+      <p class="mini">Prévia ilustrativa com as taxas reais da FluxPay.</p>
+    </div>
+  </aside>
+
+  <!-- Lado direito: formulários -->
+  <main class="rp">
+    <div class="top"><a class="back" href="index.html"><svg><use href="#bk"/></svg>Voltar ao site</a></div>
+
+    <!-- CRIAR CONTA -->
+    <section class="view" id="vCriar" aria-labelledby="hCriar">
+      <div class="hd">
+        <h2 id="hCriar">Criar conta</h2>
+        <p>Já tem conta? <a href="#entrar">Entrar</a></p>
+      </div>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <ol class="steps" id="steps"></ol>
+
+      <div class="aviso-semjs">
+        <p>Para criar a sua conta ou entrar, continue pelo site oficial da FluxPay.</p>
+        <div class="nav"><a class="btn gh" href="https://usepayflux.com.br/">Entrar</a><a class="btn p" href="https://usepayflux.com.br/">Criar conta grátis<svg><use href="#ar"/></svg></a></div>
+      </div>
+      <form id="fCriar" novalidate autocomplete="on">
+        <!-- 1 -->
+        <fieldset class="st" data-s="0">
+          <legend>Qual o seu ticket médio?</legend>
+          <p class="sub">O valor médio de cada venda por Pix. Cada Pix pode ser de R$ 5 a R$ 1.000.</p>
+          <div class="ops" id="opTicket"></div>
+        </fieldset>
+        <!-- 2 -->
+        <fieldset class="st" data-s="1" hidden>
+          <legend>Quanto você fatura por mês?</legend>
+          <p class="sub">Uma estimativa já ajuda a equipe a liberar a conta certa para você.</p>
+          <div class="ops" id="opFat"></div>
+        </fieldset>
+        <!-- 3 -->
+        <fieldset class="st" data-s="2" hidden>
+          <legend>Como você vai usar a FluxPay?</legend>
+          <p class="sub">Marque tudo que fizer sentido.</p>
+          <div class="ops" id="opUso"></div>
+        </fieldset>
+        <!-- 4 -->
+        <fieldset class="st" data-s="3" hidden>
+          <legend>Qual o seu nicho?</legend>
+          <p class="sub">O que você vende.</p>
+          <div class="ops" id="opNicho"></div>
+          <div class="fd" id="outroBox" hidden>
+            <label for="nichoOutro">Conte qual é</label>
+            <input id="nichoOutro" name="nichoOutro" type="text" placeholder="Ex.: artesanato, eventos, consultoria">
+            <small class="er"></small>
+          </div>
+        </fieldset>
+        <!-- 5 -->
+        <fieldset class="st" data-s="4" hidden>
+          <legend>Seus dados</legend>
+          <p class="sub">Usamos para analisar e liberar a sua conta.</p>
+          <div class="fd"><label for="nome">Nome completo</label><input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome e sobrenome"><small class="er"></small></div>
+          <div class="fd"><label for="doc">CPF ou CNPJ</label><input id="doc" name="doc" type="text" inputmode="numeric" placeholder="000.000.000-00"><small class="er"></small></div>
+          <div class="g2">
+            <div class="fd"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com"><small class="er"></small></div>
+            <div class="fd"><label for="tel">WhatsApp</label><input id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(00) 00000-0000"><small class="er"></small></div>
+          </div>
+        </fieldset>
+        <!-- 6 -->
+        <fieldset class="st" data-s="5" hidden>
+          <legend>Crie sua senha</legend>
+          <p class="sub">Ela protege seu saldo e seus saques.</p>
+          <div class="fd"><label for="senha">Senha</label>
+            <div class="pw"><input id="senha" name="senha" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres"><button type="button" class="eye" aria-label="Mostrar senha"><svg><use href="#eye"/></svg></button></div>
+            <div class="meter" aria-hidden="true"><i id="mt"></i></div>
+            <ul class="rules" id="rules">
+              <li data-r="len">8 caracteres ou mais</li><li data-r="let">Uma letra</li><li data-r="num">Um número</li><li data-r="sym">Um símbolo (opcional, deixa mais forte)</li>
+            </ul>
+            <small class="er"></small>
+          </div>
+          <div class="fd"><label for="senha2">Confirme a senha</label>
+            <div class="pw"><input id="senha2" name="senha2" type="password" autocomplete="new-password" placeholder="Digite de novo"><button type="button" class="eye" aria-label="Mostrar senha"><svg><use href="#eye"/></svg></button></div>
+            <small class="er"></small>
+          </div>
+          <label class="chk"><input type="checkbox" id="termos"><span>Li e aceito os termos de uso e a política de privacidade da FluxPay.</span></label>
+          <small class="er" id="erTermos"></small>
+        </fieldset>
+
+        <p class="alert" id="aCriar" hidden></p>
+        <div class="nav">
+          <button type="button" class="btn gh" id="bVoltar" hidden><svg><use href="#bk"/></svg>Voltar</button>
+          <button type="submit" class="btn p" id="bNext">Continuar<svg><use href="#ar"/></svg></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SUCESSO -->
+    <section class="view" id="vOk" hidden aria-labelledby="hOk">
+      <div class="okic"><svg><use href="#ck"/></svg></div>
+      <h2 id="hOk">Cadastro enviado!</h2>
+      <p class="sub" id="okTxt">A equipe vai analisar e liberar a sua conta. Você recebe o aviso por e-mail e WhatsApp.</p>
+      <div class="sum" id="sum"></div>
+      <div class="nav"><a class="btn gh" href="index.html">Voltar ao site</a><a class="btn p" href="#entrar">Ir para o login<svg><use href="#ar"/></svg></a></div>
+    </section>
+
+    <!-- ENTRAR -->
+    <section class="view" id="vEntrar" hidden aria-labelledby="hEntrar">
+      <div class="hd">
+        <h2 id="hEntrar">Entrar</h2>
+        <p>Novo por aqui? <a href="#criar">Criar conta</a></p>
+      </div>
+      <p class="sub">Acesse seu painel para cobrar, pagar e sacar.</p>
+      <form id="fEntrar" novalidate>
+        <div class="fd"><label for="lEmail">E-mail ou CPF/CNPJ</label><input id="lEmail" name="login" type="text" autocomplete="username" placeholder="voce@email.com"><small class="er"></small></div>
+        <div class="fd"><label for="lSenha">Senha</label>
+          <div class="pw"><input id="lSenha" name="senha" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" class="eye" aria-label="Mostrar senha"><svg><use href="#eye"/></svg></button></div>
+          <small class="er"></small>
+        </div>
+        <div class="row">
+          <label class="chk sm"><input type="checkbox" id="lembrar"><span>Lembrar meu e-mail</span></label>
+          <a href="#recuperar">Esqueci minha senha</a>
+        </div>
+        <p class="alert" id="aEntrar" hidden></p>
+        <button type="submit" class="btn p full" id="bEntrar">Entrar<svg><use href="#ar"/></svg></button>
+      </form>
+    </section>
+
+    <!-- RECUPERAR -->
+    <section class="view" id="vRec" hidden aria-labelledby="hRec">
+      <div class="hd"><h2 id="hRec">Recuperar senha</h2><p><a href="#entrar">Voltar ao login</a></p></div>
+      <p class="sub">Digite o e-mail da sua conta. Vamos enviar um link para você criar uma nova senha.</p>
+      <form id="fRec" novalidate>
+        <div class="fd"><label for="rEmail">E-mail</label><input id="rEmail" type="email" autocomplete="email" placeholder="voce@email.com"><small class="er"></small></div>
+        <p class="alert" id="aRec" hidden></p>
+        <button type="submit" class="btn p full" id="bRec">Enviar link<svg><use href="#ar"/></svg></button>
+      </form>
+    </section>
+
+    <p class="foot">© 2026 FluxPay · Seus dados são usados só para analisar e operar a sua conta.</p>
+  </main>
+</div>
+
+<script>
+// FluxPay - criar conta e entrar
+document.documentElement.classList.remove('semjs');
+{
+  // ===== Configuração =====
+  // Coloque aqui os endereços da sua API. Enquanto estiverem vazios, a página
+  // funciona em modo demonstração: valida tudo, mas não envia nenhum dado.
+  const CONFIG = {
+    api: {
+      cadastro: '',  // ex.: 'https://api.usepayflux.com.br/cadastro'  (POST JSON)
+      login: '',     // ex.: 'https://api.usepayflux.com.br/login'     (POST JSON)
+      recuperar: ''  // ex.: 'https://api.usepayflux.com.br/recuperar' (POST JSON)
+    },
+    painel: 'https://usepayflux.com.br/' // para onde vai depois do login
+  };
+
+  const $ = id => document.getElementById(id);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, del(k) { try { localStorage.removeItem(k); } catch {} } };
+
+  // Taxas reais de recebimento: [mín, máx, %, fixo]
+  const REC = [[5, 99.99, 0, 1.85], [100, 1000, 0.0249, 1.85]];
+  const taxa = v => { const f = REC.find(f => v >= f[0] && v <= f[1] + 1e-9); return f ? Math.round((v * f[2] + f[3]) * 100) / 100 : 0; };
+
+  // ===== Opções =====
+  const TICKET = [
+    ['ate50', 'Até R$ 50', 'Produtos de entrada', 35, 'Taxa de R$ 1,85 por Pix'],
+    ['50a99', 'R$ 50 a R$ 99', 'Ticket baixo', 75, 'Taxa de R$ 1,85 por Pix'],
+    ['100a300', 'R$ 100 a R$ 300', 'Ticket médio', 180, '2,49% + R$ 1,85 por Pix'],
+    ['300a1000', 'R$ 300 a R$ 1.000', 'Ticket alto', 550, '2,49% + R$ 1,85 por Pix'],
+    ['acima1000', 'Acima de R$ 1.000', 'Cada Pix vai até R$ 1.000', 1000, '2,49% + R$ 1,85 por Pix']
+  ];
+  const FAT = [
+    ['comecando', 'Estou começando', 'Ainda sem faturamento', 2000],
+    ['ate10', 'Até R$ 10 mil', 'por mês', 6000],
+    ['10a50', 'R$ 10 mil a R$ 50 mil', 'por mês', 30000],
+    ['50a100', 'R$ 50 mil a R$ 100 mil', 'por mês', 75000],
+    ['100a500', 'R$ 100 mil a R$ 500 mil', 'por mês', 250000],
+    ['acima500', 'Acima de R$ 500 mil', 'por mês', 600000]
+  ];
+  const USO = [
+    ['receber', 'Receber Pix', 'QR Code e copia e cola'],
+    ['link', 'Link de cobrança', 'Vender pelo WhatsApp e redes'],
+    ['pagar', 'Pagar QR Code com saldo', 'Contas e fornecedores'],
+    ['sacar', 'Sacar para chave Pix', 'Mandar o saldo para o banco'],
+    ['api', 'Integrar pela API', 'No meu site ou sistema']
+  ];
+  const NICHO = [
+    ['info', 'Infoprodutos e cursos', 'Cursos, mentorias, e-books'],
+    ['ecom', 'E-commerce', 'Loja virtual e produtos físicos'],
+    ['serv', 'Serviços', 'Agências, freelas, consultorias'],
+    ['assin', 'Assinaturas', 'Comunidades e clubes'],
+    ['food', 'Delivery e restaurante', 'Pedidos e balcão'],
+    ['outro', 'Outro', 'Conte qual é']
+  ];
+  const opHTML = (name, list, multi) => list.map(o => `<label class="op${multi ? ' cb' : ''}"><input type="${multi ? 'checkbox' : 'radio'}" name="${name}" value="${o[0]}"><b>${o[1]}</b><small>${o[2]}</small>${o[4] ? `<em>${o[4]}</em>` : ''}</label>`).join('');
+  $('opTicket').innerHTML = opHTML('ticket', TICKET);
+  $('opFat').innerHTML = opHTML('fat', FAT);
+  $('opUso').innerHTML = opHTML('uso', USO, true);
+  $('opNicho').innerHTML = opHTML('nicho', NICHO);
+
+  // ===== Etapas =====
+  const NAMES = ['Ticket', 'Faturamento', 'Uso', 'Nicho', 'Seus dados', 'Senha'];
+  const form = $('fCriar'), sts = [...form.querySelectorAll('.st')];
+  let cur = 0, maxDone = -1;
+  $('bars').innerHTML = NAMES.map(() => '<i></i>').join('');
+  $('steps').innerHTML = NAMES.map((n, i) => `<li><button type="button" data-i="${i}"><i>${i + 1}</i>${n}</button></li>`).join('');
+
+  const show = i => {
+    cur = i;
+    sts.forEach((s, k) => s.hidden = k !== i);
+    [...$('bars').children].forEach((b, k) => { b.className = k < i || k <= maxDone && k !== i ? 'done' : k === i ? 'on' : ''; });
+    [...$('steps').children].forEach((li, k) => { li.className = k === i ? 'on' : k <= maxDone ? 'done' : ''; li.firstChild.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+    $('bVoltar').hidden = i === 0;
+    $('bNext').innerHTML = i === sts.length - 1 ? 'Criar conta<svg><use href="#ar"/></svg>' : 'Continuar<svg><use href="#ar"/></svg>';
+    $('aCriar').hidden = true;
+    const f = sts[i].querySelector('input:not([type=radio]):not([type=checkbox])');
+    if (f && i >= 4) f.focus({ preventScroll: true });
+  };
+  $('steps').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; if (i <= maxDone + 1 && i !== cur) show(i); });
+  $('bVoltar').addEventListener('click', () => show(cur - 1));
+
+  // ===== Validação =====
+  const onlyNum = s => s.replace(/\D/g, '');
+  const cpfOk = c => {
+    if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+    const dv = n => { let s = 0; for (let i = 0; i < n; i++) s += +c[i] * (n + 1 - i); const r = s * 10 % 11; return r === 10 ? 0 : r; };
+    return dv(9) === +c[9] && dv(10) === +c[10];
+  };
+  const cnpjOk = c => {
+    if (c.length !== 14 || /^(\d)\1+$/.test(c)) return false;
+    const dv = n => { const w = n === 12 ? [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2] : [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]; let s = 0; for (let i = 0; i < n; i++) s += +c[i] * w[i]; const r = s % 11; return r < 2 ? 0 : 11 - r; };
+    return dv(12) === +c[12] && dv(13) === +c[13];
+  };
+  const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.trim());
+  const setErr = (input, msg) => {
+    const fd = input.closest('.fd'), er = fd.querySelector('.er');
+    fd.classList.toggle('bad', !!msg); fd.classList.toggle('good', !msg && input.value.trim() !== '');
+    er.textContent = msg || '';
+    return !msg;
+  };
+  const alertBox = (id, msg, kind = '') => { const a = $(id); a.className = 'alert ' + kind; a.textContent = msg; a.hidden = !msg; };
+
+  // Máscaras
+  $('doc').addEventListener('input', e => {
+    const d = onlyNum(e.target.value).slice(0, 14);
+    e.target.value = d.length <= 11
+      ? d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2')
+      : d.replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2');
+  });
+  $('tel').addEventListener('input', e => {
+    const d = onlyNum(e.target.value).slice(0, 11);
+    e.target.value = d.length > 10 ? d.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3') : d.replace(/(\d{2})(\d{0,4})(\d{0,4})/, (m, a, b, c) => `(${a}) ${b}${c ? '-' + c : ''}`).replace(/[-\s()]+$/, '');
+  });
+
+  // Força da senha
+  const rules = { len: v => v.length >= 8, let: v => /[A-Za-zÀ-ÿ]/.test(v), num: v => /\d/.test(v), sym: v => /[^A-Za-z0-9À-ÿ]/.test(v) };
+  $('senha').addEventListener('input', e => {
+    const v = e.target.value; let n = 0;
+    $('rules').querySelectorAll('li').forEach(li => { const ok = rules[li.dataset.r](v); li.classList.toggle('ok', ok); if (ok) n++; });
+    if (v.length >= 12) n++;
+    const pc = Math.min(100, n * 20), cor = pc < 50 ? '#e11d48' : pc < 80 ? '#f59e0b' : '#10b981';
+    $('mt').style.width = (v ? Math.max(pc, 10) : 0) + '%'; $('mt').style.background = cor;
+  });
+
+  // Mostrar senha
+  document.querySelectorAll('.eye').forEach(b => b.addEventListener('click', () => {
+    const i = b.parentElement.querySelector('input'), vis = i.type === 'password';
+    i.type = vis ? 'text' : 'password';
+    b.setAttribute('aria-label', vis ? 'Esconder senha' : 'Mostrar senha');
+    b.innerHTML = `<svg><use href="#${vis ? 'eyex' : 'eye'}"/></svg>`;
+  }));
+
+  const val = name => form.querySelector(`input[name="${name}"]:checked`)?.value;
+  const vals = name => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
+
+  const check = i => {
+    if (i === 0 && !val('ticket')) return alertBox('aCriar', 'Escolha o seu ticket médio para continuar.'), false;
+    if (i === 1 && !val('fat')) return alertBox('aCriar', 'Escolha uma faixa de faturamento para continuar.'), false;
+    if (i === 2 && !vals('uso').length) return alertBox('aCriar', 'Marque pelo menos uma opção.'), false;
+    if (i === 3) {
+      if (!val('nicho')) return alertBox('aCriar', 'Escolha o seu nicho para continuar.'), false;
+      if (val('nicho') === 'outro') return setErr($('nichoOutro'), $('nichoOutro').value.trim().length < 3 ? 'Conte em poucas palavras o que você vende.' : '');
+    }
+    if (i === 4) {
+      const n = $('nome').value.trim(), d = onlyNum($('doc').value), em = $('email').value, t = onlyNum($('tel').value);
+      const a = setErr($('nome'), n.split(/\s+/).length < 2 ? 'Digite nome e sobrenome.' : '');
+      const b = setErr($('doc'), !d ? 'Digite seu CPF ou CNPJ.' : d.length <= 11 ? (cpfOk(d) ? '' : 'CPF inválido. Confira os números.') : (cnpjOk(d) ? '' : 'CNPJ inválido. Confira os números.'));
+      const c = setErr($('email'), emailOk(em) ? '' : 'Digite um e-mail válido.');
+      const e = setErr($('tel'), t.length >= 10 && t.length <= 11 ? '' : 'Digite o WhatsApp com DDD.');
+      const ok = a && b && c && e;
+      if (!ok) sts[4].querySelector('.bad input')?.focus();
+      return ok;
+    }
+    if (i === 5) {
+      const s = $('senha').value;
+      const a = setErr($('senha'), !(rules.len(s) && rules.let(s) && rules.num(s)) ? 'A senha precisa de 8 caracteres, com letra e número.' : '');
+      const b = setErr($('senha2'), !$('senha2').value ? 'Confirme a sua senha.' : $('senha2').value !== s ? 'As senhas não são iguais.' : '');
+      const c = $('termos').checked; $('erTermos').textContent = c ? '' : 'Você precisa aceitar os termos para criar a conta.';
+      return a && b && c;
+    }
+    return true;
+  };
+  // validar enquanto digita, depois do primeiro erro
+  form.addEventListener('input', e => {
+    const fd = e.target.closest('.fd');
+    if (fd && fd.classList.contains('bad')) check(cur);
+    if (e.target.name === 'nicho') $('outroBox').hidden = val('nicho') !== 'outro';
+    if (e.target.type === 'radio' || e.target.type === 'checkbox') { $('aCriar').hidden = true; if (e.target.id === 'termos') $('erTermos').textContent = ''; }
+    save(); preview();
+  });
+
+  // Progresso salvo (sem senha)
+  const KEY = 'fluxpay-cadastro';
+  const save = () => store.set(KEY, { ticket: val('ticket'), fat: val('fat'), uso: vals('uso'), nicho: val('nicho'), nichoOutro: $('nichoOutro').value, nome: $('nome').value, doc: $('doc').value, email: $('email').value, tel: $('tel').value, cur, maxDone });
+  const load = () => {
+    const d = store.get(KEY); if (!d) return;
+    ['ticket', 'fat', 'nicho'].forEach(k => { const i = d[k] && form.querySelector(`input[name="${k}"][value="${d[k]}"]`); if (i) i.checked = true; });
+    (d.uso || []).forEach(v => { const i = form.querySelector(`input[name="uso"][value="${v}"]`); if (i) i.checked = true; });
+    ['nichoOutro', 'nome', 'doc', 'email', 'tel'].forEach(k => { if (d[k]) $(k).value = d[k]; });
+    $('outroBox').hidden = d.nicho !== 'outro';
+    maxDone = Math.min(d.maxDone ?? -1, 4); cur = Math.min(d.cur || 0, maxDone + 1);
+  };
+
+  const busy = (btn, on, label) => { btn.disabled = on; if (on) { btn.dataset.l = btn.innerHTML; btn.innerHTML = `<span class="spin"></span>${label}`; } else if (btn.dataset.l) btn.innerHTML = btn.dataset.l; };
+  const post = async (url, body) => {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    let data = {}; try { data = await r.json(); } catch {}
+    if (!r.ok) throw new Error(data.message || data.erro || `Erro ${r.status}`);
+    return data;
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!check(cur)) return;
+    maxDone = Math.max(maxDone, cur);
+    if (cur < sts.length - 1) { show(cur + 1); save(); return; }
+    const dados = {
+      ticket: val('ticket'), faturamento: val('fat'), uso: vals('uso'), nicho: val('nicho'),
+      nichoOutro: val('nicho') === 'outro' ? $('nichoOutro').value.trim() : '',
+      nome: $('nome').value.trim(), documento: onlyNum($('doc').value), email: $('email').value.trim(), whatsapp: onlyNum($('tel').value),
+      senha: $('senha').value
+    };
+    const b = $('bNext');
+    if (!CONFIG.api.cadastro) { done(dados, true); return; }
+    busy(b, true, 'Enviando…');
+    try { await post(CONFIG.api.cadastro, dados); done(dados, false); }
+    catch (err) { alertBox('aCriar', 'Não foi possível enviar o cadastro: ' + err.message + '. Tente de novo.', 'err'); }
+    finally { busy(b, false); }
+  });
+
+  const done = (d, demo) => {
+    store.del(KEY);
+    const lab = (list, v) => (list.find(o => o[0] === v) || [, v])[1];
+    const rows = [['Nome', d.nome], ['E-mail', d.email], ['Ticket médio', lab(TICKET, d.ticket)], ['Faturamento', lab(FAT, d.faturamento)], ['Nicho', d.nicho === 'outro' ? d.nichoOutro : lab(NICHO, d.nicho)], ['Uso', d.uso.map(u => lab(USO, u)).join(', ')]];
+    $('sum').innerHTML = rows.map(r => `<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('');
+    $('hOk').textContent = demo ? 'Cadastro pronto' : 'Cadastro enviado!';
+    $('okTxt').textContent = demo
+      ? 'Modo demonstração: tudo foi validado, mas nenhum dado foi enviado. Para enviar de verdade, coloque o endereço da sua API em conta.js (CONFIG.api.cadastro).'
+      : 'A equipe vai analisar e liberar a sua conta. Você recebe o aviso por e-mail e WhatsApp.';
+    route('ok');
+  };
+
+  // ===== Entrar =====
+  try { const em = store.get('fluxpay-lembrar'); if (em) { $('lEmail').value = em; $('lembrar').checked = true; } } catch {}
+  $('fEntrar').addEventListener('submit', async e => {
+    e.preventDefault();
+    const l = $('lEmail').value.trim(), s = $('lSenha').value, d = onlyNum(l);
+    const a = setErr($('lEmail'), !l ? 'Digite seu e-mail, CPF ou CNPJ.' : (emailOk(l) || cpfOk(d) || cnpjOk(d)) ? '' : 'Digite um e-mail, CPF ou CNPJ válido.');
+    const b = setErr($('lSenha'), s ? '' : 'Digite sua senha.');
+    if (!a || !b) return;
+    $('lembrar').checked ? store.set('fluxpay-lembrar', l) : store.del('fluxpay-lembrar');
+    if (!CONFIG.api.login) { alertBox('aEntrar', 'Modo demonstração: os dados estão válidos, mas nada foi enviado. Para entrar de verdade, coloque o endereço da sua API em conta.js (CONFIG.api.login).'); return; }
+    const btn = $('bEntrar'); busy(btn, true, 'Entrando…');
+    try { const r = await post(CONFIG.api.login, { login: l, senha: s }); alertBox('aEntrar', 'Tudo certo! Abrindo o seu painel…', 'ok'); location.href = r.redirect || CONFIG.painel; }
+    catch (err) { alertBox('aEntrar', 'Não foi possível entrar: ' + err.message, 'err'); }
+    finally { busy(btn, false); }
+  });
+  $('fEntrar').addEventListener('input', e => { const fd = e.target.closest('.fd'); if (fd?.classList.contains('bad')) setErr(e.target, ''); });
+
+  // ===== Recuperar senha =====
+  $('fRec').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!setErr($('rEmail'), emailOk($('rEmail').value) ? '' : 'Digite um e-mail válido.')) return;
+    if (!CONFIG.api.recuperar) { alertBox('aRec', 'Modo demonstração: o e-mail está válido, mas nada foi enviado. Coloque o endereço da sua API em conta.js (CONFIG.api.recuperar).'); return; }
+    const btn = $('bRec'); busy(btn, true, 'Enviando…');
+    try { await post(CONFIG.api.recuperar, { email: $('rEmail').value.trim() }); alertBox('aRec', 'Se existir uma conta com esse e-mail, o link chega em alguns minutos. Confira também o spam.', 'ok'); }
+    catch (err) { alertBox('aRec', 'Não foi possível enviar: ' + err.message, 'err'); }
+    finally { busy(btn, false); }
+  });
+
+  // ===== Rotas (#criar, #entrar, #recuperar) =====
+  const V = { criar: 'vCriar', entrar: 'vEntrar', recuperar: 'vRec', ok: 'vOk' };
+  const route = r => {
+    r = V[r] ? r : 'criar';
+    Object.entries(V).forEach(([k, id]) => $(id).hidden = k !== r);
+    const login = r === 'entrar' || r === 'recuperar';
+    $('lpT').innerHTML = login ? 'Bem-vindo<br><span class="g">de volta.</span>' : 'Sua conta Pix<br><span class="g">começa aqui.</span>';
+    $('lpL').textContent = login ? 'Entre para acompanhar suas vendas, cobrar, pagar QR Codes e sacar para a sua chave Pix.' : 'Responda algumas perguntas, crie sua senha e envie o cadastro. A equipe analisa e libera a sua conta.';
+    document.title = login ? 'FluxPay entrar' : 'FluxPay criar conta';
+    if (r === 'criar') show(cur);
+    if (r === 'entrar') setTimeout(() => $(($('lEmail').value ? 'lSenha' : 'lEmail')).focus({ preventScroll: true }), 50);
+    scrollTo(0, 0);
+  };
+  addEventListener('hashchange', () => route(location.hash.slice(1)));
+
+  // ===== Prévia do painel =====
+  const S = { saldo: 0 };
+  const tk = () => (TICKET.find(t => t[0] === val('ticket')) || [, , , 120])[3];
+  const preview = () => {
+    const t = TICKET.find(o => o[0] === val('ticket')), f = FAT.find(o => o[0] === val('fat')), n = NICHO.find(o => o[0] === val('nicho'));
+    const set = (id, v) => { $(id).textContent = v || '—'; $(id).parentElement.classList.toggle('on', !!v); };
+    set('tTicket', t && t[1]); set('tFat', f && f[1]); set('tNicho', n && (n[0] === 'outro' ? ($('nichoOutro').value.trim() || 'Outro') : n[1]));
+    if (t && f) {
+      const vendas = Math.max(1, Math.round(f[3] / t[3])), fee = taxa(Math.min(t[3], 1000)) * vendas;
+      $('estV').textContent = '≈ ' + brl(fee);
+      $('estD').textContent = `${vendas.toLocaleString('pt-BR')} vendas de ${brl(t[3])} · ${(fee / f[3] * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1 })}% do faturamento`;
+      $('est').hidden = false;
+    } else $('est').hidden = true;
+  };
+  const countTo = (el, from, to) => {
+    if (calm) { el.textContent = brl(to); return; }
+    const t0 = performance.now(), tick = t => { const k = Math.min(1, (t - t0) / 900); el.textContent = brl(from + (to - from) * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  const stack = $('stack'), live = [];
+  let ped = 4820, seed = 3;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const lay = () => live.forEach((el, i) => { el.style.opacity = [1, .55, .25][i] ?? 0; el.style.transform = `translateY(${i * 56}px) scale(${1 - i * .04})`; el.style.zIndex = 5 - i; el.querySelector('.ag')?.remove(); if (!i) el.insertAdjacentHTML('beforeend', '<span class="ag">agora</span>'); });
+  const pix = () => {
+    const m = tk(), v = Math.round(Math.min(1000, Math.max(5, m * (0.7 + rnd() * 0.6))) * 10) / 10, fee = taxa(v), net = v - fee;
+    const el = document.createElement('div'); el.className = 'tst';
+    el.innerHTML = `<span class="ic"><svg><use href="#ck"/></svg></span><div><b>Pix aprovado</b><small>Pedido #${++ped}</small></div><div class="v"><b>+ ${brl(net)}</b><small>taxa ${brl(fee)}</small></div>`;
+    el.style.opacity = 0; el.style.transform = 'translateY(-20px) scale(.96)';
+    stack.prepend(el); live.unshift(el);
+    requestAnimationFrame(() => requestAnimationFrame(lay));
+    if (live.length > 3) { const o = live.pop(); o.style.opacity = 0; setTimeout(() => o.remove(), 600); }
+    const o = S.saldo; S.saldo += net; countTo($('pSaldo'), o, S.saldo);
+    $('pSaldo').parentElement.classList.remove('bump'); void $('pSaldo').offsetWidth; $('pSaldo').parentElement.classList.add('bump');
+  };
+
+  // Início
+  load();
+  preview();
+  route(location.hash.slice(1));
+  pix(); pix(); pix();
+  if (!calm) setInterval(pix, 2800);
+}
+
+</script>
+<div id="ed" contenteditable="false">
+  <style>
+  #ed{position:fixed;left:16px;bottom:16px;z-index:99;width:min(300px,calc(100vw - 32px));background:#0c1114;color:#fff;border:1px solid #22d3ee66;border-radius:18px;padding:16px;font:14px/1.4 Inter,sans-serif;box-shadow:0 20px 60px #000a}
+  #ed b{font:700 15px Sora,sans-serif;display:flex;justify-content:space-between;align-items:center}
+  #ed .r{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+  #ed input[type=color]{width:44px;height:32px;border:1px solid #1b252a;border-radius:8px;background:none;padding:2px;cursor:pointer}
+  #ed button{font:600 14px Inter;min-height:40px;border-radius:10px;border:1px solid #1b252a;background:#11181c;color:#fff;cursor:pointer;flex:1}
+  #ed button.on{background:#22d3ee;color:#00161a;border-color:#22d3ee}
+  #ed small{color:#9db0b8;display:block;margin-top:10px;font-size:13px}
+  #ed.min .bd{display:none}
+  </style>
+  <b>Modo esboço <button type="button" id="edMin" style="flex:none;min-height:32px;padding:0 10px">–</button></b>
+  <div class="bd">
+    <div class="r"><button type="button" id="edTxt">Editar textos</button></div>
+    <div class="r"><span>Cor de destaque</span><input type="color" id="edCy" value="#22d3ee"></div>
+    <div class="r"><span>Lado escuro</span><input type="color" id="edBg" value="#000000"></div>
+    <div class="r"><span>Fundo do formulário</span><input type="color" id="edCd" value="#f7fafb"></div>
+    <div class="r"><button type="button" id="edCopy">Copiar HTML</button><button type="button" id="edReset">Desfazer tudo</button></div>
+    <small id="edMsg">Ative "Editar textos" e clique em qualquer texto da página para mudar.</small>
+  </div>
+</div>
+<script>
+{
+  const r = document.documentElement, ed = document.getElementById('ed'), msg = document.getElementById('edMsg');
+  const tx = document.getElementById('edTxt');
+  tx.addEventListener('click', () => {
+    const on = document.body.contentEditable !== 'true';
+    document.body.contentEditable = on; ed.contentEditable = false;
+    tx.classList.toggle('on', on); tx.textContent = on ? 'Parar de editar' : 'Editar textos';
+    msg.textContent = on ? 'Clique em um texto e digite. Os botões só funcionam com a edição desligada.' : 'Edição desligada. Teste as etapas e os botões.';
+  });
+  const cor = (id, vars) => document.getElementById(id).addEventListener('input', e => vars.forEach(v => r.style.setProperty(v, e.target.value)));
+  cor('edCy', ['--cy', '--cy2']);
+  cor('edBg', ['--lpbg']);
+  cor('edCd', ['--rpbg']);
+  document.getElementById('edMin').addEventListener('click', e => { ed.classList.toggle('min'); e.target.textContent = ed.classList.contains('min') ? '+' : '–'; });
+  document.getElementById('edReset').addEventListener('click', () => location.reload());
+  document.getElementById('edCopy').addEventListener('click', async () => {
+    const c = r.cloneNode(true);
+    c.querySelector('#ed')?.remove(); c.querySelectorAll('script').forEach(s => { if (s.textContent.includes('edTxt')) s.remove(); });
+    c.querySelector('body').removeAttribute('contenteditable');
+    try { await navigator.clipboard.writeText('<!DOCTYPE html>\n' + c.outerHTML); msg.textContent = 'HTML copiado. Cole em um arquivo .html ou me mande.'; }
+    catch { msg.textContent = 'Não deu para copiar aqui. Abra a página no navegador e tente de novo.'; }
+  });
+}
+</script>
+</body>
+</html>
