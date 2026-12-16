@@ -104,6 +104,47 @@ td small{color:var(--dim)}
 td.val{font-weight:600;text-align:right}td.val.e{color:var(--ok)}
 th.r{text-align:right}
 .nota{margin:26px 0 0;color:var(--dim);font-size:12.5px}
+
+/* ===== estilo novo: cartão de saldo, atalhos e transações ===== */
+.topo2{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:28px}
+.saldo{position:relative;border-radius:28px;padding:30px 32px;overflow:hidden;color:#fff;
+background:radial-gradient(ellipse 70% 90% at 0% 0%,#5fd4ff55,transparent 60%),linear-gradient(135deg,#01b8fc 0%,#0284c7 45%,#0c4a6e 100%);box-shadow:0 40px 80px -40px #01b8fc80}
+.saldo::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:#ffffff14}
+.saldo .lb2{font-size:16px;color:#e6f7ff;opacity:.9}
+.saldo .vv{display:flex;align-items:center;gap:14px;font-size:52px;font-weight:700;letter-spacing:-.035em;line-height:1.1;margin-top:6px}
+.saldo .vv span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffffff22;border:1px solid #ffffff33}
+.saldo .vv svg{width:20px;height:20px}
+.saldo .bl{color:#dff4ff;opacity:.85;margin-top:4px;font-size:15px}
+.saldo .es{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px;position:relative;z-index:1}
+.saldo .es div{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:999px;background:#ffffff1f;border:1px solid #ffffff26;backdrop-filter:blur(6px)}
+.saldo .es i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ffffff2e;flex:none}
+.saldo .es i svg{width:19px;height:19px}
+.saldo .es small{display:block;font-size:13.5px;color:#e6f7ff;opacity:.9}
+.saldo .es b{display:block;font-size:19px;font-weight:700}
+.tkm{border-radius:28px}
+.atal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.atal a{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 10px;border-radius:24px;border:1.5px solid #ffffff17;background:#0b0c0f;transition:border-color .2s,transform .2s;font-size:16px;font-weight:500}
+.atal a:hover{border-color:#01b8fc66;transform:translateY(-2px)}
+.atal a i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#01b8fc1f;color:var(--cy)}
+.atal a i svg{width:24px;height:24px}
+.lst2{display:grid;gap:12px;margin-top:18px}
+.tx{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:22px;border:1.5px solid #ffffff17;background:#0b0c0f}
+.tx>i{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none}
+.tx>i svg{width:22px;height:22px}
+.tx>i.s{background:#ff6b8117;color:var(--bad)}.tx>i.e{background:#3ddc9717;color:var(--ok)}
+.tx b{display:block;font-size:16.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx small{color:var(--mute);font-size:14px}
+.tx .vl{margin-left:auto;text-align:right;flex:none}
+.tx .vl b{font-size:18px}.tx .vl b.s{color:var(--bad)}.tx .vl b.e{color:var(--ok)}
+.tx>div:nth-child(2){min-width:0}
+.vt{color:var(--cy);font-weight:600;font-size:15px}
+.bnav{display:none}
+@media(max-width:1180px){.topo2{grid-template-columns:1fr}}
+@media(max-width:900px){.saldo{padding:24px}.saldo .vv{font-size:40px}.saldo .es{grid-template-columns:1fr 1fr;gap:10px}.saldo .es div{padding:10px 12px;gap:10px}.saldo .es i{width:36px;height:36px}.saldo .es b{font-size:16px}
+.atal{gap:10px}.atal a{padding:16px 6px;font-size:14px;border-radius:20px}.atal a i{width:46px;height:46px}
+.wrap{padding-bottom:110px}.tkm{display:none}.saldo .es div{border-radius:18px;padding:10px}.saldo .es i{width:32px;height:32px}.saldo .es i svg{width:15px;height:15px}.saldo .es small{font-size:11.5px;white-space:nowrap}.saldo .es b{font-size:15px;white-space:nowrap}.crumb{font-size:15px}.crumb>span,.crumb>svg,.crumb>.cg{display:none}.crumb{gap:0}.upd{font-size:13px;flex-wrap:wrap;gap:6px}.saldo .vv{font-size:36px}.tx{padding:12px 14px;gap:12px}.tx>i{width:46px;height:46px;border-radius:14px}.tx b{font-size:15px}.tx .vl b{font-size:15.5px}.fx,.head .acts{display:none}
+.bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;background:#07080af2;border-top:1px solid var(--line2);padding:10px 6px 18px;backdrop-filter:blur(10px);z-index:5}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mute);font-size:13px}.bnav a.on{color:var(--cy)}.bnav svg{width:24px;height:24px}}
 @media(max-width:1180px){.cards{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
 @media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.top{padding:16px 18px}.busca{display:none}.wrap{padding:24px 18px}.cards{grid-template-columns:1fr}h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){.fx div{animation:none}}
@@ -137,6 +178,8 @@ th.r{text-align:right}
  <symbol id="left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
  <symbol id="in" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
  <symbol id="ou" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
  <symbol id="tk" viewBox="0 0 24 24"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/></symbol>
 </svg>
 <div class="app">
@@ -163,7 +206,7 @@ th.r{text-align:right}
   </aside>
   <main class="main">
     <div class="top">
-      <div class="crumb"><svg class="i" style="width:24px;height:24px"><use href="#home"/></svg>Gerenciamento <span>/</span> <b>Página inicial</b></div>
+      <div class="crumb"><svg class="i" style="width:24px;height:24px"><use href="#home"/></svg><em class="cg" style="font-style:normal">Gerenciamento&nbsp;</em><span>/&nbsp;</span><b>Página inicial</b></div>
       <div class="busca"><svg class="i" style="width:17px;height:17px"><use href="#srch"/></svg>Buscar transação, cliente…</div>
       <span class="sino"><svg class="i"><use href="#bell"/></svg></span>
     </div>
@@ -185,22 +228,17 @@ th.r{text-align:right}
         <h1>Seu Pix,<br>em tempo real</h1>
         <div class="acts"><a class="btn" href="#"><svg class="i"><use href="#cal"/></svg>Últimos 7 dias</a><a class="btn" href="#"><svg class="i"><use href="#send"/></svg>Sacar</a><a class="btn p" href="#"><svg class="i"><use href="#plus"/></svg>Nova cobrança</a></div>
       </div>
-      <div class="cards">
-        <div class="c">
-          <div class="t"><span class="ic cy"><svg class="i"><use href="#pix"/></svg></span><div><small>Conta Pix</small><b>Saldo disponível</b></div><span class="mais"><svg class="i"><use href="#dots"/></svg></span></div>
-          <div class="lb">Saldo</div>
-          <div class="v">R$ 45,80<span class="olho"><svg class="i"><use href="#eye"/></svg></span></div>
-          <div class="sub"><span class="pill n">Bloqueado R$ 0,00</span></div>
-          <svg class="spark" viewBox="0 0 300 120" preserveAspectRatio="none"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#01b8fc" stop-opacity=".35"/><stop offset="1" stop-color="#01b8fc" stop-opacity="0"/></linearGradient></defs><path d="M0 105 L40 92 L70 98 L105 70 L130 84 L165 40 L190 62 L220 30 L250 52 L300 18 L300 120 L0 120Z" fill="url(#g1)"/><path d="M0 105 L40 92 L70 98 L105 70 L130 84 L165 40 L190 62 L220 30 L250 52 L300 18" fill="none" stroke="#01b8fc" stroke-width="2"/><circle cx="220" cy="30" r="4.5" fill="#0e1013" stroke="#fff" stroke-width="2"/></svg>
+      <div class="topo2">
+        <div class="saldo">
+          <div class="lb2">Saldo disponível</div>
+          <div class="vv">R$ 195,97<span><svg class="i"><use href="#eye"/></svg></span></div>
+          <div class="bl">Bloqueado R$ 0,00</div>
+          <div class="es">
+            <div><i><svg class="i"><use href="#in"/></svg></i><span><small>Entradas (mês)</small><b>R$ 588,87</b></span></div>
+            <div><i><svg class="i"><use href="#ou"/></svg></i><span><small>Saídas (mês)</small><b>R$ 565,35</b></span></div>
+          </div>
         </div>
-        <div class="c ok">
-          <div class="t"><span class="ic ok"><svg class="i"><use href="#in"/></svg></span><div><small>Últimos 7 dias</small><b>Entradas</b></div><span class="mais"><svg class="i"><use href="#dots"/></svg></span></div>
-          <div class="lb">Recebido</div>
-          <div class="v">R$ 50,00</div>
-          <div class="sub"><span class="pill ok">↗ 1 venda</span><span class="pill n">Saídas R$ 0,00</span></div>
-          <svg class="spark" viewBox="0 0 300 120" preserveAspectRatio="none"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ddc97" stop-opacity=".3"/><stop offset="1" stop-color="#3ddc97" stop-opacity="0"/></linearGradient></defs><path d="M0 110 L50 108 L90 100 L130 104 L170 80 L210 86 L250 50 L300 34 L300 120 L0 120Z" fill="url(#g2)"/><path d="M0 110 L50 108 L90 100 L130 104 L170 80 L210 86 L250 50 L300 34" fill="none" stroke="#3ddc97" stroke-width="2"/></svg>
-        </div>
-        <div class="c vi">
+        <div class="c vi tkm">
           <div class="t"><span class="ic vi"><svg class="i"><use href="#tk"/></svg></span><div><small>Por venda paga</small><b>Ticket médio</b></div><span class="mais"><svg class="i"><use href="#dots"/></svg></span></div>
           <div class="lb">Média</div>
           <div class="v">R$ 50,00</div>
@@ -208,28 +246,24 @@ th.r{text-align:right}
           <svg class="spark" viewBox="0 0 300 120" preserveAspectRatio="none"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa6ff" stop-opacity=".28"/><stop offset="1" stop-color="#9aa6ff" stop-opacity="0"/></linearGradient></defs><path d="M0 80 L45 76 L80 88 L120 60 L160 72 L200 58 L240 66 L300 48 L300 120 L0 120Z" fill="url(#g3)"/><path d="M0 80 L45 76 L80 88 L120 60 L160 72 L200 58 L240 66 L300 48" fill="none" stroke="#9aa6ff" stroke-width="2"/></svg>
         </div>
       </div>
-      <div class="grid2">
-        <div class="rap">
-          <a href="#"><span class="ic cy"><svg class="i"><use href="#qr"/></svg></span><b>Cobrar</b><small>QR Code, copia e cola ou link</small></a>
-          <a href="#"><span class="ic cy"><svg class="i"><use href="#send"/></svg></span><b>Saque</b><small>Para a sua chave Pix</small></a>
-          <a href="#"><span class="ic cy"><svg class="i"><use href="#pix"/></svg></span><b>Pagar QR Code</b><small>Direto do saldo</small></a>
-          <a href="#"><span class="ic cy"><svg class="i"><use href="#star"/></svg></span><b>Favoritos</b><small>Chaves salvas</small></a>
-        </div>
-        <div class="sec">
-          <div class="sh"><div><small><svg class="i" style="width:16px;height:16px"><use href="#clock"/></svg>Atualizado agora</small><h3>Transações recentes</h3></div><div class="tabs"><span class="on">Todas</span><span>Entradas</span><span>Saídas</span></div></div>
-          <table>
-            <thead><tr><th>Cliente</th><th>Tipo</th><th>Status</th><th class="r">Valor</th></tr></thead>
-            <tbody>
-              <tr><td><div class="who"><i>CF</i><div>Cliente Exemplo<br><small>Pagamento FluxPay · há 12 h</small></div></div></td><td>Depósito</td><td><span class="st ok">Pago</span></td><td class="val e">+ R$ 50,00</td></tr>
-              <tr><td><div class="who"><i>JS</i><div>João Silva<br><small>Cobrança #1042 · ontem</small></div></div></td><td>Cobrança</td><td><span class="st pe">Pendente</span></td><td class="val">R$ 97,00</td></tr>
-              <tr><td><div class="who"><i>AL</i><div>Ana Lima<br><small>Link de pagamento · 2 dias</small></div></div></td><td>Link</td><td><span class="st ok">Pago</span></td><td class="val e">+ R$ 147,90</td></tr>
-              <tr><td><div class="who"><i>↑</i><div>Saque para chave Pix<br><small>3 dias</small></div></div></td><td>Saque</td><td><span class="st sa">Enviado</span></td><td class="val">− R$ 120,00</td></tr>
-            </tbody>
-          </table>
+      <div class="atal">
+        <a href="#"><i><svg class="i"><use href="#send"/></svg></i>Transferir</a>
+        <a href="#"><i><svg class="i"><use href="#qr"/></svg></i>Cobrar</a>
+        <a href="#"><i><svg class="i"><use href="#pix"/></svg></i>Sacar</a>
+        <a href="#"><i><svg class="i"><use href="#grid"/></svg></i>Mais</a>
+      </div>
+      <div class="sec" style="margin-top:18px">
+        <div class="sh"><div><small><svg class="i" style="width:16px;height:16px"><use href="#clock"/></svg>Atualizado agora</small><h3>Transações recentes</h3></div><a class="vt" href="#">Ver todas</a></div>
+        <div class="lst2">
+          <div class="tx"><i class="s"><svg class="i"><use href="#ou"/></svg></i><div><b>Transferência wd_874…</b><small>16/12/2026</small></div><div class="vl"><b class="s">− R$ 44,00</b><small>PIX</small></div></div>
+          <div class="tx"><i class="s"><svg class="i"><use href="#ou"/></svg></i><div><b>Taxa da plataforma</b><small>16/12/2026</small></div><div class="vl"><b class="s">− R$ 0,85</b><small>Taxa</small></div></div>
+          <div class="tx"><i class="e"><svg class="i"><use href="#in"/></svg></i><div><b>Pedido #fAQqHECnxi…</b><small>16/12/2026</small></div><div class="vl"><b class="e">+ R$ 68,94</b><small>PIX</small></div></div>
+          <div class="tx"><i class="e"><svg class="i"><use href="#in"/></svg></i><div><b>Pedido #k29PzLq…</b><small>15/12/2026</small></div><div class="vl"><b class="e">+ R$ 50,00</b><small>PIX</small></div></div>
         </div>
       </div>
       <p class="nota">Esboço de estilo: valores e nomes ilustrativos.</p>
     </div>
+    <nav class="bnav"><a class="on" href="#"><svg class="i"><use href="#home"/></svg>Início</a><a href="#"><svg class="i"><use href="#ext"/></svg>Extrato</a><a href="#"><svg class="i"><use href="#qr"/></svg>Cobrar</a><a href="#"><svg class="i"><use href="#menu"/></svg>Menu</a></nav>
   </main>
 </div>
 </body>
