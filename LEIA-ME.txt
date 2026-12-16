@@ -17,3 +17,15 @@ Botões de Entrar e Criar conta
 Taxas
 - Ficam no mesmo script, nas linhas "const REC", "const SAQ" e "const QR".
   O simulador e a tabela usam esses valores automaticamente.
+
+SE O PAINEL REMOVER O JAVASCRIPT
+O seu modelo base avisa que JavaScript e formulários não funcionam na página
+publicada. Por isso todas as páginas já trazem o conteúdo escrito no próprio HTML:
+- Dúvidas, tabela de taxas, letreiro, gráfico, movimentações, linha do tempo e
+  exemplos do simulador aparecem mesmo sem o script.
+- As 4 abas de Soluções ficam todas visíveis (com o script, só uma por vez).
+- Os botões "Criar conta" e "Entrar" já apontam para https://usepayflux.com.br/
+  no próprio HTML (para trocar sem JavaScript, troque esse endereço nas tags <a>).
+- conta.html, sem o script, mostra os botões para o site oficial.
+O que só funciona COM JavaScript: simulador ao digitar, saldo subindo e avisos
+do painel ao vivo, troca de tema, troca de abas e o cadastro em etapas.

@@ -151,6 +151,7 @@
     if (f) b.focus();
   };
   tabs.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) pick(b); });
+  pick(tbs[0]); // sem JavaScript as 4 abas ficam visíveis; com ele, só a primeira
   tabs.addEventListener('keydown', e => {
     const i = tbs.indexOf(document.activeElement); if (i < 0) return;
     if (e.key === 'ArrowRight') pick(tbs[(i + 1) % tbs.length], 1);

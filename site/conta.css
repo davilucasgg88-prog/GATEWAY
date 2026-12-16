@@ -156,3 +156,9 @@ legend{font-size:clamp(26px,3vw,32px);font-weight:800;letter-spacing:-.035em;pad
   .rp{padding:8px 20px 24px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Sem JavaScript (ex.: painel que remove scripts): mostra só o aviso com os links */
+.aviso-semjs { display: none; }
+.semjs .aviso-semjs { display: block; margin-top: 28px; }
+.semjs .aviso-semjs p { color: #56636d; margin-bottom: 22px; }
+.semjs #fCriar, .semjs #bars, .semjs #steps { display: none; }

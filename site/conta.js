@@ -1,4 +1,5 @@
 // FluxPay - criar conta e entrar
+document.documentElement.classList.remove('semjs');
 {
   // ===== Configuração =====
   // Coloque aqui os endereços da sua API. Enquanto estiverem vazios, a página
