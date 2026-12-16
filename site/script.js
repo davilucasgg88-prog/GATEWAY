@@ -1,7 +1,7 @@
 // FluxPay - scripts da landing page
 {
   // Endereços reais de cadastro e login
-  const LINKS = { cadastro: 'https://usepayflux.com.br/', entrar: 'https://usepayflux.com.br/' };
+  const LINKS = { cadastro: 'https://usepayflux.com.br/cadastro', entrar: 'https://usepayflux.com.br/entrar' };
   // No painel, {{link_cadastro}} e {{link_entrar}} viram os links reais. Só fora do painel (prévia) usa os endereços acima.
   document.querySelectorAll('[data-link]').forEach(a => { if (a.getAttribute('href').includes('{{')) a.href = LINKS[a.dataset.link]; });
 

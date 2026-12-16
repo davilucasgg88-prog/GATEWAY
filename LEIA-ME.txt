@@ -61,3 +61,8 @@ mostram o que o cliente marcou.
 - Os campos de "Seus dados" e de "Entrar" aparecem mesmo se o painel remover os <input>. O botão final leva ao cadastro/entrada real do painel ({{link_cadastro}} / {{link_entrar}}).
 - A logo é um desenho vetorial (SVG) dentro do HTML. Se o painel remover o SVG, aparece o nome "FluxPay" em texto azul no lugar.
 - Os campos de "Seus dados" e "Entrar" são caixas editáveis (contenteditable), não <input>: dá para digitar mesmo com o painel removendo formulários. O que se digita ali não é enviado; o botão final leva ao cadastro/entrada real do painel.
+
+--- Atualização: login separado ---
+- index.html (página de vendas) NÃO tem mais as telas de Criar conta / Entrar. Os botões levam direto a {{link_cadastro}} e {{link_entrar}} (páginas reais do painel).
+- login.html: as telas de Entrar e Criar conta num arquivo próprio, para a parte de login do painel (Marca e site > Aparência). Abre em "Entrar"; "Criar conta" abre o cadastro em 6 etapas.
+- Falta ligar o login.html ao formulário real do painel: para isso é preciso o modelo/regras do arquivo de login do painel.

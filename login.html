@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FluxPay · Entrar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#eef1f3}
+body{font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+p{margin:0}
+/* ===== Tela de cadastro / entrar (só HTML + CSS; abre com #criar e #entrar) ===== */
+.cad{position:fixed;inset:0;z-index:200;display:none;grid-template-columns:1fr 1fr;background:#eef1f3;color:#0b1014;overflow:auto;color-scheme:light;font-family:Inter,system-ui,sans-serif}
+.cad:target,.cad:has(:target){display:grid;animation:cadIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes cadIn{from{opacity:0}}
+body:has(.cad:target),body:has(.cad :target){overflow:hidden}
+.cad label{margin-bottom:0;color:inherit;font-size:inherit;font-weight:inherit;display:block}
+.cad h3,.cad h4{color:#0b1014;margin:0}
+/* lado escuro */
+.cad .k-cl{position:relative;background:#05080a;color:#fff;padding:44px clamp(24px,5vw,72px) 36px;overflow:hidden;display:flex;flex-direction:column;min-height:100vh}
+.cad .k-cl::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 10% 0%,#22d3ee26,transparent 70%),radial-gradient(ellipse 60% 40% at 90% 100%,#0e749026,transparent 70%)}
+.cad .k-cl>*{position:relative;z-index:1}
+.cad .k-lg{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.cad .k-lg svg{width:36px;height:36px}
+.cad .k-pl{display:inline-flex;align-items:center;gap:10px;margin-top:64px;padding:5px 14px 5px 5px;border-radius:999px;background:#0d1417;border:1px solid #1a272c;font-size:14px;font-weight:600;color:#e6f2f5;width:max-content;max-width:100%}
+.cad .k-pl b{background:#22d3ee;color:#001317;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px}
+.cad h2.k-ch{font-size:clamp(40px,4.4vw,64px);line-height:1.02;letter-spacing:-.045em;margin:26px 0 0;font-weight:800;color:#fff}
+.cad h2.k-ch span{color:#22d3ee}
+.cad .k-cl p{color:#a7b6bc;max-width:46ch;margin:18px 0 0;font-size:17px}
+.cad .k-pv{margin-top:auto;padding-top:44px;max-width:470px;width:100%}
+.cad .k-pv>small{display:block;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#22d3ee;margin-bottom:14px}
+.cad .k-sd{display:flex;justify-content:space-between;align-items:center;background:#0b1316;border:1px solid #17262b;border-radius:16px;padding:18px 22px}
+.cad .k-sd span{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#d5e3e7}
+.cad .k-sd .k-rl{height:1.2em;overflow:hidden;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.cad .k-sd .k-rl i{display:block;font-style:normal;animation:cadSaldo 12s infinite cubic-bezier(.6,0,.3,1)}
+.cad .k-sd .k-rl i b{display:block;height:1.2em}
+@keyframes cadSaldo{0%,22%{transform:translateY(0)}25%,47%{transform:translateY(-1.2em)}50%,72%{transform:translateY(-2.4em)}75%,97%{transform:translateY(-3.6em)}100%{transform:translateY(-3.6em)}}
+.cad .k-lst{position:relative;height:198px;overflow:hidden;margin-top:12px;mask-image:linear-gradient(#000 45%,transparent);-webkit-mask-image:linear-gradient(#000 45%,transparent)}
+.cad .k-lst>div{animation:cadLst 12s infinite cubic-bezier(.6,0,.3,1);transform:translateY(-198px)}
+@keyframes cadLst{0%,22%{transform:translateY(-198px)}25%,47%{transform:translateY(-132px)}50%,72%{transform:translateY(-66px)}75%,100%{transform:translateY(0)}}
+.cad .k-it{height:58px;margin-bottom:8px;display:flex;align-items:center;gap:14px;padding:0 18px;border-radius:14px;background:#0b1316;border:1px solid #17262b;position:relative}
+.cad .k-it i{width:30px;height:30px;border-radius:50%;background:#34d3991a;color:#34d399;display:grid;place-items:center;font-style:normal;font-weight:800;flex:none;font-size:14px}
+.cad .k-it b{font-size:15px;display:block;color:#fff}
+.cad .k-it small{display:block;color:#7f9198;font-size:12.5px}
+.cad .k-it em{margin-left:auto;text-align:right;font-style:normal;color:#34d399;font-weight:800;font-size:17px;white-space:nowrap}
+.cad .k-it em small{color:#34d399;font-weight:700;font-size:12px}
+.cad .k-it .k-ag{position:absolute;right:14px;top:-9px;background:#1b2a30;color:#e6f2f5;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
+.cad .k-tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.cad .k-tl div{background:#0b1316;border:1px solid #17262b;border-radius:14px;padding:12px 14px;min-width:0}
+.cad .k-tl small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7f9198}
+.cad .k-tl b{display:block;font-size:14px;margin-top:4px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cad .k-tl b span{display:none}
+.cad .k-pv p.k-demo{font-size:12px;color:#5f7279;margin-top:12px}
+/* lado claro */
+.cad .k-cr{display:flex;flex-direction:column;padding:34px clamp(20px,5vw,90px) 30px;min-height:100vh}
+.cad .k-x{align-self:flex-end;display:inline-flex;align-items:center;gap:6px;color:#55656c;font-weight:600;font-size:15px;text-decoration:none;padding:8px 10px;border-radius:10px}
+.cad .k-x svg{width:16px;height:16px}
+.cad .k-x:hover{color:#0b1014;background:#e2e8eb}
+.cad .k-bx{margin:auto 0;width:100%;max-width:600px;align-self:center;padding:34px 0}
+.cad .k-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.cad h3{font-size:clamp(34px,3.4vw,44px);letter-spacing:-.04em;line-height:1}
+.cad .k-hd p{color:#55656c;font-size:15px;margin:0}
+.cad .k-hd a,.cad .k-lk{color:#0e7490;font-weight:700;text-decoration:none}
+.cad .k-hd a:hover,.cad .k-lk:hover{text-decoration:underline}
+.cad .k-su{color:#55656c;margin:10px 0 0;font-size:15.5px;line-height:1.5}
+/* etapas */
+.cad .k-st{scroll-margin-top:200vh}
+.cad .k-st{display:none}
+.cad:not(:has(.k-st:target)) .s1,.cad:has(#criar-2:target) .s2,.cad:has(#criar-3:target) .s3,.cad:has(#criar-4:target) .s4,.cad:has(#criar-5:target) .s5,.cad:has(#criar-6:target) .s6{display:block;animation:cadIn .3s}
+.cad .k-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:24px 0 14px}
+.cad .k-bars i{height:4px;border-radius:4px;background:#d6dfe3}
+.cad:not(:has(.k-st:target)) .k-bars i:nth-child(-n+1),.cad:has(#criar-2:target) .k-bars i:nth-child(-n+2),.cad:has(#criar-3:target) .k-bars i:nth-child(-n+3),.cad:has(#criar-4:target) .k-bars i:nth-child(-n+4),.cad:has(#criar-5:target) .k-bars i:nth-child(-n+5),.cad:has(#criar-6:target) .k-bars i:nth-child(-n+6){background:#0891b2}
+.cad .k-chips{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 30px}
+.cad .k-chips li{display:flex;align-items:center;gap:7px;font-size:13.5px;color:#8a989e;font-weight:500}
+.cad .k-chips li i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;border:1.5px solid transparent}
+.cad:not(:has(.k-st:target)) .k-chips li:nth-child(1),.cad:has(#criar-2:target) .k-chips li:nth-child(2),.cad:has(#criar-3:target) .k-chips li:nth-child(3),.cad:has(#criar-4:target) .k-chips li:nth-child(4),.cad:has(#criar-5:target) .k-chips li:nth-child(5),.cad:has(#criar-6:target) .k-chips li:nth-child(6){color:#0b1014;font-weight:700}
+.cad:not(:has(.k-st:target)) .k-chips li:nth-child(1) i,.cad:has(#criar-2:target) .k-chips li:nth-child(2) i,.cad:has(#criar-3:target) .k-chips li:nth-child(3) i,.cad:has(#criar-4:target) .k-chips li:nth-child(4) i,.cad:has(#criar-5:target) .k-chips li:nth-child(5) i,.cad:has(#criar-6:target) .k-chips li:nth-child(6) i{border-color:#0891b2;color:#0891b2}
+.cad:has(#criar-2:target) .k-chips li:nth-child(-n+1) i,.cad:has(#criar-3:target) .k-chips li:nth-child(-n+2) i,.cad:has(#criar-4:target) .k-chips li:nth-child(-n+3) i,.cad:has(#criar-5:target) .k-chips li:nth-child(-n+4) i,.cad:has(#criar-6:target) .k-chips li:nth-child(-n+5) i{background:#0891b2;color:#fff}
+.cad h4{font-size:26px;letter-spacing:-.03em;line-height:1.15}
+.cad .k-ops{display:grid;gap:12px;margin-top:22px;grid-template-columns:1fr 1fr}
+.cad .k-op{display:block;text-align:center;background:#f6f8f9;border:1.5px solid #e1e8eb;border-radius:14px;padding:16px 14px;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
+.cad .k-op:hover{border-color:#b9cbd1;background:#fff}
+.cad .k-op input{position:absolute;opacity:0;pointer-events:none}
+.cad .k-op:has(input:checked){border-color:#22d3ee;background:#fff;box-shadow:0 0 0 4px #22d3ee26}
+.cad .k-op b{display:block;font-size:16px;color:#1b262b;font-weight:600}
+.cad .k-op small{display:block;color:#6b7a80;font-size:13px;margin-top:3px}
+.cad .k-op:has(input:focus-visible){outline:2px solid #0891b2;outline-offset:2px}
+.cad .k-op{position:relative;text-decoration:none;color:inherit}
+.cad .k-op .k-opx{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#0891b2;opacity:0;transition:opacity .2s}
+.cad .k-op .k-opx svg{width:16px;height:16px}
+.cad .k-op:hover,.cad .k-op:focus-visible{border-color:#22d3ee;background:#fff;box-shadow:0 0 0 4px #22d3ee26}
+.cad .k-op:hover .k-opx{opacity:1}
+.cad a.k-planos{display:block;text-decoration:none;color:inherit}
+.cad .k-planos li{cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s}
+.cad .k-planos li:hover{border-color:#22d3ee;background:#fff;box-shadow:0 0 0 4px #22d3ee26}
+.cad .k-planos:not(:has(li))::before{content:"Os planos aparecem aqui quando a página é publicada. Toque para continuar.";display:block;margin-top:22px;padding:18px;border:1.5px dashed #cdd8dd;border-radius:14px;color:#6b7a80;font-size:14px;text-align:center}
+.cad .s1 .k-nv2{margin-top:30px}
+/* planos: a lista vem do painel em {{taxas}} */
+.cad .k-planos ul{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cad .k-planos li{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;background:#f6f8f9;border:1.5px solid #e1e8eb;border-radius:14px;padding:16px 14px}
+.cad .k-planos li span{font-size:16px;font-weight:600;color:#1b262b}
+.cad .k-planos li b{font-size:13px;font-weight:500;color:#6b7a80}
+.cad .k-fd{display:grid;gap:7px;margin-top:16px}
+.cad .k-fd label{font-size:14px;font-weight:700;color:#1b262b}
+.cad .k-fd .k-lb{font-size:14px;font-weight:700;color:#1b262b}
+.cad .k-fd .k-in{position:relative;display:block;min-height:54px;box-sizing:border-box;border-radius:12px;border:1.5px solid #dde5e9;background:#fff;transition:border-color .2s,box-shadow .2s}
+.cad .k-fd .k-ed{display:block;padding:15px 16px;font-size:16px;line-height:1.4;min-height:1.4em;color:#0b1014;outline:none;white-space:nowrap!important;overflow:hidden;height:1.4em;box-sizing:content-box;cursor:text;user-select:text;-webkit-user-select:text}
+.cad .k-fd .k-ed:empty::before{content:attr(data-ph);color:#97a5ab;pointer-events:none}
+.cad .k-fd .k-ed br{display:none}
+.cad .k-fd .k-ed *{display:inline;white-space:nowrap}
+.cad .k-fd .k-ed.k-pw{-webkit-text-security:disc;text-security:disc;font-family:Verdana,sans-serif;letter-spacing:.12em}
+.cad .k-fd .k-ed.k-pw:empty{-webkit-text-security:none;text-security:none;font-family:Inter,system-ui,sans-serif;letter-spacing:0}.cad .k-fd .k-ed.k-pw:empty::before{font-family:Inter,system-ui,sans-serif;letter-spacing:0}
+.cad .k-fd .k-in:has(.k-ed:focus){border-color:#22d3ee;box-shadow:0 0 0 4px #22d3ee26}
+.cad .k-fd input{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:15px 16px;border-radius:11px;border:0;background:transparent;color:#0b1014;outline:none}
+.cad .k-fd .k-in:has(input:focus){border-color:#22d3ee;box-shadow:0 0 0 4px #22d3ee26}
+.cad .k-fd .k-in:has(input:user-invalid){border-color:#e11d48}
+.cad .k-fd input::placeholder{color:#97a5ab}
+.cad .k-fd small{display:none;color:#e11d48;font-size:12.5px}
+.cad .k-fd:has(input:user-invalid) small{display:block}
+.cad .k-g2f{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.cad .k-outro{display:none}
+.cad .s5:has(.nOutro:checked) .k-outro{display:grid}
+.cad .k-chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;color:#3d4b51;cursor:pointer}
+.cad .k-chk input{appearance:auto;-webkit-appearance:auto;width:18px;height:18px;margin:1px 0 0;accent-color:#0891b2;flex:none}
+.cad .k-chk .k-cbx{display:none;width:16px;height:16px;border:1.5px solid #9fb0b6;border-radius:4px;flex:none;margin-top:2px}
+.cad .k-chk:not(:has(input)) .k-cbx{display:block}
+.cad .k-nv2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:30px}
+.cad .k-go{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:12px;background:#0891b2;color:#fff;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;box-shadow:0 14px 30px -14px #0891b2;transition:transform .2s,opacity .2s}
+.cad .k-go:hover{transform:translateY(-2px)}
+.cad .k-go svg{width:18px;height:18px}
+.cad .k-go.k-w{width:100%;box-sizing:border-box;margin-top:30px;padding:18px}
+.cad .k-bk{display:inline-flex;align-items:center;gap:6px;padding:14px 18px;border-radius:12px;border:1.5px solid #dde5e9;background:#fff;font-weight:700;cursor:pointer;color:#0b1014}
+.cad .k-bk svg{width:16px;height:16px}
+.cad .k-bk:hover{border-color:#b9cbd1}
+.cad .s1 .k-nv2{justify-content:flex-end}
+.cad .s6:has(input:invalid) .k-fin,.cad .k-ent:has(input:invalid) .k-fin{opacity:.45;pointer-events:none;box-shadow:none}
+.cad .k-dica{font-size:13px;color:#6b7a80;margin:10px 0 0;text-align:right}
+.cad .s1 .k-dica,.cad .s6:not(:has(input:invalid)) .k-dica,.cad .k-ent:not(:has(input:invalid)) .k-dica{visibility:hidden}
+.cad .k-ent .k-dica{text-align:center}
+.cad .k-lin{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:14px}
+.cad .k-seg{display:inline-flex;align-items:center;gap:6px;color:#55656c}
+.cad .k-seg svg{width:15px;height:15px}
+.cad .k-ft{color:#7b8a90;font-size:12.5px;text-align:center;margin:0}
+@media(max-width:960px){.cad{grid-template-columns:1fr}.cad .k-cl{min-height:0;padding:22px 20px 26px}.cad .k-pl,.cad .k-cl p,.cad .k-pv{display:none}.cad h2.k-ch{font-size:32px;margin-top:16px}.cad .k-cr{min-height:0;padding:14px 18px 24px}.cad .k-bx{padding:10px 0 24px}.cad .k-chips li span{display:none}}
+@media(max-width:560px){.cad .k-ops,.cad .k-planos ul,.cad .k-g2f{grid-template-columns:1fr}.cad h3{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.cad,.cad *{animation:none!important}}
+
+/* logo FluxPay (desenho vetorial no HTML; se o SVG for removido, aparece o nome em texto) */
+.fx-wm{display:inline-flex;align-items:center;height:26px;flex:none;vertical-align:middle;line-height:1}.fx-wm>svg.fx-svg{display:block!important;height:100%!important;width:auto!important;max-width:none!important;margin:0!important;stroke:none!important;aspect-ratio:2072/412;fill:#01B8FC}.fx-wm .fx-tx{display:none;font-family:Inter,system-ui,sans-serif;font-style:italic;font-weight:900;font-size:26px;letter-spacing:-.04em;color:#01B8FC}.fx-wm:not(:has(svg)) .fx-tx{display:inline}
+.nav .fx-wm{height:32px}.cad .k-lg .fx-wm{height:38px}footer .fx-wm{height:30px}@media(max-width:560px){.nav .fx-wm{height:24px}}
+
+/* página própria de login: abre em "Entrar"; #criar mostra o cadastro */
+.cad{position:relative;inset:auto;min-height:100vh;overflow:visible}
+#entrar{display:grid}
+body:has(#criar:target,#criar :target) #entrar{display:none}
+body{overflow:auto!important}
+</style>
+</head>
+<body>
+<!-- ===== Criar conta (abre com #criar). Cada etapa é um link (#criar-2 ... #criar-6) ===== -->
+<section class="cad" id="criar" aria-label="Criar conta">
+  <div class="k-cl">
+    <a class="k-lg" href="/"><span class="fx-wm" role="img" aria-label="FluxPay"><svg class="fx-svg" viewBox="0 0 2072 412" aria-hidden="true"><path fill="#01B8FC" fill-rule="evenodd" d="M1681.5 410.4C1678.8 407.7 1679.9 406.2 1698.5 388.7C1708.4 379.3 1722.7 365.7 1730.2 358.5C1741.7 347.4 1744.7 345.1 1748.4 344.1C1751.4 343.4 1767.2 343 1795.2 343C1819.9 343 1840.2 342.5 1844 341.9C1853.5 340.4 1867.5 335.5 1875 331C1884.9 325.2 1900 310.5 1900 306.7C1900 306.4 1876.7 306 1848.2 305.7C1792.4 305.3 1792.9 305.3 1780.4 299.5C1762.3 291.2 1752.5 272.9 1754.4 251.4C1755.3 241.9 1756.8 236.7 1769 202.5C1781.8 166.4 1786.7 152.4 1796.5 124C1804.8 100 1805.4 98.8 1811.3 95.9C1814.8 94 1817.1 93.9 1849.1 94.2L1883.2 94.5L1885.6 97.3C1888.9 101.1 1888.7 102.7 1883.1 118.1C1880.5 125.5 1875 140.5 1871.1 151.5C1863.7 172.1 1858.6 185.9 1847.5 215.5C1840.2 235 1839.3 238.8 1841 243C1843.5 249.1 1845 249.5 1872 249.8C1899.4 250.2 1906.3 249.4 1915.2 244.9C1931.2 236.8 1934 231.4 1965.1 148C1980.2 107.3 1980.4 106.8 1985.2 102.3C1992.9 94.9 1994.8 94.5 2030.9 94.2C2065.9 93.8 2066.9 93.9 2070 97.2C2073.3 100.8 2072.5 103.7 2059.9 137.3C2053.2 155 2046.3 173.6 2044.5 178.5C2026.5 227.8 2004.2 284.1 1996.3 300.1C1964.6 364.4 1906.7 403.3 1831.1 410.9C1812.5 412.8 1683.5 412.3 1681.5 410.4ZM120.5 336.4C118.5 334.4 118.5 334.4 128.3 313C132.7 303.4 138.4 290.8 141 285C156.7 250.1 160.7 244.7 176 237.2C188.2 231.2 190.6 231 253.7 231L310 231L311.5 233.3C312.9 235.4 312.8 236.2 311.1 241.1C306.4 254.9 289.5 294.1 286.3 299C274.6 316.7 251.9 332.2 231.1 336.6C220.6 338.8 122.8 338.6 120.5 336.4ZM0 335.7C0 334.4 8.1 314.4 11.5 307.5C12.3 305.9 15.3 299.1 18.1 292.5C25.2 276.1 36 254.4 42.8 243.2C78.4 184.6 136.6 143.3 201.8 130.3L215.5 127.5L320.3 127.2C393 127 425.6 127.3 427 128C430 129.6 429.5 134 425.4 143.3C414.4 168.4 396.2 187.3 376 194.5C361.8 199.6 365.5 199.4 283 200C196.2 200.7 199.4 200.5 175 208.6C142.7 219.4 103.1 245.1 63.5 281.1C60.8 283.6 56.9 286.9 54.9 288.6C51.6 291.3 17.4 321.5 5.2 332.4C2.1 335.3 0 336.6 0 335.7ZM403.9 307.5C401 306 399.6 302.3 400.6 299.3C401.8 296 435.1 212 448.8 178C467.2 132.2 486 85.5 490.9 73.5C493.2 68 496.9 58.8 499.2 53C507.4 32.1 517.7 22.3 535 19C543.9 17.3 593.5 17.7 597 19.5C603.3 22.8 604.4 19 575.5 90.5C548.7 156.9 545.5 164.8 536.1 188C531 200.4 518.8 230.9 508.8 255.9C489.4 304.1 488.7 305.6 481.3 307.8C475 309.7 407.4 309.4 403.9 307.5ZM581.5 307.4C547.7 301.3 531.7 272.7 542.6 237.9C546.7 224.6 583.9 130.7 593.4 109.5C599.9 95 601.2 94.6 639.9 94.2C673.9 93.8 676 94.1 678 99C679.5 102.6 680.6 99.3 660.5 150C622.3 245.9 624.9 238.5 627.4 244.4C630 250.6 632.1 251.1 660.3 251.5C694.1 252.1 700.8 250.9 711.7 242.7C720.4 236.3 719.8 237.6 750.5 160C769.4 112.5 772.3 106.5 778.5 101.9C787.6 95.1 790.7 94.6 821.1 94.2L848.7 93.9L851.8 96.5C853.8 98.1 855 100.1 855 101.6C855 104.1 846.3 127.4 829.5 170C824.2 183.5 816 204.3 811.4 216.4C806.7 228.4 801.1 241.9 798.9 246.3C781.4 280.9 749.5 303.1 710 308C696.3 309.6 591.4 309.2 581.5 307.4ZM781.8 307.9C780.8 307.4 780 306.3 780 305.7C780 304.4 787.5 297.5 796 291C799.9 288 850.9 245.6 867 232C870 229.4 880.5 220.7 890.2 212.7C901.6 203.3 908.2 197.1 908.6 195.5C909 193.7 907.5 189.8 902.5 180.3C886.7 150.1 866.9 112 863.9 105.8L860.6 99.1L863 96.5L865.3 94L906.4 94C951.9 94 951.9 94 955.6 100.8C957.9 104.9 967.7 122.6 972.3 130.8C974.5 134.7 977 138 977.7 138C978.4 138 982.1 135.4 985.8 132.2C989.6 129.1 996.3 123.3 1000.9 119.5C1005.5 115.7 1013 109 1017.6 104.8C1029.8 93.6 1027.4 94 1080.1 94C1119.1 94 1124 94.2 1125.5 95.6C1127 97.1 1127 97.4 1125.3 99.3C1123.3 101.6 1084.4 137.4 1074.1 146.5C1064.5 154.9 1038.6 178.5 1025.7 190.4C1019.8 195.9 1014.7 201.4 1014.4 202.6C1013.9 204.7 1020 216.7 1035 243C1048.6 266.9 1067 300.9 1067.5 303.1C1068.9 309 1069.3 309 1020.9 309C973.6 309 971.8 308.8 968.7 303.8C967.9 302.6 962.4 292.6 956.5 281.8C950.1 269.9 945.2 262 944.3 262C942.9 262 932.7 270.2 920.6 281C917.8 283.5 913 287.6 910 290C907 292.4 902.1 296.6 899.1 299.3C888.1 309.1 892.6 308.5 834.5 308.7C800.6 308.9 782.9 308.6 781.8 307.9ZM1088 307.2C1083 304.7 1083 301.9 1088.4 287.1C1090.9 280.2 1095.7 266.9 1099 257.5C1102.4 248.2 1108.7 230.6 1113 218.5C1126.3 181.2 1130 174 1142.4 161.1C1151 152.2 1158.9 146.7 1169.2 142.4C1184.5 135.9 1182.9 136 1278.8 136C1332.8 136 1367.8 135.6 1371.1 135C1384.6 132.5 1395.3 124.1 1406.8 107.3C1418.8 89.6 1421.8 79.7 1416.5 74.5L1414.1 72L1279.1 72C1156 72 1144 71.9 1142.5 70.4C1140.2 68 1140.6 67.2 1150 55.4C1154.7 49.5 1162.2 39.9 1166.8 34.1C1187.9 7.1 1191.1 3.6 1196.5 2.1C1199.3 1.3 1237.3 1 1325.5 1C1444 1 1451 1.1 1459.5 2.9C1507.5 12.9 1525.1 51.4 1505.4 103.1C1484.7 157.6 1444.2 194 1390.5 206.3C1381.9 208.3 1377.7 208.4 1300.5 208.9C1220 209.5 1219.5 209.5 1215.5 211.7C1207.4 216 1203.1 222.6 1196.7 240C1172.4 306.8 1174 303.2 1167 306.8C1162.7 309 1161.9 309 1127 309C1095.2 309 1091.1 308.8 1088 307.2ZM1479.4 308C1454.9 304.7 1440.4 292.3 1439.2 273.6C1438.6 263.7 1440.1 256.9 1446.1 242.7C1463.1 202.4 1485.4 183 1525.1 174.3C1531.4 173 1543.4 172.6 1605.5 172.1L1678.4 171.5L1680.2 165.6C1682.4 158.5 1681.7 155.4 1677.6 152.9C1674.6 151.1 1671.3 151 1588.8 151C1506.1 151 1503 150.9 1502.1 149.1C1501.2 147.6 1502.6 145.2 1509.9 135.4C1529.2 109.6 1537.8 101.9 1553.3 96.9L1560.5 94.5L1644 94.5C1722.5 94.5 1727.9 94.6 1734.5 96.4C1756.9 102.4 1769 116.6 1769.2 137C1769.3 147.1 1767.8 153.6 1761.5 170.3C1729.8 254.9 1730.2 254.1 1722.6 265.4C1708.9 285.8 1687 300.7 1662 306.6C1655.2 308.2 1647.1 308.4 1570 308.6C1523.5 308.7 1482.7 308.4 1479.4 308ZM1640.8 249.1C1648.1 245.4 1652.4 240 1655.9 230.6C1657.6 225.8 1659 221.5 1659 220.9C1659 220.3 1639.7 220 1604.8 220.2L1550.5 220.5L1545.8 223.3C1535.3 229.5 1529 243.2 1534.2 248.7L1536.3 251L1586.7 251C1634.3 251 1637.3 250.9 1640.8 249.1ZM68.6 174.4C69.4 171.3 82.1 139.7 90.6 119.7C93.6 112.7 96 106.7 96 106.4C96 105.4 105.2 84.5 109.2 76.6C128.4 38.2 170.8 8.6 216 2.1C221.9 1.2 462 0.1 473.2 0.9C478.3 1.2 479.2 6.9 475.9 17.6C466.3 48.6 441 73.5 410 82.4C399.4 85.5 383.8 86 310.9 86C239.4 85.9 238.2 85.9 232.7 88C222.7 91.8 212.3 100.6 208 109.1C205.5 113.9 206.5 113.5 191.4 116.6C153.1 124.4 114.2 142.7 79 169.5C76 171.8 72.2 174.5 70.7 175.5L67.9 177.3L68.6 174.4Z"/></svg><b class="fx-tx">FluxPay</b></span></a>
+    <span class="k-pl"><b>Grátis</b>Pix na hora, saque e pagamento numa conta só</span>
+    <h2 class="k-ch">Sua conta Pix<br><span>começa aqui.</span></h2>
+    <p>Responda algumas perguntas, crie sua senha e envie o cadastro. A equipe analisa e libera a sua conta.</p>
+    <div class="k-pv">
+      <small>Prévia do seu painel</small>
+      <div class="k-sd"><span>Saldo disponível</span><div class="k-rl"><i><b>R$ 4.218,40</b><b>R$ 4.362,72</b><b>R$ 4.457,87</b><b>R$ 4.745,62</b></i></div></div>
+      <div class="k-lst"><div><div class="k-it"><i>✓</i><div><b>Pix aprovado</b><small>Pedido #4824</small></div><em>+ R$ 287,75<small>taxa R$ 9,25</small></em><span class="k-ag">agora</span></div><div class="k-it"><i>✓</i><div><b>Pix aprovado</b><small>Pedido #4823</small></div><em>+ R$ 95,15<small>taxa R$ 1,85</small></em></div><div class="k-it"><i>✓</i><div><b>Pix aprovado</b><small>Pedido #4822</small></div><em>+ R$ 144,32<small>taxa R$ 5,58</small></em></div><div class="k-it"><i>✓</i><div><b>Pix aprovado</b><small>Pedido #4821</small></div><em>+ R$ 47,15<small>taxa R$ 1,85</small></em></div><div class="k-it"><i>✓</i><div><b>Pix aprovado</b><small>Pedido #4820</small></div><em>+ R$ 195,24<small>taxa R$ 6,76</small></em></div><div class="k-it"><i>✓</i><div><b>Pix aprovado</b><small>Pedido #4819</small></div><em>+ R$ 65,15<small>taxa R$ 1,85</small></em></div></div></div>
+      
+      <p class="k-demo">Prévia ilustrativa.</p>
+    </div>
+  </div>
+  <div class="k-cr">
+    <a class="k-x" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Voltar ao site</a>
+    <div class="k-bx">
+      <div class="k-hd"><h3>Criar conta</h3><p>Já tem conta? <a href="#entrar">Entrar</a></p></div>
+      <div class="k-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <ol class="k-chips" aria-hidden="true"><li><i>1</i><span>Plano</span></li><li><i>2</i><span>Ticket</span></li><li><i>3</i><span>Faturamento</span></li><li><i>4</i><span>Uso</span></li><li><i>5</i><span>Nicho</span></li><li><i>6</i><span>Seus dados</span></li></ol>
+      <div class="k-st s1"><h4>Escolha o plano</h4><p class="k-su">Estes são os planos e taxas da FluxPay. Toque no plano para continuar. Você confirma o plano ao concluir o cadastro.</p><a class="k-planos" href="#criar-2" data-taxas>{{taxas}}</a><div class="k-nv2"><a class="k-go k-next" href="#criar-2">Continuar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><p class="k-dica">Toque numa opção para continuar.</p></div>
+      <div class="k-st s2" id="criar-2"><h4>Qual o seu ticket médio?</h4><p class="k-su">O valor médio de cada venda por Pix. Cada Pix pode ser de R$ 5 a R$ 1.000.</p><div class="k-ops"><a class="k-op" href="#criar-3"><b>Até R$ 50</b><small>Produtos de entrada</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-3"><b>R$ 50 a R$ 99</b><small>Ticket baixo</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-3"><b>R$ 100 a R$ 300</b><small>Ticket médio</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-3"><b>R$ 300 a R$ 1.000</b><small>Ticket alto</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-3"><b>Acima de R$ 1.000</b><small>Cada Pix vai até R$ 1.000</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div><div class="k-nv2"><a class="k-bk" href="#criar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Voltar</a><a class="k-go k-next" href="#criar-3">Continuar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><p class="k-dica">Toque numa opção para continuar.</p></div>
+      <div class="k-st s3" id="criar-3"><h4>Quanto você fatura por mês?</h4><p class="k-su">Uma estimativa já ajuda a equipe a analisar a sua conta.</p><div class="k-ops"><a class="k-op" href="#criar-4"><b>Estou começando</b><small>Ainda sem faturamento</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-4"><b>Até R$ 10 mil</b><small>por mês</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-4"><b>R$ 10 mil a R$ 50 mil</b><small>por mês</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-4"><b>R$ 50 mil a R$ 100 mil</b><small>por mês</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-4"><b>R$ 100 mil a R$ 500 mil</b><small>por mês</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-4"><b>Acima de R$ 500 mil</b><small>por mês</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div><div class="k-nv2"><a class="k-bk" href="#criar-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Voltar</a><a class="k-go k-next" href="#criar-4">Continuar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><p class="k-dica">Toque numa opção para continuar.</p></div>
+      <div class="k-st s4" id="criar-4"><h4>Como você vai usar a FluxPay?</h4><p class="k-su">Escolha o principal uso.</p><div class="k-ops"><a class="k-op" href="#criar-5"><b>Receber Pix</b><small>QR Code e copia e cola</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-5"><b>Link de cobrança</b><small>Vender pelo WhatsApp e redes</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-5"><b>Pagar QR Code com saldo</b><small>Contas e fornecedores</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-5"><b>Sacar para chave Pix</b><small>Mandar o saldo para o banco</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-5"><b>Integrar pela API</b><small>No meu site ou sistema</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div><div class="k-nv2"><a class="k-bk" href="#criar-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Voltar</a><a class="k-go k-next" href="#criar-5">Continuar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><p class="k-dica">Toque numa opção para continuar.</p></div>
+      <div class="k-st s5" id="criar-5"><h4>Qual o seu nicho?</h4><p class="k-su">O tipo de negócio que você tem.</p><div class="k-ops"><a class="k-op" href="#criar-6"><b>Infoprodutos e cursos</b><small>Cursos, mentorias, e-books</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-6"><b>E-commerce</b><small>Loja virtual e produtos físicos</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-6"><b>Serviços</b><small>Agências, freelas, consultorias</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-6"><b>Assinaturas</b><small>Comunidades e clubes</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-6"><b>Delivery e restaurante</b><small>Pedidos e balcão</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="k-op" href="#criar-6"><b>Outro</b><small>Outro tipo de negócio</small><i class="k-opx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div><div class="k-nv2"><a class="k-bk" href="#criar-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Voltar</a><a class="k-go k-next" href="#criar-6">Continuar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><p class="k-dica">Toque numa opção para continuar.</p></div>
+      <div class="k-st s6" id="criar-6"><h4>Seus dados</h4><p class="k-su">Use os dados do titular da conta e crie a sua senha.</p>
+        <div class="k-fd"><span class="k-lb">Nome completo</span><span class="k-in"><span class="k-ed" contenteditable="true" role="textbox" aria-label="Nome completo" data-ph="Seu nome e sobrenome" spellcheck="false" autocapitalize="off"></span></span><small>Digite nome e sobrenome.</small></div>
+        <div class="k-g2f">
+          <div class="k-fd"><span class="k-lb">CPF ou CNPJ</span><span class="k-in"><span class="k-ed" contenteditable="true" role="textbox" aria-label="CPF ou CNPJ" data-ph="000.000.000-00" spellcheck="false" autocapitalize="off" inputmode="numeric"></span></span><small>Digite um CPF ou CNPJ válido.</small></div>
+          <div class="k-fd"><span class="k-lb">WhatsApp</span><span class="k-in"><span class="k-ed" contenteditable="true" role="textbox" aria-label="WhatsApp" data-ph="(00) 00000-0000" spellcheck="false" autocapitalize="off" inputmode="numeric"></span></span><small>Digite o WhatsApp com DDD.</small></div>
+        </div>
+        <div class="k-fd"><span class="k-lb">E-mail</span><span class="k-in"><span class="k-ed" contenteditable="true" role="textbox" aria-label="E-mail" data-ph="voce@email.com" spellcheck="false" autocapitalize="off" inputmode="email"></span></span><small>Digite um e-mail válido.</small></div>
+        <div class="k-g2f">
+          <div class="k-fd"><span class="k-lb">Senha</span><span class="k-in"><span class="k-ed k-pw" contenteditable="true" role="textbox" aria-label="Senha" data-ph="Mínimo de 8 caracteres" spellcheck="false" autocapitalize="off"></span></span><small>8 caracteres, com letra e número.</small></div>
+          <div class="k-fd"><span class="k-lb">Confirme a senha</span><span class="k-in"><span class="k-ed k-pw" contenteditable="true" role="textbox" aria-label="Confirme a senha" data-ph="Digite de novo" spellcheck="false" autocapitalize="off"></span></span><small>Digite a senha de novo.</small></div>
+        </div>
+        <p class="k-chk"><span>Ao criar a conta você aceita os termos de uso e a política de privacidade da FluxPay.</span></p><div class="k-nv2"><a class="k-bk" href="#criar-5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Voltar</a><a class="k-go k-fin" data-link="cadastro" href="{{link_cadastro}}">Criar conta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><p class="k-dica">Toque em Criar conta para concluir.</p></div>
+    </div>
+    <p class="k-ft">Seus dados são usados só para analisar e operar a sua conta.</p>
+  </div>
+</section>
+
+<!-- ===== Tela de entrar (abre com #entrar) ===== -->
+<section class="cad" id="entrar" aria-label="Entrar">
+  <div class="k-cl">
+    <a class="k-lg" href="/"><span class="fx-wm" role="img" aria-label="FluxPay"><svg class="fx-svg" viewBox="0 0 2072 412" aria-hidden="true"><path fill="#01B8FC" fill-rule="evenodd" d="M1681.5 410.4C1678.8 407.7 1679.9 406.2 1698.5 388.7C1708.4 379.3 1722.7 365.7 1730.2 358.5C1741.7 347.4 1744.7 345.1 1748.4 344.1C1751.4 343.4 1767.2 343 1795.2 343C1819.9 343 1840.2 342.5 1844 341.9C1853.5 340.4 1867.5 335.5 1875 331C1884.9 325.2 1900 310.5 1900 306.7C1900 306.4 1876.7 306 1848.2 305.7C1792.4 305.3 1792.9 305.3 1780.4 299.5C1762.3 291.2 1752.5 272.9 1754.4 251.4C1755.3 241.9 1756.8 236.7 1769 202.5C1781.8 166.4 1786.7 152.4 1796.5 124C1804.8 100 1805.4 98.8 1811.3 95.9C1814.8 94 1817.1 93.9 1849.1 94.2L1883.2 94.5L1885.6 97.3C1888.9 101.1 1888.7 102.7 1883.1 118.1C1880.5 125.5 1875 140.5 1871.1 151.5C1863.7 172.1 1858.6 185.9 1847.5 215.5C1840.2 235 1839.3 238.8 1841 243C1843.5 249.1 1845 249.5 1872 249.8C1899.4 250.2 1906.3 249.4 1915.2 244.9C1931.2 236.8 1934 231.4 1965.1 148C1980.2 107.3 1980.4 106.8 1985.2 102.3C1992.9 94.9 1994.8 94.5 2030.9 94.2C2065.9 93.8 2066.9 93.9 2070 97.2C2073.3 100.8 2072.5 103.7 2059.9 137.3C2053.2 155 2046.3 173.6 2044.5 178.5C2026.5 227.8 2004.2 284.1 1996.3 300.1C1964.6 364.4 1906.7 403.3 1831.1 410.9C1812.5 412.8 1683.5 412.3 1681.5 410.4ZM120.5 336.4C118.5 334.4 118.5 334.4 128.3 313C132.7 303.4 138.4 290.8 141 285C156.7 250.1 160.7 244.7 176 237.2C188.2 231.2 190.6 231 253.7 231L310 231L311.5 233.3C312.9 235.4 312.8 236.2 311.1 241.1C306.4 254.9 289.5 294.1 286.3 299C274.6 316.7 251.9 332.2 231.1 336.6C220.6 338.8 122.8 338.6 120.5 336.4ZM0 335.7C0 334.4 8.1 314.4 11.5 307.5C12.3 305.9 15.3 299.1 18.1 292.5C25.2 276.1 36 254.4 42.8 243.2C78.4 184.6 136.6 143.3 201.8 130.3L215.5 127.5L320.3 127.2C393 127 425.6 127.3 427 128C430 129.6 429.5 134 425.4 143.3C414.4 168.4 396.2 187.3 376 194.5C361.8 199.6 365.5 199.4 283 200C196.2 200.7 199.4 200.5 175 208.6C142.7 219.4 103.1 245.1 63.5 281.1C60.8 283.6 56.9 286.9 54.9 288.6C51.6 291.3 17.4 321.5 5.2 332.4C2.1 335.3 0 336.6 0 335.7ZM403.9 307.5C401 306 399.6 302.3 400.6 299.3C401.8 296 435.1 212 448.8 178C467.2 132.2 486 85.5 490.9 73.5C493.2 68 496.9 58.8 499.2 53C507.4 32.1 517.7 22.3 535 19C543.9 17.3 593.5 17.7 597 19.5C603.3 22.8 604.4 19 575.5 90.5C548.7 156.9 545.5 164.8 536.1 188C531 200.4 518.8 230.9 508.8 255.9C489.4 304.1 488.7 305.6 481.3 307.8C475 309.7 407.4 309.4 403.9 307.5ZM581.5 307.4C547.7 301.3 531.7 272.7 542.6 237.9C546.7 224.6 583.9 130.7 593.4 109.5C599.9 95 601.2 94.6 639.9 94.2C673.9 93.8 676 94.1 678 99C679.5 102.6 680.6 99.3 660.5 150C622.3 245.9 624.9 238.5 627.4 244.4C630 250.6 632.1 251.1 660.3 251.5C694.1 252.1 700.8 250.9 711.7 242.7C720.4 236.3 719.8 237.6 750.5 160C769.4 112.5 772.3 106.5 778.5 101.9C787.6 95.1 790.7 94.6 821.1 94.2L848.7 93.9L851.8 96.5C853.8 98.1 855 100.1 855 101.6C855 104.1 846.3 127.4 829.5 170C824.2 183.5 816 204.3 811.4 216.4C806.7 228.4 801.1 241.9 798.9 246.3C781.4 280.9 749.5 303.1 710 308C696.3 309.6 591.4 309.2 581.5 307.4ZM781.8 307.9C780.8 307.4 780 306.3 780 305.7C780 304.4 787.5 297.5 796 291C799.9 288 850.9 245.6 867 232C870 229.4 880.5 220.7 890.2 212.7C901.6 203.3 908.2 197.1 908.6 195.5C909 193.7 907.5 189.8 902.5 180.3C886.7 150.1 866.9 112 863.9 105.8L860.6 99.1L863 96.5L865.3 94L906.4 94C951.9 94 951.9 94 955.6 100.8C957.9 104.9 967.7 122.6 972.3 130.8C974.5 134.7 977 138 977.7 138C978.4 138 982.1 135.4 985.8 132.2C989.6 129.1 996.3 123.3 1000.9 119.5C1005.5 115.7 1013 109 1017.6 104.8C1029.8 93.6 1027.4 94 1080.1 94C1119.1 94 1124 94.2 1125.5 95.6C1127 97.1 1127 97.4 1125.3 99.3C1123.3 101.6 1084.4 137.4 1074.1 146.5C1064.5 154.9 1038.6 178.5 1025.7 190.4C1019.8 195.9 1014.7 201.4 1014.4 202.6C1013.9 204.7 1020 216.7 1035 243C1048.6 266.9 1067 300.9 1067.5 303.1C1068.9 309 1069.3 309 1020.9 309C973.6 309 971.8 308.8 968.7 303.8C967.9 302.6 962.4 292.6 956.5 281.8C950.1 269.9 945.2 262 944.3 262C942.9 262 932.7 270.2 920.6 281C917.8 283.5 913 287.6 910 290C907 292.4 902.1 296.6 899.1 299.3C888.1 309.1 892.6 308.5 834.5 308.7C800.6 308.9 782.9 308.6 781.8 307.9ZM1088 307.2C1083 304.7 1083 301.9 1088.4 287.1C1090.9 280.2 1095.7 266.9 1099 257.5C1102.4 248.2 1108.7 230.6 1113 218.5C1126.3 181.2 1130 174 1142.4 161.1C1151 152.2 1158.9 146.7 1169.2 142.4C1184.5 135.9 1182.9 136 1278.8 136C1332.8 136 1367.8 135.6 1371.1 135C1384.6 132.5 1395.3 124.1 1406.8 107.3C1418.8 89.6 1421.8 79.7 1416.5 74.5L1414.1 72L1279.1 72C1156 72 1144 71.9 1142.5 70.4C1140.2 68 1140.6 67.2 1150 55.4C1154.7 49.5 1162.2 39.9 1166.8 34.1C1187.9 7.1 1191.1 3.6 1196.5 2.1C1199.3 1.3 1237.3 1 1325.5 1C1444 1 1451 1.1 1459.5 2.9C1507.5 12.9 1525.1 51.4 1505.4 103.1C1484.7 157.6 1444.2 194 1390.5 206.3C1381.9 208.3 1377.7 208.4 1300.5 208.9C1220 209.5 1219.5 209.5 1215.5 211.7C1207.4 216 1203.1 222.6 1196.7 240C1172.4 306.8 1174 303.2 1167 306.8C1162.7 309 1161.9 309 1127 309C1095.2 309 1091.1 308.8 1088 307.2ZM1479.4 308C1454.9 304.7 1440.4 292.3 1439.2 273.6C1438.6 263.7 1440.1 256.9 1446.1 242.7C1463.1 202.4 1485.4 183 1525.1 174.3C1531.4 173 1543.4 172.6 1605.5 172.1L1678.4 171.5L1680.2 165.6C1682.4 158.5 1681.7 155.4 1677.6 152.9C1674.6 151.1 1671.3 151 1588.8 151C1506.1 151 1503 150.9 1502.1 149.1C1501.2 147.6 1502.6 145.2 1509.9 135.4C1529.2 109.6 1537.8 101.9 1553.3 96.9L1560.5 94.5L1644 94.5C1722.5 94.5 1727.9 94.6 1734.5 96.4C1756.9 102.4 1769 116.6 1769.2 137C1769.3 147.1 1767.8 153.6 1761.5 170.3C1729.8 254.9 1730.2 254.1 1722.6 265.4C1708.9 285.8 1687 300.7 1662 306.6C1655.2 308.2 1647.1 308.4 1570 308.6C1523.5 308.7 1482.7 308.4 1479.4 308ZM1640.8 249.1C1648.1 245.4 1652.4 240 1655.9 230.6C1657.6 225.8 1659 221.5 1659 220.9C1659 220.3 1639.7 220 1604.8 220.2L1550.5 220.5L1545.8 223.3C1535.3 229.5 1529 243.2 1534.2 248.7L1536.3 251L1586.7 251C1634.3 251 1637.3 250.9 1640.8 249.1ZM68.6 174.4C69.4 171.3 82.1 139.7 90.6 119.7C93.6 112.7 96 106.7 96 106.4C96 105.4 105.2 84.5 109.2 76.6C128.4 38.2 170.8 8.6 216 2.1C221.9 1.2 462 0.1 473.2 0.9C478.3 1.2 479.2 6.9 475.9 17.6C466.3 48.6 441 73.5 410 82.4C399.4 85.5 383.8 86 310.9 86C239.4 85.9 238.2 85.9 232.7 88C222.7 91.8 212.3 100.6 208 109.1C205.5 113.9 206.5 113.5 191.4 116.6C153.1 124.4 114.2 142.7 79 169.5C76 171.8 72.2 174.5 70.7 175.5L67.9 177.3L68.6 174.4Z"/></svg><b class="fx-tx">FluxPay</b></span></a>
+    <span class="k-pl"><b>Grátis</b>Pix na hora, saque e pagamento numa conta só</span>
+    <h2 class="k-ch">Bem-vindo de<br><span>volta.</span></h2>
+    <p>Entre para acompanhar seus Pix, cobranças e saques.</p>
+    <div class="k-pv">
+      <small>Prévia do seu painel</small>
+      <div class="k-sd"><span>Saldo disponível</span><div class="k-rl"><i><b>R$ 4.218,40</b><b>R$ 4.362,72</b><b>R$ 4.457,87</b><b>R$ 4.745,62</b></i></div></div>
+      <div class="k-lst"><div><div class="k-it"><i>✓</i><div><b>Pix aprovado</b><small>Pedido #4824</small></div><em>+ R$ 287,75<small>taxa R$ 9,25</small></em><span class="k-ag">agora</span></div><div class="k-it"><i>✓</i><div><b>Pix aprovado</b><small>Pedido #4823</small></div><em>+ R$ 95,15<small>taxa R$ 1,85</small></em></div><div class="k-it"><i>✓</i><div><b>Pix aprovado</b><small>Pedido #4822</small></div><em>+ R$ 144,32<small>taxa R$ 5,58</small></em></div><div class="k-it"><i>✓</i><div><b>Pix aprovado</b><small>Pedido #4821</small></div><em>+ R$ 47,15<small>taxa R$ 1,85</small></em></div><div class="k-it"><i>✓</i><div><b>Pix aprovado</b><small>Pedido #4820</small></div><em>+ R$ 195,24<small>taxa R$ 6,76</small></em></div><div class="k-it"><i>✓</i><div><b>Pix aprovado</b><small>Pedido #4819</small></div><em>+ R$ 65,15<small>taxa R$ 1,85</small></em></div></div></div>
+      
+      <p class="k-demo">Prévia ilustrativa.</p>
+    </div>
+  </div>
+  <div class="k-cr">
+    <a class="k-x" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>Voltar ao site</a>
+    <div class="k-bx k-ent" style="max-width:560px">
+      <div class="k-hd"><h3>Entrar</h3><p>Ainda não tem conta? <a href="#criar">Criar conta</a></p></div>
+      <div class="k-fd" style="margin-top:34px"><span class="k-lb">E-mail</span><span class="k-in"><span class="k-ed" contenteditable="true" role="textbox" aria-label="E-mail" data-ph="voce@email.com" spellcheck="false" autocapitalize="off" inputmode="email"></span></span><small>Digite um e-mail válido.</small></div>
+      <div class="k-fd"><span class="k-lb">Senha</span><span class="k-in"><span class="k-ed k-pw" contenteditable="true" role="textbox" aria-label="Senha" data-ph="Sua senha" spellcheck="false" autocapitalize="off"></span></span><small>Digite a sua senha.</small></div>
+      <div class="k-lin"><span class="k-seg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Conexão segura</span><a class="k-lk" data-link="entrar" href="{{link_entrar}}">Esqueci minha senha</a></div>
+      <a class="k-go k-w k-fin" data-link="entrar" href="{{link_entrar}}">Entrar</a>
+      <p class="k-dica">Digite o seu e-mail e a sua senha para entrar.</p>
+    </div>
+    <p class="k-ft">© FluxPay</p>
+  </div>
+</section>
+<script>
+  // Só na prévia local: o painel troca os links e a lista de taxas
+  const LINKS = { cadastro: 'https://usepayflux.com.br/cadastro', entrar: 'https://usepayflux.com.br/entrar' };
+  document.querySelectorAll('[data-link]').forEach(a => { if (a.getAttribute('href').includes('{' + '{')) a.href = LINKS[a.dataset.link]; });
+  document.querySelectorAll('[data-taxas]').forEach(el => {
+    if (!el.innerHTML.includes('{' + '{')) return;
+    const p = [['Vendedor', 'até R$ 100,00: 4% + R$ 3,35 · acima: 6,49% + R$ 3,35'], ['Ghost V1', '12% + R$ 4,50 · até R$ 5000,00 por Pix'], ['Ghost V2', '23% + R$ 3,50']];
+    el.innerHTML = '<ul class="taxas">' + p.map(x => '<li><span>' + x[0] + '</span> <b>' + x[1] + '</b></li>').join('') + '</ul>';
+  });
+</script>
+</body>
+</html>
