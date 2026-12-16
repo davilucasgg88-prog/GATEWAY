@@ -1,14 +1,22 @@
 {
-  "nome": "FluxPay",
-  "modo": "escuro",
-  "menu_do_painel": "igual ao fundo",
-  "letra": "Inter",
-  "cantos": "suaves",
-  "cor_primaria": "#01B8FC",
-  "cor_texto_botao": "#001317",
-  "cor_do_fundo": "#05080A",
-  "cor_dos_cartoes": "#0A0F12",
-  "tela_de_login": "formulário no centro",
-  "fundo_do_login": "suave",
-  "titulo_no_login": "Bem-vindo de volta."
+  "name": "FLUXPAY",
+  "color": "#01b8fc",
+  "theme": {
+    "mode": "escuro",
+    "font": "inter",
+    "radius": "suave",
+    "menu": "padrao",
+    "menuStyle": "lateral",
+    "cards": "borda",
+    "balance": "claro",
+    "density": "normal",
+    "loginForm": "cartao",
+    "loginLayout": "centro",
+    "loginBg": "suave",
+    "background": "#05080a",
+    "card": "#0a0f12",
+    "loginImageId": null,
+    "loginTitle": "Bem-vindo de volta.",
+    "loginText": "Entre para acompanhar seus Pix, cobranças e saques."
+  }
 }
