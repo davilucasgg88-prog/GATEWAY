@@ -28,8 +28,8 @@
   const ic = (id, s = 16) => `<svg class="i" style="width:${s}px;height:${s}px"><use href="#${id}"/></svg>`;
 
   // Taxas da FluxPay: [mín, máx, percentual, fixo]
-  const REC = [[5, 99.99, 0, 1.85], [100, 1000, 0.0249, 1.85]];
-  const SAQ = [[1, 1000, 0, 1.85], [1000.01, 2000, 0, 5], [2000.01, 3500, 0, 8], [3500.01, 5000, 0, 12]];
+  const REC = [[5, 1000, 0.02, 2.80]];
+  const SAQ = [[1, 5000, 0, 1.80]];
   const QR  = [[1, 1000, 0, 5], [1000.01, 2000, 0, 10], [2000.01, 3500, 0, 13], [3500.01, 5000, 0, 17]];
   const faixa = (t, v) => t.find(f => v >= f[0] - 1e-9 && v <= f[1] + 1e-9);
   const taxa = (t, v) => { const f = faixa(t, v); return f ? Math.round((v * f[2] + f[3]) * 100) / 100 : null; };
@@ -131,7 +131,7 @@
     qr: [['Gerada', 'QR Code na tela'], ['Lida', 'Cliente escaneou'], ['Paga', 'Confirmada em segundos'], ['Saldo', 'Disponível na conta'], ['Avisado', 'Alerta no app']],
     cc: [['Gerada', 'Código criado'], ['Copiada', 'Cliente colou no banco'], ['Paga', 'Confirmada em segundos'], ['Saldo', 'Disponível na conta'], ['Avisado', 'Alerta no app']]
   };
-  const MSG = ['Cobrança gerada, aguardando o cliente…', 'O cliente abriu o Pix no banco…', 'Pix confirmado pelo banco do cliente.', 'R$ 144,32 disponíveis no seu saldo.', 'Alerta de venda enviado para o seu celular.'];
+  const MSG = ['Cobrança gerada, aguardando o cliente…', 'O cliente abriu o Pix no banco…', 'Pix confirmado pelo banco do cliente.', 'R$ 144,10 disponíveis no seu saldo.', 'Alerta de venda enviado para o seu celular.'];
   const trk = $('trk');
   $('flowN').textContent = brl(149.90 - taxa(REC, 149.90));
   let fm = 'qr', st = 0;
@@ -280,10 +280,10 @@
 
   // Dúvidas
   const faq = [
-    ['Quanto custa para receber um Pix?', 'De R$ 5,00 a R$ 99,99 a taxa é fixa de R$ 1,85. De R$ 100,00 a R$ 1.000,00 é 2,49% + R$ 1,85. O simulador acima mostra o valor exato.'],
+    ['Quanto custa para receber um Pix?', 'Cada Pix recebido, de R$ 5,00 a R$ 1.000,00, paga 2% + R$ 2,80. O simulador acima mostra o valor exato.'],
     ['Quando o dinheiro fica disponível?', 'Na hora. Assim que o Pix é confirmado, o valor aparece no seu saldo.'],
     ['Qual o valor mínimo e máximo por Pix?', 'Cada Pix recebido pode ser de R$ 5,00 a R$ 1.000,00.'],
-    ['Como funciona o saque?', 'Você saca para a sua chave Pix a partir de R$ 1,00, até R$ 5.000,00 por saque, com taxa de R$ 1,85 a R$ 12,00 conforme o valor. No início a equipe aprova cada saque. Quando a conta cumpre os requisitos, o saque fica automático.'],
+    ['Como funciona o saque?', 'Você saca para a sua chave Pix a partir de R$ 1,00, até R$ 5.000,00 por saque, com taxa fixa de R$ 1,80 por saque. No início a equipe aprova cada saque. Quando a conta cumpre os requisitos, o saque fica automático.'],
     ['Posso pagar contas com o saldo?', 'Sim. Você paga QR Codes e Pix copia e cola direto do saldo, com taxa de R$ 5,00 a R$ 17,00 conforme o valor.'],
     ['O que é MED?', 'É o Mecanismo Especial de Devolução do Pix, usado quando um cliente contesta um pagamento. Quando uma infração é aberta contra uma venda sua, é cobrada uma taxa de R$ 5,00 e o valor fica bloqueado até a decisão. Você envia sua defesa pelo painel.'],
     ['Link de cobrança e API têm custo?', 'Não. Você paga só as taxas das transações.'],
